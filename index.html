@@ -1,9 +1,11 @@
 <!DOCTYPE html>
 <html lang="tr" data-theme="dark" data-fs="md">
 <head>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0f172a">
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>HMGS Çalış Bilader</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
+<title>HMGS Çalışıyore</title>
 <style>
   :root {
     --bg:#0b1120; --card:#111a2e; --card2:#18233c; --text:#f1f5f9; --muted:#94a3b8;
@@ -2050,5 +2052,6 @@ Berlin Duvarı'nın Yıkılışı|Kasım 1989'da gerçekleşti.|Doğu ve Batı A
   try { startClock(); renderAll(); } catch (e) { showDiag(e.message || "Başlatma hatası"); }
 })();
 </script>
+  <script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js'));}</script>
 </body>
 </html>
