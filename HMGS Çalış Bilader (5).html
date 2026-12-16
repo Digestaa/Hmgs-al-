@@ -1,0 +1,2054 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark" data-fs="md">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>HMGS Çalış Bilader</title>
+<style>
+  :root {
+    --bg:#0b1120; --card:#111a2e; --card2:#18233c; --text:#f1f5f9; --muted:#94a3b8;
+    --border:#24324d; --accent:#38bdf8; --accent2:#f59e0b; --ok:#22c55e; --err:#ef4444;
+    --shadow:0 8px 24px rgba(0,0,0,.35);
+  }
+  html[data-theme="light"] {
+    --bg:#f1f5f9; --card:#ffffff; --card2:#e2e8f0; --text:#0f172a; --muted:#475569;
+    --border:#cbd5e1; --accent:#0284c7; --accent2:#d97706; --ok:#16a34a; --err:#dc2626;
+    --shadow:0 6px 18px rgba(15,23,42,.08);
+  }
+  html[data-theme="sepia"] {
+    --bg:#f4ecd8; --card:#fbf6e9; --card2:#eadfc7; --text:#3b2f2f; --muted:#6b5848;
+    --border:#d8c7a8; --accent:#8b5a2b; --accent2:#b45309; --ok:#2f7d4a; --err:#b91c1c;
+    --shadow:0 6px 18px rgba(59,47,47,.08);
+  }
+  html[data-theme="gray"] {
+    --bg:#2b2f36; --card:#343942; --card2:#3f4550; --text:#eef1f5; --muted:#b0b7c3;
+    --border:#4b525f; --accent:#60a5fa; --accent2:#fbbf24; --ok:#4ade80; --err:#f87171;
+    --shadow:0 8px 20px rgba(0,0,0,.25);
+  }
+  html[data-fs="sm"] { font-size:14px; }
+  html[data-fs="md"] { font-size:15.5px; }
+  html[data-fs="lg"] { font-size:17.5px; }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif; background:var(--bg); color:var(--text); min-height:100vh; overflow-x:hidden; transition:background .2s,color .2s; }
+  button,input,select,textarea { font:inherit; color:inherit; }
+  button { cursor:pointer; border:none; background:none; }
+  .app-header { position:sticky; top:0; z-index:40; background:var(--card); border-bottom:1px solid var(--border); padding:.55rem .75rem; }
+  .top-row { display:flex; align-items:center; justify-content:space-between; gap:.5rem; }
+  .brand { font-weight:800; font-size:1.02rem; letter-spacing:-.2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .clock-box { text-align:right; line-height:1.15; flex-shrink:0; }
+  .clock-time { font-weight:800; font-size:.92rem; color:var(--accent2); font-variant-numeric:tabular-nums; }
+  .clock-date { font-size:.7rem; color:var(--muted); }
+  .main-tabs { display:grid; grid-template-columns:1fr 1fr; gap:.4rem; margin-top:.5rem; }
+  .tab-btn { padding:.5rem .6rem; border-radius:12px; font-weight:700; font-size:.86rem; background:var(--card2); color:var(--muted); border:1px solid var(--border); transition:.15s; }
+  .tab-btn.active { background:var(--accent); color:#0b1120; border-color:var(--accent); }
+  html[data-theme="light"] .tab-btn.active, html[data-theme="sepia"] .tab-btn.active { color:#fff; }
+  .container { max-width:980px; margin:0 auto; padding:.75rem; padding-bottom:4rem; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:.8rem; box-shadow:var(--shadow); }
+  .card2 { background:var(--card2); border:1px solid var(--border); border-radius:12px; padding:.65rem; }
+  .btn { display:inline-flex; align-items:center; justify-content:center; gap:.35rem; padding:.5rem .8rem; border-radius:10px; font-weight:700; font-size:.84rem; background:var(--card2); color:var(--text); border:1px solid var(--border); transition:.15s; min-height:36px; }
+  .btn:active { transform:scale(.97); }
+  .btn-primary { background:var(--accent); color:#0b1120; border-color:var(--accent); }
+  html[data-theme="light"] .btn-primary, html[data-theme="sepia"] .btn-primary { color:#fff; }
+  .btn-amber { background:var(--accent2); color:#0b1120; border-color:var(--accent2); }
+  .btn-ok { background:var(--ok); color:#052e16; border-color:var(--ok); }
+  .btn-err { background:rgba(239,68,68,.15); color:var(--err); border-color:rgba(239,68,68,.35); }
+  .btn-xs { padding:.3rem .55rem; font-size:.76rem; min-height:30px; border-radius:8px; }
+  .icon-btn { width:36px; height:36px; border-radius:10px; background:var(--card2); border:1px solid var(--border); display:inline-flex; align-items:center; justify-content:center; font-size:1.05rem; flex-shrink:0; }
+  .inp, .sel, .ta { width:100%; padding:.55rem .7rem; border-radius:10px; background:var(--bg); border:1px solid var(--border); color:var(--text); outline:none; }
+  .inp:focus, .sel:focus, .ta:focus { border-color:var(--accent); }
+  .ta { min-height:76px; resize:vertical; }
+  .flex { display:flex; align-items:center; }
+  .between { justify-content:space-between; }
+  .wrap { flex-wrap:wrap; }
+  .gap-1 { gap:.35rem; } .gap-2 { gap:.6rem; } .gap-3 { gap:.85rem; }
+  .mt-1 { margin-top:.35rem; } .mt-2 { margin-top:.65rem; } .mt-3 { margin-top:1rem; }
+  .mb-2 { margin-bottom:.65rem; }
+  .muted { color:var(--muted); }
+  .sm { font-size:.82rem; } .xs { font-size:.73rem; }
+  .bold { font-weight:700; }
+  .grid-2 { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.65rem; }
+  .grid-3 { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.65rem; }
+  @media(max-width:640px) { .grid-3 { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  .badge { display:inline-flex; align-items:center; gap:.25rem; padding:.18rem .5rem; border-radius:999px; font-size:.72rem; font-weight:700; background:var(--card2); border:1px solid var(--border); }
+  .b-ok { background:rgba(34,197,94,.16); color:var(--ok); border-color:rgba(34,197,94,.35); }
+  .b-warn { background:rgba(245,158,11,.16); color:var(--accent2); border-color:rgba(245,158,11,.35); }
+  .b-err { background:rgba(239,68,68,.16); color:var(--err); border-color:rgba(239,68,68,.35); }
+  .b-acc { background:rgba(56,189,248,.16); color:var(--accent); border-color:rgba(56,189,248,.35); }
+  .prog { height:8px; border-radius:999px; background:var(--card2); overflow:hidden; border:1px solid var(--border); }
+  .prog > div { height:100%; background:linear-gradient(90deg,var(--accent),var(--ok)); transition:width .25s; }
+  .sub-card { position:relative; overflow:hidden; cursor:pointer; display:flex; flex-direction:column; justify-content:space-between; min-height:118px; transition:transform .12s,border-color .15s; }
+  .sub-card:hover { border-color:var(--accent); }
+  .sub-cover { width:100%; height:72px; object-fit:cover; border-radius:10px; margin-bottom:.45rem; display:block; border:1px solid var(--border); }
+  .cam-btn { position:absolute; top:.45rem; right:.45rem; z-index:3; width:30px; height:30px; border-radius:8px; background:rgba(15,23,42,.75); color:#fff; display:flex; align-items:center; justify-content:center; font-size:.85rem; border:1px solid rgba(255,255,255,.2); }
+  .hub-card { cursor:pointer; padding:1rem; display:flex; flex-direction:column; gap:.35rem; transition:transform .12s,border-color .15s; }
+  .hub-card:hover { border-color:var(--accent); transform:translateY(-1px); }
+  .hub-ico { font-size:1.75rem; line-height:1; }
+  .drawer-mask { position:fixed; inset:0; z-index:60; background:rgba(0,0,0,.55); display:none; }
+  .drawer-mask.open { display:block; }
+  .drawer { position:fixed; top:0; left:0; bottom:0; width:min(320px,86vw); z-index:61; background:var(--card); border-right:1px solid var(--border); padding:.85rem; overflow-y:auto; transform:translateX(-105%); transition:transform .2s; }
+  .drawer.open { transform:translateX(0); }
+  .drawer-item { width:100%; text-align:left; padding:.6rem .75rem; border-radius:10px; display:flex; align-items:center; gap:.55rem; font-weight:600; font-size:.88rem; margin-bottom:.25rem; background:var(--card2); border:1px solid transparent; }
+  .drawer-item:hover { border-color:var(--accent); }
+  .modal-mask { position:fixed; inset:0; z-index:80; background:rgba(0,0,0,.65); display:none; align-items:center; justify-content:center; padding:.75rem; }
+  .modal-mask.open { display:flex; }
+  .modal-box { width:min(560px,100%); max-height:88vh; overflow-y:auto; background:var(--card); border:1px solid var(--border); border-radius:16px; padding:1rem; box-shadow:var(--shadow); }
+  .toast { position:fixed; bottom:1.1rem; left:50%; transform:translateX(-50%); z-index:95; background:var(--text); color:var(--bg); padding:.55rem 1rem; border-radius:999px; font-weight:700; font-size:.83rem; box-shadow:var(--shadow); display:none; max-width:90vw; text-align:center; }
+  .toast.show { display:block; }
+  .globe-wrap { position:relative; width:100%; height:410px; border-radius:14px; overflow:hidden; background:#070d1a; border:1px solid var(--border); }
+  .globe-wrap.fs { position:fixed; inset:0; z-index:70; height:100vh; border-radius:0; border:none; }
+  #globeCanvas { width:100%; height:100%; display:block; touch-action:none; cursor:grab; }
+  #globeCanvas:active { cursor:grabbing; }
+  .globe-zoom { position:absolute; right:.65rem; bottom:.65rem; display:flex; flex-direction:column; gap:.35rem; z-index:5; }
+  .globe-zoom button { width:38px; height:38px; border-radius:10px; background:rgba(15,23,42,.82); color:#fff; border:1px solid rgba(255,255,255,.22); font-weight:800; font-size:1.05rem; }
+  .blur-txt { filter:blur(6px); user-select:none; transition:filter .15s; cursor:pointer; }
+  .blur-txt.rev { filter:none; }
+  .err-banner { display:none; background:#7f1d1d; color:#fecaca; padding:.75rem; font-size:.82rem; border-bottom:2px solid #ef4444; }
+  .pills { display:flex; gap:.35rem; overflow-x:auto; padding-bottom:.25rem; scrollbar-width:none; }
+  .pills::-webkit-scrollbar { display:none; }
+  .pill { flex-shrink:0; padding:.38rem .7rem; border-radius:999px; font-size:.78rem; font-weight:700; background:var(--card2); color:var(--muted); border:1px solid var(--border); }
+  .pill.active { background:var(--accent); color:#0b1120; border-color:var(--accent); }
+  html[data-theme="light"] .pill.active, html[data-theme="sepia"] .pill.active { color:#fff; }
+</style>
+</head>
+<body>
+<div id="errBanner" class="err-banner"></div>
+<header class="app-header">
+  <div class="top-row">
+    <div class="flex gap-1" style="min-width:0">
+      <button class="icon-btn" id="btnMenu" title="Menü">☰</button>
+      <button class="icon-btn" id="btnTheme" title="Tema Değiştir">🌙</button>
+      <div class="brand">HMGS Çalış Bilader</div>
+    </div>
+    <div class="clock-box">
+      <div class="clock-time" id="clkTime">--:--:--</div>
+      <div class="clock-date" id="clkDate">Yükleniyor...</div>
+    </div>
+  </div>
+  <div class="main-tabs">
+    <button class="tab-btn active" id="tabHukuk">⚖️ Hukuk (HMGS)</button>
+    <button class="tab-btn" id="tabTarih">🏛️ Tarih &amp; 3D Atlas</button>
+  </div>
+</header>
+
+<main class="container" id="appRoot"></main>
+
+<div class="drawer-mask" id="drawerMask"></div>
+<aside class="drawer" id="drawer">
+  <div class="flex between mb-2">
+    <div class="bold">☰ Çalışma Menüsü</div>
+    <button class="icon-btn" id="btnDrawerClose">✕</button>
+  </div>
+  <div class="xs muted bold mt-2 mb-2">📚 ÇALIŞMA ARAÇLARI</div>
+  <button class="drawer-item" data-tool="pomodoro">⏱️ Pomodoro Sayacı</button>
+  <button class="drawer-item" data-tool="exams">📊 Deneme Takibi</button>
+  <button class="drawer-item" data-tool="deadlines">⏱️ Karıştırılan Süreler</button>
+  <button class="drawer-item" data-tool="gallery">📸 Soru Galerisi</button>
+  <button class="drawer-item" data-tool="hukukGames">🎮 Hukuk Oyunları</button>
+  <div class="xs muted bold mt-3 mb-2">⚙️ GÖRÜNÜM &amp; YEDEKLEME</div>
+  <button class="drawer-item" data-tool="settings">⚙️ Gelişmiş Ayarlar</button>
+  <button class="drawer-item" data-tool="backup">💾 Yedekleme</button>
+</aside>
+
+<div class="modal-mask" id="modalMask"><div class="modal-box" id="modalBox"></div></div>
+<div class="toast" id="toast"></div>
+<input type="file" id="coverInput" accept="image/*" style="display:none" />
+<input type="file" id="photoInput" accept="image/*" style="display:none" />
+<input type="file" id="pdfInput" accept="application/pdf,.pdf" style="display:none" />
+<input type="file" id="jsonInput" accept="application/json,.json" style="display:none" />
+
+<script>
+(() => {
+  "use strict";
+
+  const showDiag = (msg) => {
+    const b = document.getElementById("errBanner");
+    if (b) {
+      b.style.display = "flex";
+      b.style.alignItems = "center";
+      b.style.justifyContent = "space-between";
+      b.style.gap = ".5rem";
+      b.innerHTML = `<span>⚠️ Hata: ${esc(msg)}</span><button style="background:rgba(255,255,255,.15);color:#fff;border:none;border-radius:6px;padding:.15rem .5rem;font-weight:700;cursor:pointer" onclick="this.parentElement.style.display='none'">✕</button>`;
+    }
+  };
+  window.addEventListener("error", e => showDiag(e.message || "Bilinmeyen hata"));
+
+  // --- YARDIMCILAR ---
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+  const normTr = s => String(s || "").replace(/İ/g,"i").replace(/I/g,"ı").toLowerCase().replace(/ı/g,"i").replace(/ğ/g,"g").replace(/ü/g,"u").replace(/ş/g,"s").replace(/ö/g,"o").replace(/ç/g,"c").trim();
+  const parsePipe = raw => raw.trim().split("\n").map(l => l.trim()).filter(Boolean).map(l => l.split("|"));
+  const uid = () => "id_" + Date.now().toString(36) + Math.random().toString(36).slice(2,6);
+  const isoFlag = iso => /^[A-Z]{2}$/.test(iso) ? String.fromCodePoint(...[...iso].map(c => 127397 + c.charCodeAt(0))) : "🌐";
+
+  function toast(msg) {
+    const t = document.getElementById("toast");
+    t.textContent = msg; t.classList.add("show");
+    clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove("show"), 2400);
+  }
+
+  function beep() {
+    if (!state.settings.sound) return;
+    try {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = "sine"; o.frequency.value = 880;
+      g.gain.setValueAtTime(0.18, ctx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.35);
+      o.connect(g); g.connect(ctx.destination); o.start(); o.stop(ctx.currentTime + 0.36);
+    } catch {}
+  }
+
+  // --- INDEXEDDB ---
+  const IDB = {
+    db: null,
+    open() {
+      if (this.db) return Promise.resolve(this.db);
+      return new Promise((res, rej) => {
+        try {
+          if (!window.indexedDB) return rej(new Error("IndexedDB desteklenmiyor"));
+          const req = indexedDB.open("hmgs_db_v1", 1);
+          req.onupgradeneeded = e => {
+            try {
+              const d = e.target.result;
+              ["covers","photos","pdfs","meta"].forEach(s => {
+                if (!d.objectStoreNames.contains(s)) d.createObjectStore(s);
+              });
+            } catch (err) { rej(err); }
+          };
+          req.onsuccess = () => { this.db = req.result; res(this.db); };
+          req.onerror = () => rej(req.error);
+        } catch (e) { rej(e); }
+      });
+    },
+    async get(store, key) {
+      try {
+        const d = await this.open();
+        if (!d.objectStoreNames.contains(store)) return null;
+        return await new Promise((res, rej) => {
+          const r = d.transaction(store,"readonly").objectStore(store).get(key);
+          r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
+        });
+      } catch { return null; }
+    },
+    async put(store, key, val) {
+      try {
+        const d = await this.open();
+        if (!d.objectStoreNames.contains(store)) return false;
+        return await new Promise((res, rej) => {
+          const r = d.transaction(store,"readwrite").objectStore(store).put(val, key);
+          r.onsuccess = () => res(true); r.onerror = () => rej(r.error);
+        });
+      } catch { return false; }
+    },
+    async del(store, key) {
+      try {
+        const d = await this.open();
+        if (!d.objectStoreNames.contains(store)) return false;
+        return await new Promise((res, rej) => {
+          const r = d.transaction(store,"readwrite").objectStore(store).delete(key);
+          r.onsuccess = () => res(true); r.onerror = () => rej(r.error);
+        });
+      } catch { return false; }
+    },
+    async countAll() {
+      try {
+        const d = await this.open();
+        let total = 0;
+        for (const s of ["covers","photos","pdfs"]) {
+          if (!d.objectStoreNames.contains(s)) continue;
+          total += await new Promise(res => {
+            try {
+              const r = d.transaction(s,"readonly").objectStore(s).count();
+              r.onsuccess = () => res(r.result || 0); r.onerror = () => res(0);
+            } catch { res(0); }
+          });
+        }
+        return total;
+      } catch { return 0; }
+    }
+  };
+
+  // --- SABİT VERİLER (PIPE-DELIMITED) ---
+  const SUBJECTS = parsePipe(`
+anayasa|Anayasa Hukuku|🏛️
+idare|İdare Hukuku|🏢
+iyuk|İYUK|⚖️
+medeni|Medeni Hukuk|👨‍👩‍👧
+borclar|Borçlar Hukuku|🤝
+ticaret|Ticaret Hukuku|💼
+hmk|HMK|📜
+icra|İcra ve İflas Hukuku|🔨
+ceza|Ceza Hukuku|🚔
+cmk|CMK|🔍
+is|İş ve SGK Hukuku|👷
+vergi|Vergi Hukuku|💰
+avukatlik|Avukatlık Hukuku|🎓
+felsefe|Hukuk Felsefesi|🧠
+milletlerarasi|Milletlerarası Hukuk|🌐
+mohuk|MÖHUK|🧭
+`).map(p => ({ id:p[0], name:p[1], icon:p[2] }));
+
+  const DEFAULT_DEADLINES = parsePipe(`
+İYUK|Genel dava açma süresi (İdare Mah.)|60 gün|Yazılı bildirimin izleyen gününden itibaren.
+İYUK|Vergi mahkemelerinde dava açma|30 gün|Ödeme emrine karşı 15 gün.
+İYUK|İstinaf ve Temyiz süresi|30 gün|İvedi yargılamada temyiz 15 gün.
+HMK|Cevap dilekçesi verme süresi|2 hafta|Dava dilekçesinin tebliğinden itibaren.
+HMK|İstinaf ve Temyiz başvuru süresi|2 hafta|Gerekçeli kararın tebliğinden itibaren.
+HMK|Eski hâle getirme talebi|2 hafta|Engelin ortadan kalkmasından itibaren.
+İcra-İflas|Ödeme emrine itiraz (Genel Haciz)|7 gün|Kambiyo senetlerinde 5 gün.
+İcra-İflas|İcra memuru işlemine şikâyet|7 gün|Öğrenme tarihinden itibaren.
+İcra-İflas|İhalenin feshi davası|7 gün|İhale tarihinden itibaren (en geç 1 yıl).
+CMK|İtiraz kanun yolu süresi|2 hafta|7499 s. Kanun ile 7 günden 2 haftaya çıktı.
+CMK|İstinaf ve Temyiz başvuru süresi|2 hafta|Kararın tebliğinden itibaren.
+CMK|Şikâyet süresi (TCK m.73)|6 ay|Fiil ve failin öğrenilmesinden itibaren.
+Anayasa|AYM Bireysel Başvuru süresi|30 gün|Olağan kanun yollarının tüketilmesinden itibaren.
+Anayasa|Somut norm denetimi bekleme|5 ay|AYM karar vermezse mahkeme yürürlükteki kurala göre karar verir.
+Medeni|Nişanın bozulması tazminat/iade|1 yıl|Nişanın sona ermesinden itibaren.
+Medeni|Soybağının reddi (Koca)|1 yıl|Doğumu ve baba olmadığını öğrenmeden itibaren.
+Borçlar|Haksız fiil zamanaşımı|2 yıl / 10 yıl|Öğrenmeden 2 yıl, her hâlde 10 yıl.
+Borçlar|Sebepsiz zenginleşme zamanaşımı|2 yıl / 10 yıl|Öğrenmeden 2 yıl, her hâlde 10 yıl.
+İş Hukuku|İşe iade arabuluculuk başvurusu|1 ay|Fesih bildiriminin tebliğinden itibaren.
+İş Hukuku|Kıdem ve ihbar tazminatı zamanaşımı|5 yıl|İş sözleşmesinin sona ermesinden itibaren.
+`).map((d,i) => ({ id:"dl_"+i, branch:d[0], title:d[1], duration:d[2], note:d[3] }));
+
+  const DEFAULT_TIMELINE = parsePipe(`
+1789|1789|Fransız İhtilali|Dünya|Ulus-devlet, eşitlik ve anayasacılık ilkelerinin dünyaya yayılması.|48.86|2.35|Paris, Fransa
+1798|1798|Napolyon'un Mısır Seferi|Ortadoğu|Modern Ortadoğu'da Batı müdahalelerinin başlangıç noktası.|30.04|31.24|Kahire, Mısır
+1805|1805|Kavalalı Mehmed Ali Paşa'nın Mısır Valiliği|Ortadoğu|Modern Mısır devletinin ve ordusunun temellerinin atılması.|30.04|31.24|Kahire, Mısır
+1808|1808|Sened-i İttifak|Osmanlı & Cumhuriyet|Padişahın yetkilerini ayanlar karşısında ilk kez sınırlayan belge.|41.01|28.98|İstanbul, Türkiye
+1826|1826|Vaka-i Hayriye|Osmanlı & Cumhuriyet|Yeniçeri Ocağı'nın kaldırılması ve modern ordunun kurulması.|41.01|28.98|İstanbul, Türkiye
+1830|1830|Fransa'nın Cezayir'i İşgali|Afrika|Kuzey Afrika'da 132 yıl sürecek Fransız sömürge döneminin başlangıcı.|36.75|3.06|Cezayir
+1839|1839|Tanzimat Fermanı|Osmanlı & Cumhuriyet|Osmanlı'da kanun önünde eşitlik ve hukuk devleti yolunda ilk büyük adım.|41.01|28.98|İstanbul, Türkiye
+1856|1856|Islahat Fermanı|Osmanlı & Cumhuriyet|Gayrimüslim tebaaya geniş haklar ve eşitlik düzenlemeleri.|41.01|28.98|İstanbul, Türkiye
+1869|1869|Süveyş Kanalı'nın Açılması|Ortadoğu|Akdeniz ile Kızıldeniz'in birleşerek küresel ticaret dengesini değiştirmesi.|30.58|32.27|Süveyş, Mısır
+1876|1876|I. Meşrutiyet ve Kanun-ı Esasi|Osmanlı & Cumhuriyet|Türk tarihinin ilk yazılı anayasasının yürürlüğe girmesi.|41.01|28.97|İstanbul, Türkiye
+1881|1881|Bardo Antlaşması|Afrika|Tunus'un Fransız himayesine girmesi.|36.80|10.18|Tunus
+1882|1882|İngiltere'nin Mısır'ı İşgali|Ortadoğu|Tel el-Kebir Muharebesi sonrası Süveyş ve Mısır'da İngiliz egemenliği.|30.55|31.78|Mısır
+1884|1884–1885|Berlin Konferansı|Afrika|Avrupalı güçlerin Afrika kıtasını sömürge bölgelerine ayırması.|52.52|13.40|Berlin, Almanya
+1896|1896|Adva Muharebesi|Afrika|Etiyopya'nın İtalya'yı yenerek bağımsızlığını koruduğu tarihî zafer.|14.16|38.90|Adva, Etiyopya
+1906|1906|İran Meşrutiyet Devrimi|Ortadoğu|İran'da anayasal monarşi ve ilk meclisin açılması.|35.69|51.39|Tahran, İran
+1908|1908|II. Meşrutiyet'in İlanı|Osmanlı & Cumhuriyet|Kanun-ı Esasi'nin yeniden yürürlüğe girmesi ve çok partili hayat.|40.64|22.94|Selanik
+1911|1911|Trablusgarp Savaşı|Afrika|İtalya'nın Libya'yı işgali ve Osmanlı'nın Kuzey Afrika'daki son toprağı.|32.89|13.19|Trablus, Libya
+1914|1914|I. Dünya Savaşı'nın Başlaması|Dünya|İmparatorlukların yıkılışına giden küresel savaş.|43.86|18.41|Saraybosna
+1915|1915|Çanakkale Zaferi|Osmanlı & Cumhuriyet|İtilaf devletlerinin Boğazları geçmesinin engellenmesi.|40.15|26.41|Çanakkale, Türkiye
+1916|1916|Sykes-Picot Antlaşması|Ortadoğu|Osmanlı Ortadoğu topraklarının İngiltere ve Fransa arasında gizli paylaşımı.|33.51|36.28|Şam, Suriye
+1917|1917|Balfour Deklarasyonu|Ortadoğu|Filistin'de Yahudi ulusal yurdu kurulmasına İngiliz desteği.|31.77|35.21|Kudüs
+1919|19 Mayıs 1919|Mustafa Kemal'in Samsun'a Çıkışı|Osmanlı & Cumhuriyet|Millî Mücadele'nin fiilen başlaması.|41.29|36.33|Samsun, Türkiye
+1920|23 Nisan 1920|TBMM'nin Açılışı|Osmanlı & Cumhuriyet|Ulusal egemenliğe dayalı meclisin Ankara'da açılması.|39.94|32.85|Ankara, Türkiye
+1922|1922|Saltanatın Kaldırılması|Osmanlı & Cumhuriyet|Osmanlı saltanatının sona ererek egemenliğin millete geçmesi.|39.94|32.85|Ankara, Türkiye
+1923|24 Temmuz 1923|Lozan Barış Antlaşması|Osmanlı & Cumhuriyet|Yeni Türk devletinin bağımsızlığının uluslararası tescili.|46.52|6.63|Lozan, İsviçre
+1923|29 Ekim 1923|Cumhuriyetin İlanı|Osmanlı & Cumhuriyet|Türkiye Cumhuriyeti'nin ilanı ve ilk Cumhurbaşkanının seçilmesi.|39.93|32.86|Ankara, Türkiye
+1924|3 Mart 1924|Halifeliğin Kaldırılması ve Tevhid-i Tedrisat|Osmanlı & Cumhuriyet|Eğitim birliği ve laik devlet yapısının temelleri.|39.93|32.86|Ankara, Türkiye
+1928|1928|Harf İnkılabı|Osmanlı & Cumhuriyet|Yeni Türk alfabesinin kabulü.|39.93|32.86|Ankara, Türkiye
+1931|1931|Ömer Muhtar'ın İdamı|Afrika|Libya'da İtalyan sömürgeciliğine karşı 20 yıllık direnişin simgesi.|32.11|20.07|Bingazi, Libya
+1932|1932|Suudi Arabistan Krallığı'nın Kuruluşu|Ortadoğu|Abdülaziz İbn Suud'un Arabistan Yarımadası'nı birleştirmesi.|24.71|46.67|Riyad, Suudi Arabistan
+1934|1934|Kadınlara Seçme ve Seçilme Hakkı|Osmanlı & Cumhuriyet|Türk kadınlarının milletvekili seçme ve seçilme hakkını kazanması.|39.93|32.86|Ankara, Türkiye
+1936|1936|Montrö Boğazlar Sözleşmesi|Osmanlı & Cumhuriyet|Türkiye'nin Boğazlar üzerinde tam egemenlik kazanması.|46.43|6.91|Montrö, İsviçre
+1939|1939|Hatay'ın Anavatana Katılması|Osmanlı & Cumhuriyet|Hatay Meclisi kararıyla Türkiye'ye katılım.|36.20|36.16|Antakya, Türkiye
+1945|1945|Birleşmiş Milletler'in Kuruluşu|Dünya|II. Dünya Savaşı sonrası uluslararası barış ve güvenlik örgütü.|40.75|-73.97|New York, ABD
+1948|1948|İsrail'in Kuruluşu ve Nekbe|Ortadoğu|İngiliz mandasının bitişi ve ilk Arap-İsrail Savaşı.|32.08|34.78|Tel Aviv / Kudüs
+1948|1948|Güney Afrika'da Apartheid Rejimi|Afrika|Yasal ırk ayrımcılığı sisteminin resmen yürürlüğe girmesi.|-25.75|28.23|Pretorya, Güney Afrika
+1952|1952|Türkiye'nin NATO'ya Katılımı|Osmanlı & Cumhuriyet|Soğuk Savaş döneminde Batı savunma ittifakına üyelik.|39.93|32.86|Ankara, Türkiye
+1952|1952|Mısır Hür Subaylar Devrimi|Ortadoğu|Monarşinin yıkılışı ve Cemal Abdülnasır dönemi.|30.04|31.24|Kahire, Mısır
+1953|1953|İran'da Musaddık'ın Devrilmesi|Ortadoğu|Petrolü millîleştiren Musaddık'ın Ajax Operasyonu ile uzaklaştırılması.|35.69|51.39|Tahran, İran
+1954|1954–1962|Cezayir Bağımsızlık Savaşı (FLN)|Afrika|Ulusal Kurtuluş Cephesi'nin Fransa'ya karşı yürüttüğü bağımsızlık savaşı.|36.75|3.06|Cezayir
+1956|1956|Süveyş Krizi|Ortadoğu|Nasır'ın kanalı millîleştirmesi sonrası uluslararası kriz.|30.58|32.27|Süveyş, Mısır
+1957|1957|Gana'nın Bağımsızlığı|Afrika|Kwame Nkrumah önderliğinde Sahra Altı'nda bağımsız olan ilk ülke.|5.60|-0.19|Akra, Gana
+1960|1960|Afrika Yılı|Afrika|Tek yılda 17 Afrika ülkesinin bağımsızlığını kazanması.|9.03|38.74|Addis Ababa, Etiyopya
+1963|1963|Afrika Birliği Örgütü (OAU)|Afrika|Kıta dayanışması ve sömürgecilikle mücadele örgütünün kuruluşu.|9.03|38.74|Addis Ababa, Etiyopya
+1967|1967|Altı Gün Savaşı|Ortadoğu|İsrail'in Sina, Batı Şeria, Gazze ve Golan'ı ele geçirmesi.|31.77|35.21|Kudüs
+1974|1974|Kıbrıs Barış Harekâtı|Osmanlı & Cumhuriyet|1960 Garanti Antlaşması'na dayanılarak adaya müdahale edilmesi.|35.18|33.36|Lefkoşa, Kıbrıs
+1979|1979|İran İslam Devrimi|Ortadoğu|Şah rejiminin yıkılması ve İslam Cumhuriyeti'nin kuruluşu.|35.69|51.39|Tahran, İran
+1989|1989|Berlin Duvarı'nın Yıkılışı|Dünya|Soğuk Savaş'ın ve Avrupa'daki bölünmenin simgesel sonu.|52.52|13.40|Berlin, Almanya
+1993|1993|Oslo İlkeler Bildirgesi|Ortadoğu|İsrail ve FKÖ arasında karşılıklı tanıma ve özerklik süreci.|31.77|35.21|Kudüs / Oslo
+1994|1994|Apartheid'in Sonu ve Mandela|Afrika|Güney Afrika'da ırk ayrımcılığının bitişi ve Mandela'nın seçilmesi.|-25.75|28.23|Pretorya, Güney Afrika
+2010|2010–2011|Tunus Yasemin Devrimi|Afrika|Kuzey Afrika ve Ortadoğu'da Arap Baharı sürecini başlatan halk hareketi.|36.80|10.18|Tunus
+`).map((e,i) => ({ id:"ev_"+i, year:Number(e[0]), label:e[1], title:e[2], cat:e[3], summary:e[4], lat:Number(e[5]), lon:Number(e[6]), place:e[7] }));
+
+  const SUMMARIES = parsePipe(`
+Osmanlı & Cumhuriyet|Tanzimat'tan Meşrutiyet'e (1839–1908)|Osmanlı modernleşmesi, hukuk devleti ve anayasacılık arayışıyla şekillendi. Sened-i İttifak, Tanzimat, Islahat ve Kanun-ı Esasi bu sürecin ana kilometre taşlarıdır. II. Meşrutiyet ile çok partili siyasi kültür başladı.|Tanzimat, Kanun-ı Esasi, Meşrutiyet|39.9|32.8
+Osmanlı & Cumhuriyet|Millî Mücadele ve Cumhuriyet (1919–1938)|Samsun'a çıkışla başlayan ulusal direniş, TBMM'nin açılışı ve Lozan ile tam bağımsızlığa ulaştı. Cumhuriyetin ilanı, laik hukuk reformları ve Montrö ile modern devlet pekişti.|TBMM, Lozan, Laiklik, Montrö|39.9|32.8
+Osmanlı & Cumhuriyet|Çok Partili Hayat ve Soğuk Savaş (1946–1980)|1946'da çok partili sisteme geçildi, 1952'de NATO üyeliğiyle Batı blokuna eklemlenildi. 1961 Anayasası sosyal hukuk devletini güçlendirdi; 1974 Kıbrıs Barış Harekâtı dış politikada kırılma yarattı.|NATO, 1961 Anayasası, Kıbrıs|39.9|32.8
+Ortadoğu|Mandalar ve Sınırların Çizilmesi (1916–1948)|I. Dünya Savaşı sonrası Sykes-Picot ve Balfour süreciyle Ortadoğu'da yeni sınırlar ve manda yönetimleri kuruldu. 1948'de İsrail'in kuruluşu ve Nekbe, bölgeyi on yıllarca sürecek çatışmaya sürükledi.|Sykes-Picot, Balfour, Manda|31.8|35.2
+Ortadoğu|Pan-Arabizm ve Petrol Siyaseti (1952–1973)|Mısır'da Nasır'ın Süveyş'i millîleştirmesi ve İran'da Musaddık'ın petrol hamlesi bölge siyasetini sarstı. 1967 Altı Gün ve 1973 Yom Kippur savaşları diplomatik dengeleri değiştirdi.|Nasır, Süveyş, OPEC|30.0|31.2
+Ortadoğu|1979 Kırılması ve Modern Ortadoğu|1979 İran İslam Devrimi, Camp David ve ardından gelen İran-Irak ile Körfez savaşları bölgenin jeopolitik mimarisini yeniden kurdu. 1993 Oslo süreci ise kalıcı barışa ulaşamadı.|1979 Devrimi, Körfez, Oslo|35.7|51.4
+Afrika|Afrika'nın Paylaşılması (1884–1914)|Berlin Konferansı ile Avrupalı güçler kıtayı yapay sınırlarla paylaştı. Yalnızca Etiyopya (1896 Adva Zaferi) ve Liberya sömürgeleşmeden kalabildi.|Berlin Konferansı, Adva|9.0|38.7
+Afrika|Kuzey Afrika (Mağrip) Direnişi|1830 Cezayir işgali ve 1911 Trablusgarp sonrası Ömer Muhtar ve FLN gibi hareketler uzun soluklu bağımsızlık mücadelesi yürüttü. 1962 Evian Antlaşması ile Cezayir bağımsız oldu.|Ömer Muhtar, FLN, Mağrip|36.7|3.1
+Afrika|Sahra Altı Dekolonizasyon (1957–1975)|1957'de Gana'nın bağımsızlığı ve 1960 Afrika Yılı ile sömürge imparatorlukları hızla çözüldü. 1963'te OAU kuruldu; 1975'te Portekiz sömürgeleri bağımsızlığa kavuştu.|Gana, Afrika Yılı, OAU|5.6|-0.2
+Afrika|Güney ve Doğu Afrika Dönüşümü|Güney Afrika'da 1948'de kurulan Apartheid rejimi, Nelson Mandela ve ANC'nin mücadelesiyle 1994'te sona erdi. Aynı yıl Ruanda'daki trajedi uluslararası müdahale tartışmalarını tetikledi.|Apartheid, Mandela, ANC|-25.7|28.2
+`).map((s,i) => ({ id:"sm_"+i, region:s[0], title:s[1], text:s[2], tags:s[3], lat:Number(s[4]), lon:Number(s[5]) }));
+
+  const CLUE_QUIZ = parsePipe(`
+Sened-i İttifak|1808 yılında İstanbul'da imzalandı.|Alemdar Mustafa Paşa aracılık etti.|Padişahın yetkilerini ayanlar karşısında ilk kez sınırlayan belgedir.|Tanzimat Fermanı;Islahat Fermanı;Kanun-ı Esasi|Osmanlı & Cumhuriyet
+Tanzimat Fermanı|1839 yılında Gülhane Parkı'nda okundu.|Mustafa Reşid Paşa tarafından hazırlandı.|Osmanlı'da kanun önünde eşitlik ilkesini ilan eden fermandır.|Islahat Fermanı;Sened-i İttifak;Kanun-ı Esasi|Osmanlı & Cumhuriyet
+Kanun-ı Esasi|1876 yılında ilan edildi.|Mithat Paşa komisyonu hazırladı.|Türk tarihinin ilk yazılı anayasasıdır.|Teşkilat-ı Esasiye;Tanzimat Fermanı;Sened-i İttifak|Osmanlı & Cumhuriyet
+Lozan Barış Antlaşması|İsviçre'de imzalandı.|İsmet İnönü Türk heyetine başkanlık etti.|24 Temmuz 1923'te Türkiye'nin bağımsızlığını tescil etti.|Mudanya Ateşkesi;Montrö Sözleşmesi;Sevr Antlaşması|Osmanlı & Cumhuriyet
+Tevhid-i Tedrisat|3 Mart 1924'te kabul edildi.|Eğitim-öğretim kurumlarını tek çatı altında topladı.|Milli Eğitim Bakanlığı'na bağlı laik eğitim sistemini kurdu.|Harf İnkılabı;Medeni Kanun;Takrir-i Sükun|Osmanlı & Cumhuriyet
+Montrö Boğazlar Sözleşmesi|1936 yılında imzalandı.|Boğazlar Komisyonu kaldırıldı.|Türkiye'ye Boğazlar üzerinde tam egemenlik verdi.|Lozan Antlaşması;Balkan Antantı;Sadabat Paktı|Osmanlı & Cumhuriyet
+Hatay'ın Katılması|1939 yılında gerçekleşti.|Tayfur Sökmen devlet başkanlığı yaptı.|Hatay Meclisi'nin kararıyla Türkiye'ye katıldı.|Kıbrıs Harekâtı;Musul Sorunu;Ege Adaları|Osmanlı & Cumhuriyet
+Kıbrıs Barış Harekâtı|1974 yazında gerçekleştirildi.|Bülent Ecevit hükümeti karar aldı.|1960 Garanti Antlaşması'na dayanılarak adaya müdahale edildi.|Kardak Krizi;Johnson Mektubu;Hatay Sorunu|Osmanlı & Cumhuriyet
+Süveyş Kanalı|1869 yılında gemi trafiğine açıldı.|Ferdinand de Lesseps projeyi yürüttü.|Akdeniz ile Kızıldeniz'i birbirine bağlar.|Panama Kanalı;Kiel Kanalı;Korint Kanalı|Ortadoğu
+Sykes-Picot Antlaşması|1916'da gizlice imzalandı.|İngiltere ve Fransa arasında yapıldı.|Osmanlı'nın Ortadoğu topraklarını paylaştı.|Balfour Deklarasyonu;San Remo Konferansı;Sevr Antlaşması|Ortadoğu
+Balfour Deklarasyonu|1917 tarihli kısa bir mektuptur.|İngiltere Dışişleri Bakanı tarafından yazıldı.|Filistin'de Yahudi ulusal yurdu kurulmasına destek verdi.|Sykes-Picot;Camp David;Oslo Anlaşması|Ortadoğu
+Cemal Abdülnasır|1952 Hür Subaylar hareketinin lideridir.|1956'da Süveyş Kanalı'nı millîleştirdi.|Pan-Arabizm akımının en güçlü önderidir.|Enver Sedat;Hüsnü Mübarek;Kaddafi|Ortadoğu
+Muhammed Musaddık|1951'de İran Başbakanı oldu.|İngiliz-İran Petrol Şirketi'ni millîleştirdi.|1953'te Ajax Operasyonu ile devrildi.|Rıza Şah;Humeyni;Şah Muhammed Rıza|Ortadoğu
+Altı Gün Savaşı|Haziran 1967'de gerçekleşti.|İsrail ile Mısır, Suriye ve Ürdün arasında yapıldı.|Sina, Batı Şeria, Gazze ve Golan İsrail kontrolüne geçti.|Yom Kippur Savaşı;Süveyş Krizi;1948 Savaşı|Ortadoğu
+1979 İran İslam Devrimi|Şah Muhammed Rıza Pehlevi ülkeyi terk etti.|Ayetullah Humeyni Tahran'a döndü.|İran'da monarşi yıkılarak İslam Cumhuriyeti kuruldu.|1906 Meşrutiyet;1953 Darbesi;Irak Devrimi|Ortadoğu
+Oslo İlkeler Bildirgesi|1993 yılında imzalandı.|İsrail ve FKÖ birbirini resmen tanıdı.|Filistin özerk yönetiminin temellerini attı.|Camp David;Balfour;San Remo|Ortadoğu
+Berlin Konferansı|1884–1885 yıllarında toplandı.|Otto von Bismarck ev sahipliği yaptı.|Avrupalı güçlerin Afrika kıtasını paylaştığı konferanstır.|Viyana Kongresi;Paris Barış Konferansı;Yalta Konferansı|Afrika
+Adva Muharebesi|1896 yılında gerçekleşti.|İmparator II. Menelik ordusuna komuta etti.|Etiyopya'nın İtalya'yı yenerek bağımsızlığını koruduğu savaştır.|Tel el-Kebir;Omdurman;Isandlwana|Afrika
+Ömer Muhtar|Çöl Aslanı lakabıyla anılır.|1931'de İtalyanlar tarafından idam edildi.|Libya'da İtalyan sömürgeciliğine karşı 20 yıl direniş örgütledi.|Abdülkadir Cezayiri;Urabi Paşa;Mehdi|Afrika
+Cezayir Bağımsızlık Savaşı|1954–1962 yılları arasında sürdü.|Evian Antlaşması ile sona erdi.|FLN'nin Fransa'ya karşı yürüttüğü bağımsızlık savaşıdır.|Mau Mau;Biafra Savaşı;Rif Savaşı|Afrika
+Kwame Nkrumah|Pan-Afrikanizm'in öncü liderlerindendir.|1957'de ülkesini bağımsızlığa taşıdı.|Gana'nın ilk başbakanı ve cumhurbaşkanıdır.|Patrice Lumumba;Jomo Kenyatta;Julius Nyerere|Afrika
+Afrika Yılı|1960 yılına verilen isimdir.|Sömürge imparatorluklarının hızla çözüldüğü dönemdir.|Tek yılda 17 Afrika ülkesinin bağımsız olduğu yıldır.|Bandung Yılı;Apartheid Yılı;Süveyş Yılı|Afrika
+Afrika Birliği Örgütü (OAU)|1963 yılında Addis Ababa'da kuruldu.|32 bağımsız Afrika devleti kurucu oldu.|Kıta dayanışması ve sömürgecilikle mücadele örgütüdür.|Arap Birliği;Bağlantısızlar;ECOWAS|Afrika
+Nelson Mandela|27 yıl hapiste kaldı.|ANC lideri olarak ırk ayrımcılığına karşı mücadele etti.|1994'te Güney Afrika'nın ilk siyah devlet başkanı oldu.|Desmond Tutu;Patrice Lumumba;Robert Mugabe|Afrika
+Frantz Fanon|Martinik doğumlu psikiyatrist ve düşünürdür.|Cezayir bağımsızlık hareketine katıldı.|Yeryüzünün Lanetlileri eserinin yazarıdır.|Edward Said;Aimé Césaire;Wole Soyinka|Afrika
+Fransız İhtilali|1789'da Bastille baskınıyla simgeleşti.|İnsan ve Yurttaş Hakları Bildirisi yayımlandı.|Milliyetçilik ve anayasacılık akımlarını dünyaya yaydı.|Amerikan Devrimi;Sanayi Devrimi;1848 Devrimleri|Dünya
+Sanayi Devrimi|18. yüzyıl sonlarında İngiltere'de başladı.|Buhar makinesi üretimi dönüştürdü.|Fabrika sistemini ve modern işçi sınıfını doğurdu.|Rönesans;Reform;Coğrafi Keşifler|Dünya
+Birleşmiş Milletler|1945'te San Francisco'da kuruldu.|Milletler Cemiyeti'nin yerini aldı.|Güvenlik Konseyi'nde 5 daimi üyenin veto yetkisi vardır.|NATO;Avrupa Konseyi;Varşova Paktı|Dünya
+Bandung Konferansı|1955'te Endonezya'da toplandı.|29 Asya ve Afrika ülkesi katıldı.|Bağlantısızlar Hareketi'nin temelini attı.|Yalta Konferansı;Potsdam;Berlin Konferansı|Dünya
+Berlin Duvarı'nın Yıkılışı|Kasım 1989'da gerçekleşti.|Doğu ve Batı Almanya'nın birleşmesinin yolunu açtı.|Soğuk Savaş'ın simgesel bitişidir.|Küba Krizi;Prag Baharı;Kore Ateşkesi|Dünya
+`).map((q,i) => ({ id:"cq_"+i, answer:q[0], clues:[q[1],q[2],q[3]], wrong:q[4].split(";"), cat:q[5] }));
+
+  // EKSİKSİZ ISO-3166 TÜRKÇE ÜLKE & BAŞKENT KATALOĞU (~195 ÜLKE & BÖLGE)
+  const COUNTRIES = parsePipe(`
+792|TR|Türkiye|Ankara|39.0|35.2|Ortadoğu|2|Geç Osmanlı reformları ve Millî Mücadele mirası üzerine 1923'te kurulan Cumhuriyet.
+818|EG|Mısır|Kahire|26.8|30.8|Ortadoğu|2|Nil Vadisi ve Süveyş Kanalı ile küresel jeopolitiğin kalbi.
+364|IR|İran|Tahran|32.4|53.7|Ortadoğu|2|1906 Meşrutiyet, 1953 Musaddık ve 1979 İslam Devrimi ile kilit aktör.
+368|IQ|Irak|Bağdat|33.2|43.7|Ortadoğu|2|Mezopotamya uygarlıklarının beşiği; 1958 devrimi ve Körfez savaşları.
+760|SY|Suriye|Şam|34.8|39.0|Ortadoğu|2|Levant'ın kalbi; 1920 Fransız mandası ve 1946 bağımsızlığı.
+682|SA|Suudi Arabistan|Riyad|23.9|45.1|Ortadoğu|2|1932'de kurulan, petrol kaynakları ve kutsal şehirleriyle öne çıkan krallık.
+376|IL|İsrail|Kudüs|31.0|34.8|Ortadoğu|1|1948'de kuruldu; Arap-İsrail savaşları ve bölge dengelerinin odağı.
+275|PS|Filistin|Kudüs|31.9|35.2|Ortadoğu|1|1917 Balfour, 1948 Nekbe ve 1993 Oslo süreciyle modern Ortadoğu'nun merkezi.
+400|JO|Ürdün|Amman|30.6|36.2|Ortadoğu|1|Haşimi Krallığı; Levant ve Arap Yarımadası arasında köprü.
+422|LB|Lübnan|Beyrut|33.9|35.9|Ortadoğu|1|Doğu Akdeniz'in tarihsel ticaret ve kültür merkezi.
+887|YE|Yemen|Sana|15.6|48.5|Ortadoğu|1|Babülmendep Boğazı'na hâkim stratejik güney Arabistan ülkesi.
+512|OM|Umman|Maskat|21.5|55.9|Ortadoğu|1|Hürmüz Boğazı ve Hint Okyanusu kıyısında denizci sultanlık.
+784|AE|BAE|Abu Dabi|23.4|53.8|Ortadoğu|1|Basra Körfezi'nde finans ve ticaret merkezi.
+634|QA|Katar|Doha|25.4|51.2|Ortadoğu|0|Basra Körfezi yarımadasında enerji ve diplomasi merkezi.
+414|KW|Kuveyt|Kuveyt|29.3|47.5|Ortadoğu|0|Basra Körfezi kuzeyinde petrol zengini emirlik.
+048|BH|Bahreyn|Manama|26.0|50.5|Ortadoğu|0|Basra Körfezi'nde ada krallığı.
+196|CY|Kıbrıs|Lefkoşa|35.1|33.4|Ortadoğu|1|Doğu Akdeniz'in stratejik adası; 1974 Barış Harekâtı.
+031|AZ|Azerbaycan|Bakü|40.1|47.6|Asya|1|Hazar kıyısında enerji ve Kafkasya'nın kilit ülkesi.
+268|GE|Gürcistan|Tiflis|42.3|43.4|Asya|1|Karadeniz ile Kafkas Dağları arasında stratejik geçiş ülkesi.
+051|AM|Ermenistan|Erivan|40.1|45.0|Asya|1|Güney Kafkasya'da kara ülkesi.
+276|DE|Almanya|Berlin|51.2|10.4|Avrupa|2|1871 birleşmesi, iki Dünya Savaşı ve 1989 Berlin Duvarı'nın yıkılışı.
+250|FR|Fransa|Paris|46.2|2.2|Avrupa|2|1789 Fransız İhtilali'nin ve sömürge imparatorluğunun merkezi.
+826|GB|İngiltere|Londra|55.4|-3.4|Avrupa|2|Sanayi Devrimi ve küresel deniz imparatorluğunun merkezi.
+380|IT|İtalya|Roma|41.9|12.6|Avrupa|2|Roma mirası, Rönesans ve 1861 İtalyan birliği.
+724|ES|İspanya|Madrid|40.5|-3.7|Avrupa|2|İber Yarımadası ve Atlas Okyanusu geçiş noktası.
+620|PT|Portekiz|Lizbon|39.4|-8.2|Avrupa|1|Coğrafi keşiflerin öncüsü İber ülkesi.
+300|GR|Yunanistan|Atina|39.1|21.8|Avrupa|2|Antik Yunan mirası ve Ege komşusu.
+616|PL|Polonya|Varşova|51.9|19.1|Avrupa|2|Orta Avrupa'nın kilit ülkesi.
+804|UA|Ukrayna|Kiev|48.4|31.2|Avrupa|2|Karadeniz'in kuzeyinde stratejik Doğu Avrupa ülkesi.
+643|RU|Rusya|Moskova|61.5|105.3|Avrupa|2|Avrasya'ya yayılan tarihsel büyük güç.
+112|BY|Belarus|Minsk|53.7|28.0|Avrupa|1|Doğu Avrupa'da kara ülkesi.
+642|RO|Romanya|Bükreş|45.9|25.0|Avrupa|1|Karadeniz kıyısında Balkan-Orta Avrupa ülkesi.
+100|BG|Bulgaristan|Sofya|42.7|25.5|Avrupa|1|Türkiye'nin kuzeybatı komşusu Balkan ülkesi.
+688|RS|Sırbistan|Belgrad|44.0|21.0|Avrupa|1|Balkanlar'ın merkezinde Tuna havzası ülkesi.
+191|HR|Hırvatistan|Zagreb|45.1|15.2|Avrupa|1|Adriyatik kıyısında Balkan ve Orta Avrupa ülkesi.
+070|BA|Bosna-Hersek|Saraybosna|43.9|17.7|Avrupa|1|Osmanlı mirası ve 1995 Dayton Antlaşması.
+008|AL|Arnavutluk|Tiran|41.2|20.2|Avrupa|1|Adriyatik kıyısında 1912'de bağımsız olan Balkan ülkesi.
+807|MK|Kuzey Makedonya|Üsküp|41.6|21.7|Avrupa|0|Balkanlar'ın merkezinde kara ülkesi.
+499|ME|Karadağ|Podgoritsa|42.7|19.4|Avrupa|0|Adriyatik kıyısında Balkan devleti.
+-99|XK|Kosova|Priştine|42.6|20.9|Avrupa|0|2008'de bağımsızlığını ilan eden Balkan ülkesi.
+705|SI|Slovenya|Ljubljana|46.1|14.8|Avrupa|0|Alpler ile Adriyatik arasında Orta Avrupa ülkesi.
+348|HU|Macaristan|Budapeşte|47.2|19.5|Avrupa|1|Tuna havzasında Orta Avrupa ülkesi.
+203|CZ|Çekya|Prag|49.8|15.5|Avrupa|1|Bohemya merkezli Orta Avrupa ülkesi.
+703|SK|Slovakya|Bratislava|48.7|19.7|Avrupa|1|Karpatlar ve Tuna arasında Orta Avrupa ülkesi.
+040|AT|Avusturya|Viyana|47.5|14.6|Avrupa|1|Eski Habsburg İmparatorluğu'nun merkezi.
+756|CH|İsviçre|Bern|46.8|8.2|Avrupa|1|Tarafsız diplomasi merkezi; Lozan ve Montrö'ye ev sahipliği yaptı.
+528|NL|Hollanda|Amsterdam|52.1|5.3|Avrupa|1|Kuzey Denizi kıyısında denizcilik ve ticaret ülkesi.
+056|BE|Belçika|Brüksel|50.5|4.5|Avrupa|1|AB ve NATO kurumlarının merkezi.
+442|LU|Lüksemburg|Lüksemburg|49.8|6.1|Avrupa|0|Batı Avrupa'da finans merkezi büyük dukalık.
+208|DK|Danimarka|Kopenhag|56.3|9.5|Avrupa|1|Kuzey Denizi ve Baltık geçişinde İskandinav krallığı.
+752|SE|İsveç|Stokholm|60.1|18.6|Avrupa|2|İskandinavya'nın en büyük ülkesi.
+578|NO|Norveç|Oslo|60.5|8.5|Avrupa|2|Kuzey Avrupa'nın enerji zengini kıyı ülkesi.
+246|FI|Finlandiya|Helsinki|61.9|25.7|Avrupa|1|Kuzey Avrupa'da Baltık ülkesi.
+352|IS|İzlanda|Reykjavik|65.0|-19.0|Avrupa|1|Kuzey Atlantik'te volkanik ada ülkesi.
+372|IE|İrlanda|Dublin|53.1|-8.2|Avrupa|1|Atlas Okyanusu kıyısında ada cumhuriyeti.
+233|EE|Estonya|Tallinn|58.6|25.0|Avrupa|1|Baltık kıyısında dijitalleşmesiyle tanınan ülke.
+428|LV|Letonya|Riga|56.9|24.6|Avrupa|1|Baltık Denizi kıyısında Orta Baltık ülkesi.
+440|LT|Litvanya|Vilnius|55.2|23.9|Avrupa|1|Baltık ülkelerinin en güneyindeki devlet.
+498|MD|Moldova|Kişinev|47.4|28.4|Avrupa|0|Romanya ile Ukrayna arasında Doğu Avrupa ülkesi.
+470|MT|Malta|Valletta|35.9|14.4|Avrupa|0|Orta Akdeniz'de stratejik ada devleti.
+020|AD|Andorra|Andorra la Vella|42.5|1.5|Avrupa|0|Pirene Dağları'nda prenslik.
+492|MC|Monako|Monako|43.7|7.4|Avrupa|0|Fransız Rivierası'nda şehir devleti.
+674|SM|San Marino|San Marino|43.9|12.5|Avrupa|0|İtalya içinde en eski cumhuriyet.
+336|VA|Vatikan|Vatikan|41.9|12.4|Avrupa|0|Roma içinde Katolik dünyasının merkezi.
+438|LI|Lihtenştayn|Vaduz|47.2|9.5|Avrupa|0|İsviçre ile Avusturya arasında prenslik.
+504|MA|Fas|Rabat|31.8|-7.1|Afrika|2|Cebelitarık Boğazı'nın güney kapısı, 1956 bağımsızlığı.
+732|EH|Batı Sahra|Layun|24.2|-12.9|Afrika|0|Kuzeybatı Afrika kıyısında ihtilaflı bölge.
+012|DZ|Cezayir|Cezayir|28.0|1.7|Afrika|2|1830 Fransız işgali ve 1954–1962 FLN bağımsızlık savaşı.
+788|TN|Tunus|Tunus|33.9|9.5|Afrika|1|1881 Bardo Antlaşması ve 2010 Yasemin Devrimi.
+434|LY|Libya|Trablus|26.3|17.2|Afrika|2|1911 Trablusgarp, Ömer Muhtar direnişi ve 1969 devrimi.
+729|SD|Sudan|Hartum|12.9|30.2|Afrika|2|Nil'in birleştiği topraklar ve Mehdi Ayaklanması.
+728|SS|Güney Sudan|Cuba|6.9|31.3|Afrika|1|2011'de Sudan'dan ayrılarak bağımsız olan en genç BM üyesi.
+231|ET|Etiyopya|Addis Ababa|9.1|40.5|Afrika|2|1896 Adva Zaferi ile sömürgeleşmeyen ülke ve OAU merkezi.
+232|ER|Eritre|Asmara|15.2|39.8|Afrika|1|Kızıldeniz kıyısında 1993'te bağımsız olan ülke.
+262|DJ|Cibuti|Cibuti|11.8|42.6|Afrika|0|Babülmendep girişinde stratejik liman devleti.
+706|SO|Somali|Mogadişu|5.2|46.2|Afrika|1|Afrika Boynuzu'nda Hint Okyanusu kıyısı ülkesi.
+404|KE|Kenya|Nairobi|0.0|37.9|Afrika|2|1952 Mau Mau direnişi ve Doğu Afrika merkezi.
+834|TZ|Tanzanya|Dodoma|-6.4|34.9|Afrika|1|Doğu Afrika'da Kilimanjaro ve Zanzibar'ın ülkesi.
+800|UG|Uganda|Kampala|1.4|32.3|Afrika|1|Victoria Gölü kıyısında Doğu Afrika ülkesi.
+646|RW|Ruanda|Kigali|-1.9|29.9|Afrika|0|1994 Ruanda Soykırımı ve ardından yeniden inşa süreci.
+108|BI|Burundi|Gitega|-3.4|29.9|Afrika|0|Büyük Göller bölgesinde Orta Afrika ülkesi.
+566|NG|Nijerya|Abuja|9.1|8.7|Afrika|2|Afrika'nın en kalabalık ülkesi ve Batı Afrika ekonomisi.
+288|GH|Gana|Akra|7.9|-1.0|Afrika|1|1957'de Kwame Nkrumah ile Sahra Altı'nda ilk bağımsız ülke.
+384|CI|Fildişi Sahili|Yamoussoukro|7.5|-5.5|Afrika|1|Batı Afrika kıyısında kakao ve ticaret merkezi.
+686|SN|Senegal|Dakar|14.5|-14.5|Afrika|1|Batı Afrika'nın kültürel ve entelektüel merkezi.
+466|ML|Mali|Bamako|17.6|-4.0|Afrika|1|Sahra ve Sahel kuşağında Timbuktu mirası.
+562|NE|Nijer|Niamey|17.6|8.1|Afrika|1|Sahra'nın kalbinde geniş yüzölçümlü Sahel ülkesi.
+148|TD|Çad|Encemine|15.5|18.7|Afrika|1|Orta Afrika ile Sahra arasında kara ülkesi.
+478|MR|Moritanya|Nuakşot|21.0|-10.9|Afrika|1|Atlas Okyanusu ile Sahra arasında Mağrip-Sahel köprüsü.
+854|BF|Burkina Faso|Ouagadougou|12.2|-1.6|Afrika|1|Batı Afrika iç kesiminde Sahel ülkesi.
+324|GN|Gine|Konakri|9.9|-9.7|Afrika|1|Batı Afrika'da boksit kaynaklarıyla bilinen ülke.
+624|GW|Gine-Bissau|Bissau|11.8|-15.2|Afrika|0|1974'te Portekiz'den bağımsız olan Batı Afrika ülkesi.
+270|GM|Gambiya|Banjul|13.4|-15.3|Afrika|0|Senegal'in içinde nehir boyunca uzanan ülke.
+694|SL|Sierra Leone|Freetown|8.5|-11.8|Afrika|0|Batı Afrika kıyısında ülke.
+430|LR|Liberya|Monrovia|6.4|-9.4|Afrika|0|1847'de özgürleşmiş Afrikalılarca kurulan cumhuriyet.
+768|TG|Togo|Lomé|8.6|0.8|Afrika|0|Gine Körfezi kıyısında dar koridor ülkesi.
+204|BJ|Benin|Porto-Novo|9.3|2.3|Afrika|0|Batı Afrika'da Gine Körfezi ülkesi.
+120|CM|Kamerun|Yaoundé|7.4|12.4|Afrika|1|Batı ile Orta Afrika arasında geçiş ülkesi.
+140|CF|Orta Afrika Cum.|Bangui|6.6|20.9|Afrika|1|Kıtanın coğrafi merkezinde kara ülkesi.
+266|GA|Gabon|Libreville|-0.8|11.6|Afrika|0|Ekvator çizgisinde orman ve petrol ülkesi.
+226|GQ|Ekvator Ginesi|Malabo|1.7|10.3|Afrika|0|Orta Afrika kıyısında ülke.
+178|CG|Kongo Cum.|Brazzaville|-0.2|15.8|Afrika|1|Kongo Nehri'nin batı yakasında Orta Afrika ülkesi.
+180|CD|Kongo DC|Kinşasa|-4.0|21.8|Afrika|2|II. Leopold sömürüsü ve 1960 Patrice Lumumba krizi.
+024|AO|Angola|Luanda|-11.2|17.9|Afrika|2|1975'te Portekiz sömürgeciliğinden bağımsızlık.
+894|ZM|Zambiya|Lusaka|-13.1|27.8|Afrika|1|Güney-Orta Afrika'da bakır kuşağı ülkesi.
+716|ZW|Zimbabve|Harare|-19.0|29.2|Afrika|1|1980'de çoğunluk yönetimine geçen Güney Afrika ülkesi.
+454|MW|Malavi|Lilongwe|-13.3|34.3|Afrika|0|Malavi Gölü kıyısında Güneydoğu Afrika ülkesi.
+508|MZ|Mozambik|Maputo|-18.7|35.5|Afrika|1|1975'te Portekiz'den bağımsız olan Hint Okyanusu ülkesi.
+450|MG|Madagaskar|Antananarivo|-18.8|46.9|Afrika|1|Hint Okyanusu'nda dünyanın dördüncü büyük adası.
+516|NA|Namibya|Windhoek|-22.6|17.1|Afrika|1|1990'da Güney Afrika yönetiminden bağımsız olan ülke.
+072|BW|Botsvana|Gaborone|-22.3|24.7|Afrika|1|Kalahari Çölü ve elmas ekonomisiyle tanınan ülke.
+710|ZA|Güney Afrika|Pretorya|-30.6|22.9|Afrika|2|Apartheid rejiminin 1994'te Nelson Mandela ile sona ermesi.
+426|LS|Lesotho|Maseru|-29.6|28.2|Afrika|0|Güney Afrika topraklarıyla çevrili dağ krallığı.
+748|SZ|Esvatini|Mbabane|-26.5|31.5|Afrika|0|Güney Afrika'da geleneksel krallık.
+132|CV|Yeşil Burun|Praia|16.0|-24.0|Afrika|0|Atlas Okyanusu'nda ada cumhuriyeti.
+678|ST|São Tomé ve Príncipe|São Tomé|0.2|6.6|Afrika|0|Gine Körfezi'nde ada devleti.
+174|KM|Komorlar|Moroni|-11.9|43.9|Afrika|0|Mozambik Kanalı'nda takımada ülkesi.
+480|MU|Mauritius|Port Louis|-20.3|57.6|Afrika|0|Hint Okyanusu'nda ada ülkesi.
+690|SC|Seyşeller|Victoria|-4.7|55.5|Afrika|0|Hint Okyanusu'nda takımada devleti.
+156|CN|Çin|Pekin|35.9|104.2|Asya|2|Doğu Asya'nın kadim uygarlığı ve modern küresel güç.
+356|IN|Hindistan|Yeni Delhi|20.6|79.0|Asya|2|1947 bağımsızlığı ve Güney Asya'nın en büyük demokrasisi.
+392|JP|Japonya|Tokyo|36.2|138.3|Asya|2|Meiji Restorasyonu ile hızla modernleşen ada devleti.
+410|KR|Güney Kore|Seul|35.9|127.8|Asya|2|Kore Savaşı sonrası hızlı sanayileşme örneği.
+408|KP|Kuzey Kore|Pyongyang|40.3|127.5|Asya|1|Kore Yarımadası'nın kuzeyinde kapalı rejim.
+496|MN|Moğolistan|Ulan Batur|46.9|103.8|Asya|1|Rusya ile Çin arasında geniş bozkır ülkesi.
+158|TW|Tayvan|Taipei|23.7|121.0|Asya|1|Doğu Asya'da yüksek teknoloji adası.
+586|PK|Pakistan|İslamabad|30.4|69.3|Asya|2|1947'de kurulan Güney Asya devleti.
+004|AF|Afganistan|Kabil|33.9|67.7|Asya|2|Orta ve Güney Asya kavşağında dağlık ülke.
+050|BD|Bangladeş|Dakka|23.7|90.4|Asya|1|Ganj-Brahmaputra deltasında kalabalık ülke.
+524|NP|Nepal|Katmandu|28.4|84.1|Asya|1|Himalayalar'da Everest'e ev sahipliği yapan ülke.
+064|BT|Butan|Thimphu|27.5|90.4|Asya|0|Doğu Himalayalar'da küçük krallık.
+144|LK|Sri Lanka|Kolombo|7.9|80.8|Asya|1|Hindistan güneyinde Hint Okyanusu ada ülkesi.
+462|MV|Maldivler|Malé|3.2|73.2|Asya|0|Hint Okyanusu'nda mercan adaları devleti.
+398|KZ|Kazakistan|Astana|48.0|66.9|Asya|2|Orta Asya'nın en geniş yüzölçümlü ülkesi.
+860|UZ|Özbekistan|Taşkent|41.4|64.6|Asya|1|İpek Yolu'nun Semerkant ve Buhara mirası.
+795|TM|Türkmenistan|Aşkabat|39.0|59.6|Asya|1|Hazar doğusunda doğal gaz zengini Orta Asya ülkesi.
+417|KG|Kırgızistan|Bişkek|41.2|74.8|Asya|1|Tanrı Dağları'nda Orta Asya cumhuriyeti.
+762|TJ|Tacikistan|Duşanbe|38.9|71.3|Asya|1|Pamir Dağları'nda Orta Asya ülkesi.
+360|ID|Endonezya|Cakarta|-0.8|113.9|Asya|2|1955 Bandung Konferansı'na ev sahipliği yapan takımada ülkesi.
+458|MY|Malezya|Kuala Lumpur|4.2|102.0|Asya|1|Malakka Boğazı kıyısında Güneydoğu Asya ülkesi.
+702|SG|Singapur|Singapur|1.3|103.8|Asya|0|Malakka Boğazı ucunda küresel liman şehri.
+764|TH|Tayland|Bangkok|15.9|101.0|Asya|1|Sömürgeleşmeyen Güneydoğu Asya krallığı.
+704|VN|Vietnam|Hanoi|14.1|108.3|Asya|1|1954 Dien Bien Phu ve Vietnam Savaşı ile bilinen ülke.
+608|PH|Filipinler|Manila|12.9|121.8|Asya|1|Batı Pasifik'te takımada ülkesi.
+104|MM|Myanmar|Nepido|21.9|96.0|Asya|1|Bengal Körfezi kıyısında Güneydoğu Asya ülkesi.
+116|KH|Kamboçya|Punom Pen|12.6|105.0|Asya|1|Angkor mirası ve Mekong havzası ülkesi.
+418|LA|Laos|Vientiane|19.9|102.5|Asya|1|Güneydoğu Asya'nın denize kıyısı olmayan tek ülkesi.
+096|BN|Brunei|Bandar Seri Begavan|4.5|114.7|Asya|0|Borneo adasında enerji zengini sultanlık.
+626|TL|Doğu Timor|Dili|-8.9|125.7|Asya|0|2002'de bağımsız olan Güneydoğu Asya ada ülkesi.
+840|US|ABD|Washington|37.1|-95.7|Amerika|2|1776 bağımsızlığı ve II. Dünya Savaşı sonrası küresel süper güç.
+124|CA|Kanada|Ottawa|56.1|-106.3|Amerika|2|Kuzey Amerika'nın geniş yüzölçümlü federal devleti.
+484|MX|Meksika|Meksiko|23.6|-102.6|Amerika|2|Latin Amerika'nın kuzey kapısı ve 1910 Devrimi.
+076|BR|Brezilya|Brazilya|-14.2|-51.9|Amerika|2|Güney Amerika'nın en büyük ülkesi.
+032|AR|Arjantin|Buenos Aires|-38.4|-63.6|Amerika|2|Güney Amerika'nın güney konisi ekonomisi.
+152|CL|Şili|Santiago|-35.7|-71.5|Amerika|1|And Dağları ile Pasifik arasında uzun kıyı ülkesi.
+604|PE|Peru|Lima|-9.2|-75.0|Amerika|1|İnka uygarlığının merkezi And ülkesi.
+170|CO|Kolombiya|Bogotá|4.6|-74.3|Amerika|1|Karayip ve Pasifik kıyılı Güney Amerika ülkesi.
+862|VE|Venezuela|Karakas|6.4|-66.6|Amerika|1|Karayip kıyısında petrol zengini Güney Amerika ülkesi.
+218|EC|Ekvador|Quito|-1.8|-78.2|Amerika|1|Ekvator çizgisi üzerindeki And ve Pasifik ülkesi.
+068|BO|Bolivya|Sucre|-16.3|-63.6|Amerika|1|Güney Amerika iç kesiminde And ülkesi.
+600|PY|Paraguay|Asunción|-23.4|-58.4|Amerika|1|Güney Amerika merkezinde kara ülkesi.
+858|UY|Uruguay|Montevideo|-32.5|-55.8|Amerika|1|Río de la Plata kıyısında Güney Amerika ülkesi.
+328|GY|Guyana|Georgetown|4.9|-58.9|Amerika|0|Kuzeydoğu Güney Amerika ülkesi.
+740|SR|Surinam|Paramaribo|3.9|-56.0|Amerika|0|Güney Amerika'nın en küçük bağımsız devleti.
+192|CU|Küba|Havana|21.5|-77.8|Amerika|1|1959 Devrimi ve 1962 Küba Füze Krizi.
+332|HT|Haiti|Port-au-Prince|19.0|-72.3|Amerika|0|1804'te bağımsız olan ilk Latin Amerika cumhuriyeti.
+214|DO|Dominik Cum.|Santo Domingo|18.7|-70.2|Amerika|0|Hispanyola adasının doğusundaki Karayip ülkesi.
+388|JM|Jamaika|Kingston|18.1|-77.3|Amerika|0|Karayipler'de ada ülkesi.
+320|GT|Guatemala|Guatemala|15.8|-90.2|Amerika|1|Maya mirası taşıyan Orta Amerika ülkesi.
+340|HN|Honduras|Tegucigalpa|15.2|-86.2|Amerika|0|Orta Amerika ülkesi.
+558|NI|Nikaragua|Managua|12.9|-85.2|Amerika|0|Orta Amerika'nın en geniş yüzölçümlü ülkesi.
+188|CR|Kosta Rika|San José|9.7|-83.8|Amerika|0|Ordusuz demokrasisiyle tanınan Orta Amerika ülkesi.
+591|PA|Panama|Panama|8.5|-80.8|Amerika|1|Atlas ve Büyük Okyanus'u bağlayan kanal ülkesi.
+222|SV|El Salvador|San Salvador|13.8|-88.9|Amerika|0|Orta Amerika'nın en küçük ülkesi.
+084|BZ|Belize|Belmopan|17.2|-88.5|Amerika|0|Karayip kıyısında Orta Amerika ülkesi.
+044|BS|Bahamalar|Nassau|25.0|-77.4|Amerika|0|Atlas Okyanusu'nda takımada devleti.
+780|TT|Trinidad ve Tobago|Port of Spain|10.7|-61.2|Amerika|0|Güney Karayipler'de ada ülkesi.
+036|AU|Avustralya|Canberra|-25.3|133.8|Okyanusya|2|Okyanusya kıtasının ana devleti.
+554|NZ|Yeni Zelanda|Wellington|-40.9|174.9|Okyanusya|1|Güney Pasifik'te iki büyük adadan oluşan ülke.
+598|PG|Papua Yeni Gine|Port Moresby|-6.3|143.9|Okyanusya|1|Yeni Gine adasının doğusundaki Pasifik ülkesi.
+242|FJ|Fiji|Suva|-17.7|178.1|Okyanusya|0|Güney Pasifik'te takımada devleti.
+090|SB|Solomon Adaları|Honiara|-9.6|160.2|Okyanusya|0|Melanezya'da takımada ülkesi.
+548|VU|Vanuatu|Port Vila|-15.4|166.9|Okyanusya|0|Güney Pasifik'te ada devleti.
+882|WS|Samoa|Apia|-13.8|-172.1|Okyanusya|0|Polinezya'da ada ülkesi.
+776|TO|Tonga|Nukuʻalofa|-21.2|-175.2|Okyanusya|0|Güney Pasifik'te krallık.
+304|GL|Grönland|Nuuk|71.7|-42.6|Amerika|1|Dünyanın en büyük adası (Danimarka'ya bağlı özerk bölge).
+`).map(p => ({
+    num:p[0], iso:p[1], name:p[2], capital:p[3], lat:Number(p[4]), lon:Number(p[5]),
+    region:p[6], flag:isoFlag(p[1]), tier:Number(p[7]), note:p[8]
+  }));
+  const COUNTRY_BY_NUM = Object.fromEntries(COUNTRIES.map(c => [c.num, c]));
+  const COUNTRY_BY_ISO = Object.fromEntries(COUNTRIES.map(c => [c.iso, c]));
+
+  // --- STATE YÖNETİMİ ---
+  const STORAGE_KEY = "hmgs_state_v3";
+  function makeDefaultState() {
+    const subs = {};
+    SUBJECTS.forEach(s => { subs[s.id] = { status:0, hasCover:false, notes:[], wrongs:[], cards:[], pdfs:[], topics:[] }; });
+    return {
+      settings: { theme:"dark", fs:"md", sound:true, examDate:"2027-04-25", pomoWork:25, pomoBreak:5 },
+      subjects: subs,
+      deadlines: DEFAULT_DEADLINES,
+      exams: [],
+      photos: [],
+      timeline: DEFAULT_TIMELINE,
+      books: [],
+      wikiCache: {}
+    };
+  }
+  function loadState() {
+    const def = makeDefaultState();
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return def;
+      const p = JSON.parse(raw);
+      const st = Object.assign(def, p);
+      st.settings = Object.assign(def.settings, p.settings || {});
+      st.subjects = st.subjects || {};
+      SUBJECTS.forEach(s => {
+        const cur = st.subjects[s.id] || {};
+        st.subjects[s.id] = {
+          status: Number(cur.status) || 0, hasCover: !!cur.hasCover,
+          notes: Array.isArray(cur.notes) ? cur.notes : [],
+          wrongs: Array.isArray(cur.wrongs) ? cur.wrongs : [],
+          cards: Array.isArray(cur.cards) ? cur.cards : [],
+          pdfs: Array.isArray(cur.pdfs) ? cur.pdfs : [],
+          topics: Array.isArray(cur.topics) ? cur.topics : []
+        };
+      });
+      if (!Array.isArray(st.deadlines) || !st.deadlines.length) st.deadlines = DEFAULT_DEADLINES;
+      if (!Array.isArray(st.timeline) || !st.timeline.length) st.timeline = DEFAULT_TIMELINE;
+      if (!Array.isArray(st.exams)) st.exams = [];
+      if (!Array.isArray(st.photos)) st.photos = [];
+      if (!Array.isArray(st.books)) st.books = [];
+      st.wikiCache = st.wikiCache || {};
+      return st;
+    } catch { return def; }
+  }
+  let state = loadState();
+  const saveState = () => { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch { toast("Depolama doldu!"); } };
+  const ensureSubjectData = id => {
+    if (!state.subjects[id]) state.subjects[id] = { status:0, hasCover:false, notes:[], wrongs:[], cards:[], pdfs:[], topics:[] };
+    return state.subjects[id];
+  };
+
+  // --- UI STATE ---
+  const ui = {
+    mainTab: "hukuk", // hukuk | tarih
+    hukukView: "grid", // grid | subject | deadlines | gallery | hukukGames | pomodoro | exams | settings | backup
+    subId: null, subTab: "notes",
+    search: "", ezber: false, galFilter: "Tümü",
+    tarihSub: "hub", // hub | atlas | chrono | summaries | mapgame | games | books
+    chronoCat: "Tümü", chronoRichOnly: false, chronoOpenId: null,
+    sumReg: "Tümü",
+    gameTab: "chrono", // chrono | clue
+    hGameTab: "cards", hCardIdx: 0, hCardFlip: false, hDlQ: null,
+    pomo: { running:false, isBreak:false, left:25*60, timer:null },
+    chronoGame: { reg:"Tümü", pair:null, answered:false, ok:false, score:0, streak:0 },
+    clueGame: { cat:"Tümü", q:null, step:1, answered:false, ok:false, score:0, streak:0 }
+  };
+  ui.pomo.left = (state.settings.pomoWork || 25) * 60;
+  const coverCache = {};
+
+  function applyTheme() {
+    document.documentElement.setAttribute("data-theme", state.settings.theme || "dark");
+    document.documentElement.setAttribute("data-fs", state.settings.fs || "md");
+    const ico = { dark:"🌙", light:"☀️", sepia:"📖", gray:"🌫️" }[state.settings.theme] || "🌙";
+    const bt = document.getElementById("btnTheme");
+    if (bt) bt.textContent = ico;
+  }
+
+  // --- CANLI SAAT ---
+  function startClock() {
+    const upd = () => {
+      const n = new Date();
+      const t = document.getElementById("clkTime"), d = document.getElementById("clkDate");
+      if (t) t.textContent = n.toLocaleTimeString("tr-TR", { hour:"2-digit", minute:"2-digit", second:"2-digit" });
+      if (d) d.textContent = n.toLocaleDateString("tr-TR", { day:"numeric", month:"short", weekday:"short" });
+    };
+    upd(); setInterval(upd, 1000);
+  }
+
+  // --- MODAL & DRAWER ---
+  function openModal(html) {
+    const m = document.getElementById("modalMask"), b = document.getElementById("modalBox");
+    b.innerHTML = html; m.classList.add("open");
+  }
+  function closeModal() { document.getElementById("modalMask").classList.remove("open"); }
+  function toggleDrawer(force) {
+    const dr = document.getElementById("drawer"), mk = document.getElementById("drawerMask");
+    const open = typeof force === "boolean" ? force : !dr.classList.contains("open");
+    dr.classList.toggle("open", open); mk.classList.toggle("open", open);
+  }
+
+  // --- 3D DÜNYA ATLASI MOTORU ---
+  const PALETTE = ["#254b6e","#2e5a4c","#5c4368","#6b4f35","#2d5c6b","#4d5b32","#693b4b","#3b4c73"];
+  const globe = {
+    canvas:null, rot:[-35,-32], scale:1.25, style:"political", labelMode:"smart", fs:false,
+    drag:false, last:null, moved:false, pinching:false, pDist:0, pScale:1.25, lastTap:0,
+    showPins:true, pinReg:"Tümü", pinPer:"Tümü", selIso:null, selPinId:null,
+    screenPins:[], screenPolys:[], features:[], status:"idle", loading:false
+  };
+  const mapGame = { region:"Tüm Dünya", target:null, answered:false, score:0, streak:0 };
+
+  function decodeTopo(topo) {
+    if (!topo?.objects || !Array.isArray(topo.arcs)) return [];
+    const obj = topo.objects.countries || Object.values(topo.objects)[0];
+    const tr = topo.transform || { scale:[1,1], translate:[0,0] };
+    const arcs = topo.arcs.map(a => { let x=0,y=0; return a.map(([dx,dy]) => { x+=dx; y+=dy; return [x*tr.scale[0]+tr.translate[0], y*tr.scale[1]+tr.translate[1]]; }); });
+    const getA = i => i >= 0 ? arcs[i] : arcs[~i].slice().reverse();
+    const ring = idxs => { const pts=[]; idxs.forEach((ai,k) => { const a=getA(ai); for(let i=(k?1:0);i<a.length;i++) pts.push(a[i]); }); return pts; };
+    const out = [];
+    (obj.geometries || []).forEach(g => {
+      const rawId = g.id != null ? String(g.id) : "";
+      const num = rawId.startsWith("-") ? rawId : rawId.padStart(3,"0");
+      const meta = COUNTRY_BY_NUM[num] || COUNTRIES.find(x => normTr(x.name) === normTr(g.properties?.name || ""));
+      const iso = meta?.iso || ("N" + num);
+      const polys = [];
+      if (g.type === "Polygon" && g.arcs?.[0]) polys.push(ring(g.arcs[0]));
+      else if (g.type === "MultiPolygon" && g.arcs) g.arcs.forEach(p => { if (p?.[0]) polys.push(ring(p[0])); });
+      if (polys.length) {
+        let minX=180, maxX=-180, minY=90, maxY=-90;
+        polys.forEach(pl => pl.forEach(([x,y]) => { if(x<minX)minX=x; if(x>maxX)maxX=x; if(y<minY)minY=y; if(y>maxY)maxY=y; }));
+        out.push({ num, iso, name:meta?.name || g.properties?.name || ("Bölge #"+num), capital:meta?.capital || "", lon:meta?meta.lon:(minX+maxX)/2, lat:meta?meta.lat:(minY+maxY)/2, polys });
+      }
+    });
+    return out;
+  }
+
+  async function loadBorders(force = false) {
+    if (globe.loading || (!force && globe.features.length)) return;
+    globe.loading = true; globe.status = "loading";
+    try {
+      if (!force) {
+        const cached = await IDB.get("meta", "atlas_borders_v2");
+        if (Array.isArray(cached) && cached.length > 50) { globe.features = cached; globe.status = "ready"; globe.loading = false; drawGlobe(); return; }
+      }
+      const resp = await fetch("https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json");
+      if (resp.ok) {
+        const dec = decodeTopo(await resp.json());
+        if (dec.length > 50) { globe.features = dec; globe.status = "ready"; await IDB.put("meta", "atlas_borders_v2", dec); }
+        else globe.status = "offline";
+      } else globe.status = "offline";
+    } catch { globe.status = "offline"; }
+    globe.loading = false; drawGlobe();
+  }
+
+  function projRaw(lon, lat, cx, cy, r) {
+    const rad = Math.PI / 180;
+    const lam = (lon + globe.rot[0]) * rad, phi = lat * rad, phi0 = -globe.rot[1] * rad;
+    const cPhi = Math.cos(phi), sPhi = Math.sin(phi), cPhi0 = Math.cos(phi0), sPhi0 = Math.sin(phi0);
+    const cosc = sPhi0 * sPhi + cPhi0 * cPhi * Math.cos(lam);
+    const x = cx + r * cPhi * Math.sin(lam);
+    const y = cy - r * (cPhi0 * sPhi - sPhi0 * cPhi * Math.cos(lam));
+    return [x, y, cosc];
+  }
+
+  function inRing(x, y, ring) {
+    let inside = false;
+    for (let i=0, j=ring.length-1; i<ring.length; j=i++) {
+      const xi=ring[i][0], yi=ring[i][1], xj=ring[j][0], yj=ring[j][1];
+      if (((yi > y) !== (yj > y)) && (x < (xj - xi) * (y - yi) / ((yj - yi) || 1e-9) + xi)) inside = !inside;
+    }
+    return inside;
+  }
+
+  function getFilteredPins() {
+    return state.timeline.filter(ev => {
+      if (typeof ev.lat !== "number" || typeof ev.lon !== "number") return false;
+      if (globe.pinReg !== "Tümü" && ev.cat !== globe.pinReg) return false;
+      const y = Number(ev.year) || 0;
+      if (globe.pinPer === "1900 Öncesi" && y >= 1900) return false;
+      if (globe.pinPer === "1900–1945" && (y < 1900 || y > 1945)) return false;
+      if (globe.pinPer === "1945–1991" && (y < 1945 || y > 1991)) return false;
+      if (globe.pinPer === "1991+" && y < 1991) return false;
+      return true;
+    }).sort((a,b) => a.year - b.year);
+  }
+
+  function halo(ctx, txt, x, y, fill, font) {
+    ctx.font = font; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.lineWidth = 3; ctx.strokeStyle = "rgba(7,13,26,.92)"; ctx.strokeText(txt, x, y);
+    ctx.fillStyle = fill; ctx.fillText(txt, x, y);
+  }
+
+  function drawGlobe() {
+    const c = document.getElementById("globeCanvas");
+    if (!c) return;
+    globe.canvas = c;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = c.clientWidth || 320, h = c.clientHeight || 400;
+    if (c.width !== Math.round(w*dpr) || c.height !== Math.round(h*dpr)) { c.width = Math.round(w*dpr); c.height = Math.round(h*dpr); }
+    const ctx = c.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+
+    const cx = w / 2, cy = h / 2, r = Math.min(w, h) * 0.43 * globe.scale;
+    // Okyanus
+    const grad = ctx.createRadialGradient(cx - r*0.25, cy - r*0.25, r*0.1, cx, cy, r);
+    if (globe.style === "political") { grad.addColorStop(0, "#153659"); grad.addColorStop(1, "#09182b"); }
+    else { grad.addColorStop(0, "#141d31"); grad.addColorStop(1, "#070b14"); }
+    ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI*2); ctx.fillStyle = grad; ctx.fill();
+    ctx.lineWidth = 1.5; ctx.strokeStyle = "rgba(56,189,248,.35)"; ctx.stroke();
+
+    ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI*2); ctx.clip();
+    // Enlem/boylam ızgarası
+    ctx.strokeStyle = "rgba(148,163,184,.12)"; ctx.lineWidth = 0.8;
+    for (let lat=-60; lat<=60; lat+=30) {
+      ctx.beginPath(); let st = false;
+      for (let lon=-180; lon<=180; lon+=8) {
+        const p = projRaw(lon, lat, cx, cy, r);
+        if (p[2] >= 0) { if (!st) { ctx.moveTo(p[0],p[1]); st=true; } else ctx.lineTo(p[0],p[1]); } else st=false;
+      }
+      ctx.stroke();
+    }
+    for (let lon=-180; lon<180; lon+=30) {
+      ctx.beginPath(); let st = false;
+      for (let lat=-85; lat<=85; lat+=6) {
+        const p = projRaw(lon, lat, cx, cy, r);
+        if (p[2] >= 0) { if (!st) { ctx.moveTo(p[0],p[1]); st=true; } else ctx.lineTo(p[0],p[1]); } else st=false;
+      }
+      ctx.stroke();
+    }
+
+    // Ülke poligonları
+    globe.screenPolys = [];
+    globe.features.forEach((f, idx) => {
+      const isSel = f.iso === globe.selIso;
+      const fill = isSel ? "#f59e0b" : (globe.style === "political" ? PALETTE[idx % PALETTE.length] : "#1e293b");
+      const stroke = isSel ? "#fef08a" : (globe.style === "political" ? "rgba(226,232,240,.55)" : "rgba(148,163,184,.35)");
+      f.polys.forEach(pl => {
+        const ring = []; let visCount = 0;
+        for (let i=0; i<pl.length; i++) {
+          const p = projRaw(pl[i][0], pl[i][1], cx, cy, r);
+          if (p[2] >= -0.05) { ring.push([p[0], p[1]]); if (p[2] >= 0) visCount++; }
+        }
+        if (visCount >= 3 && ring.length >= 3) {
+          ctx.beginPath(); ctx.moveTo(ring[0][0], ring[0][1]);
+          for (let i=1; i<ring.length; i++) ctx.lineTo(ring[i][0], ring[i][1]);
+          ctx.closePath(); ctx.fillStyle = fill; ctx.fill();
+          ctx.lineWidth = isSel ? 1.8 : 0.7; ctx.strokeStyle = stroke; ctx.stroke();
+          globe.screenPolys.push({ iso:f.iso, ring });
+        }
+      });
+    });
+
+    // Etiketler (Kademeli Yakınlaştırma)
+    const hideLbl = (ui.tarihSub === "mapgame" && !mapGame.answered) || globe.labelMode === "none";
+    if (!hideLbl) {
+      const placed = [];
+      const padFactor = globe.labelMode === "all" ? 0.52 : Math.max(0.62, 1.32 / Math.sqrt(globe.scale));
+      const tryPlace = (x, y, txt, fill, font, priority) => {
+        const hw = (txt.length * 3.1 + 10) * padFactor, hh = 7.5 * padFactor;
+        if (!priority) {
+          for (let i=0; i<placed.length; i++) {
+            const b = placed[i];
+            if (Math.abs(b[0]-x) < (b[2]+hw) && Math.abs(b[1]-y) < (b[3]+hh)) return false;
+          }
+        }
+        placed.push([x,y,hw,hh]); halo(ctx, txt, x, y, fill, font); return true;
+      };
+      const sortedC = [...COUNTRIES].sort((a,b) => (b.iso === globe.selIso ? 10 : b.tier) - (a.iso === globe.selIso ? 10 : a.tier));
+      sortedC.forEach(cn => {
+        const p = projRaw(cn.lon, cn.lat, cx, cy, r); if (p[2] < 0) return;
+        const isSel = cn.iso === globe.selIso;
+        ctx.beginPath(); ctx.arc(p[0], p[1], isSel ? 3.5 : (cn.tier === 2 ? 2.2 : 1.4), 0, Math.PI*2);
+        ctx.fillStyle = isSel ? "#fbbf24" : (cn.tier === 2 ? "#38bdf8" : "rgba(226,232,240,.75)"); ctx.fill();
+        if (globe.labelMode === "capitals") {
+          if (isSel || cn.tier === 2 || globe.scale >= 1.6) tryPlace(p[0], p[1]+9, "★ " + cn.capital, "#a5f3fc", "600 9.5px sans-serif", isSel);
+          return;
+        }
+        const vis = isSel || globe.labelMode === "all" || cn.tier === 2 || (cn.tier === 1 && globe.scale >= 1.4) || (cn.tier === 0 && globe.scale >= 2.1);
+        if (vis) {
+          const ok = tryPlace(p[0], p[1]+9, cn.name, isSel ? "#fde047" : "#f8fafc", (isSel || cn.tier === 2) ? "700 10px sans-serif" : "600 9.2px sans-serif", isSel);
+          if (ok && (isSel || globe.scale >= 2.6)) tryPlace(p[0], p[1]+19, "★ " + cn.capital, "#93c5fd", "600 8.5px sans-serif", false);
+        }
+      });
+    }
+
+    // Tarih Pinleri
+    globe.screenPins = [];
+    if (ui.tarihSub === "atlas" && globe.showPins) {
+      getFilteredPins().forEach(ev => {
+        const p = projRaw(ev.lon, ev.lat, cx, cy, r); if (p[2] < 0.02) return;
+        const isSel = ev.id === globe.selPinId;
+        globe.screenPins.push({ id:ev.id, x:p[0], y:p[1] });
+        ctx.beginPath(); ctx.arc(p[0], p[1], isSel ? 9 : 6, 0, Math.PI*2);
+        ctx.fillStyle = isSel ? "rgba(250,204,21,.45)" : "rgba(245,158,11,.28)"; ctx.fill();
+        ctx.beginPath(); ctx.arc(p[0], p[1], isSel ? 4.8 : 3.5, 0, Math.PI*2);
+        ctx.fillStyle = isSel ? "#fde047" : "#f59e0b"; ctx.fill();
+        ctx.lineWidth = 1.5; ctx.strokeStyle = "#0b1120"; ctx.stroke();
+        if (isSel) halo(ctx, `${ev.year} • ${ev.title.slice(0,20)}`, p[0], p[1]-13, "#fde047", "700 10px sans-serif");
+      });
+    }
+    ctx.restore();
+  }
+
+  function flyTo(lon, lat, scale) {
+    globe.rot = [-lon, -lat];
+    if (scale) globe.scale = Math.max(0.85, Math.min(14, scale));
+    drawGlobe();
+  }
+
+  function bindGlobeEvents() {
+    const c = document.getElementById("globeCanvas");
+    if (!c || c._bound) return;
+    c._bound = true;
+    const getPt = e => { const r = c.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+    const handleTap = (x, y) => {
+      const w = c.clientWidth, h = c.clientHeight, cx = w/2, cy = h/2, r = Math.min(w,h)*0.43*globe.scale;
+      if (ui.tarihSub === "atlas" && globe.showPins) {
+        let best = null, bd = 22;
+        globe.screenPins.forEach(sp => { const d = Math.hypot(sp.x - x, sp.y - y); if (d < bd) { bd = d; best = sp; } });
+        if (best) { globe.selPinId = best.id; globe.selIso = null; renderAll(); return; }
+      }
+      let hitC = null;
+      for (let i = globe.screenPolys.length - 1; i >= 0; i--) {
+        if (inRing(x, y, globe.screenPolys[i].ring)) {
+          const iso = globe.screenPolys[i].iso;
+          hitC = COUNTRY_BY_ISO[iso];
+          if (!hitC) {
+            const f = globe.features.find(ft => ft.iso === iso);
+            if (f) hitC = { iso:f.iso, name:f.name, capital:f.capital||"—", lat:f.lat, lon:f.lon, flag:"🌐", region:"", note:`${f.name} bölgesi.` };
+          }
+          break;
+        }
+      }
+      if (!hitC) {
+        let md = 30;
+        COUNTRIES.forEach(cn => { const p = projRaw(cn.lon, cn.lat, cx, cy, r); if (p[2]>=0) { const d=Math.hypot(p[0]-x,p[1]-y); if (d<md) { md=d; hitC=cn; } } });
+      }
+      if (hitC) {
+        if (ui.tarihSub === "mapgame") {
+          if (!mapGame.target || mapGame.answered) return;
+          mapGame.answered = true; globe.selIso = hitC.iso;
+          if (hitC.iso === mapGame.target.iso) { mapGame.score += 10; mapGame.streak++; beep(); toast("✅ Doğru! " + hitC.name); }
+          else { mapGame.streak = 0; toast("❌ Seçilen: " + hitC.name + " • Doğru: " + mapGame.target.name); flyTo(mapGame.target.lon, mapGame.target.lat, Math.max(globe.scale, 1.8)); }
+          renderAll();
+        } else {
+          globe.selIso = hitC.iso; globe.selPinId = null; renderAll();
+        }
+      }
+    };
+
+    c.addEventListener("mousedown", e => { globe.drag = true; globe.moved = false; globe.last = getPt(e); });
+    window.addEventListener("mousemove", e => {
+      if (!globe.drag || !globe.last) return;
+      const pt = getPt(e), dx = pt[0] - globe.last[0], dy = pt[1] - globe.last[1];
+      if (Math.hypot(dx, dy) > 3) globe.moved = true;
+      globe.rot[0] += dx * (0.32 / globe.scale);
+      globe.rot[1] = Math.max(-85, Math.min(85, globe.rot[1] - dy * (0.32 / globe.scale)));
+      globe.last = pt; drawGlobe();
+    });
+    window.addEventListener("mouseup", e => {
+      if (!globe.drag) return;
+      globe.drag = false;
+      if (!globe.moved) { const pt = getPt(e); handleTap(pt[0], pt[1]); }
+    });
+    c.addEventListener("wheel", e => {
+      e.preventDefault();
+      globe.scale = Math.max(0.85, Math.min(14, globe.scale * (e.deltaY < 0 ? 1.15 : 0.87)));
+      drawGlobe();
+    }, { passive:false });
+
+    c.addEventListener("touchstart", e => {
+      e.preventDefault();
+      if (e.touches.length === 2) {
+        globe.pinching = true; globe.drag = false;
+        globe.pDist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+        globe.pScale = globe.scale;
+      } else if (e.touches.length === 1) {
+        globe.pinching = false; globe.drag = true; globe.moved = false;
+        const r = c.getBoundingClientRect();
+        globe.last = [e.touches[0].clientX - r.left, e.touches[0].clientY - r.top];
+      }
+    }, { passive:false });
+    c.addEventListener("touchmove", e => {
+      e.preventDefault();
+      if (globe.pinching && e.touches.length === 2) {
+        const d = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+        if (globe.pDist > 5) { globe.scale = Math.max(0.85, Math.min(14, globe.pScale * (d / globe.pDist))); drawGlobe(); }
+      } else if (globe.drag && e.touches.length === 1 && globe.last) {
+        const r = c.getBoundingClientRect();
+        const pt = [e.touches[0].clientX - r.left, e.touches[0].clientY - r.top];
+        const dx = pt[0] - globe.last[0], dy = pt[1] - globe.last[1];
+        if (Math.hypot(dx, dy) > 4) globe.moved = true;
+        globe.rot[0] += dx * (0.35 / globe.scale);
+        globe.rot[1] = Math.max(-85, Math.min(85, globe.rot[1] - dy * (0.35 / globe.scale)));
+        globe.last = pt; drawGlobe();
+      }
+    }, { passive:false });
+    c.addEventListener("touchend", e => {
+      if (e.touches.length === 0) {
+        if (globe.drag && !globe.moved && globe.last) {
+          const now = Date.now();
+          if (now - globe.lastTap < 280) { globe.scale = Math.min(14, globe.scale * 1.6); drawGlobe(); globe.lastTap = 0; }
+          else { globe.lastTap = now; handleTap(globe.last[0], globe.last[1]); }
+        }
+        globe.drag = false; globe.pinching = false;
+      }
+    });
+  }
+
+  // --- GÖRSEL YÜKLEME & KÜÇÜLTME ---
+  let pendingCoverSub = null;
+  function resizeImage(file, maxW = 600) {
+    return new Promise((res, rej) => {
+      const fr = new FileReader();
+      fr.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const scale = Math.min(1, maxW / img.width);
+          const cv = document.createElement("canvas");
+          cv.width = Math.round(img.width * scale); cv.height = Math.round(img.height * scale);
+          cv.getContext("2d").drawImage(img, 0, 0, cv.width, cv.height);
+          res(cv.toDataURL("image/jpeg", 0.78));
+        };
+        img.onerror = rej; img.src = fr.result;
+      };
+      fr.onerror = rej; fr.readAsDataURL(file);
+    });
+  }
+
+  async function hydrateCovers() {
+    for (const s of SUBJECTS) {
+      if (state.subjects[s.id]?.hasCover && !coverCache[s.id]) {
+        const data = await IDB.get("covers", s.id);
+        if (data) {
+          coverCache[s.id] = data;
+          const img = document.querySelector(`img[data-cover="${s.id}"]`);
+          if (img) img.src = data;
+        }
+      }
+    }
+  }
+
+  // --- RENDER FONKSİYONLARI ---
+  function renderHukuk() {
+    if (ui.hukukView === "subject" && ui.subId) return renderSubjectDetail();
+    if (ui.hukukView === "deadlines") return renderDeadlines();
+    if (ui.hukukView === "gallery") return renderGallery();
+    if (ui.hukukView === "hukukGames") return renderHukukGames();
+    if (ui.hukukView === "pomodoro") return renderPomodoro();
+    if (ui.hukukView === "exams") return renderExams();
+    if (ui.hukukView === "settings") return renderSettings();
+    if (ui.hukukView === "backup") return renderBackup();
+
+    const examMs = new Date(state.settings.examDate || "2027-04-25").getTime() - Date.now();
+    const daysLeft = Math.max(0, Math.ceil(examMs / 86400000));
+    const doneCnt = SUBJECTS.filter(s => ensureSubjectData(s.id).status === 2).length;
+    const pct = Math.round((doneCnt / SUBJECTS.length) * 100);
+
+    let searchHtml = "";
+    if (ui.search.trim()) {
+      const q = normTr(ui.search);
+      const hits = [];
+      SUBJECTS.forEach(s => {
+        if (normTr(s.name).includes(q)) hits.push({ t:"Ders", title:s.icon+" "+s.name, sub:"Derse git", act:`openSub:${s.id}` });
+        const d = ensureSubjectData(s.id);
+        d.notes.forEach(n => { if (normTr(n.title+" "+n.body).includes(q)) hits.push({ t:"Not", title:n.title||s.name, sub:n.body.slice(0,70), act:`openSub:${s.id}:notes` }); });
+        d.wrongs.forEach(w => { if (normTr(w.q+" "+w.a).includes(q)) hits.push({ t:"Yanlış", title:w.q.slice(0,60), sub:s.name, act:`openSub:${s.id}:wrongs` }); });
+        d.cards.forEach(c => { if (normTr(c.f+" "+c.b).includes(q)) hits.push({ t:"Kart", title:c.f.slice(0,60), sub:s.name, act:`openSub:${s.id}:cards` }); });
+      });
+      state.deadlines.forEach(dl => { if (normTr(dl.branch+" "+dl.title+" "+dl.duration).includes(q)) hits.push({ t:"Süre", title:`${dl.branch}: ${dl.title}`, sub:dl.duration, act:"view:deadlines" }); });
+      state.timeline.forEach(ev => { if (normTr(ev.title+" "+ev.summary+" "+ev.year).includes(q)) hits.push({ t:"Tarih", title:`${ev.label} • ${ev.title}`, sub:ev.summary.slice(0,70), act:"goChrono" }); });
+      searchHtml = `<div class="card mt-2"><div class="bold sm mb-2">🔍 Arama Sonuçları (${hits.length})</div>${
+        hits.length ? hits.slice(0,20).map(h => `<div class="card2 mt-1 flex between" style="cursor:pointer" data-search-act="${esc(h.act)}"><div><span class="badge b-acc">${esc(h.t)}</span> <span class="bold sm">${esc(h.title)}</span><div class="xs muted">${esc(h.sub)}</div></div><span>›</span></div>`).join("")
+        : `<div class="muted sm">Eşleşen kayıt bulunamadı.</div>`
+      }</div>`;
+    }
+
+    const stMeta = [
+      { txt:"Başlanmadı", cls:"" },
+      { txt:"Çalışılıyor", cls:"b-warn" },
+      { txt:"Bitti", cls:"b-ok" }
+    ];
+
+    return `
+      <div class="card flex between wrap gap-2">
+        <div>
+          <div class="xs muted">HMGS Geri Sayım (${esc(state.settings.examDate)})</div>
+          <div class="bold" style="font-size:1.15rem;color:var(--accent2)">⏳ ${daysLeft} Gün Kaldı</div>
+        </div>
+        <div style="flex:1;min-width:160px;max-width:260px">
+          <div class="flex between xs mb-2"><span>Ders İlerlemesi</span><span class="bold">${doneCnt}/${SUBJECTS.length} (%${pct})</span></div>
+          <div class="prog"><div style="width:${pct}%"></div></div>
+        </div>
+      </div>
+
+      <div class="pills mt-2">
+        <button class="pill active" data-hview="grid">📚 Dersler</button>
+        <button class="pill" data-hview="deadlines">⏱️ Süreler</button>
+        <button class="pill" data-hview="gallery">📸 Galeri</button>
+        <button class="pill" data-hview="hukukGames">🎮 Oyunlar</button>
+      </div>
+
+      <div class="mt-2">
+        <input class="inp" id="uniSearch" value="${esc(ui.search)}" placeholder="🔍 Evrensel Arama (ders, not, yanlış, süre, tarih...)" />
+      </div>
+      ${searchHtml}
+
+      <div class="grid-3 mt-2" id="subjectGrid">
+        ${SUBJECTS.map(s => {
+          const d = ensureSubjectData(s.id);
+          const sm = stMeta[d.status] || stMeta[0];
+          const cov = d.hasCover ? `<img class="sub-cover" data-cover="${s.id}" src="${coverCache[s.id]||""}" alt="" />` : "";
+          return `
+            <div class="card sub-card" data-sub="${s.id}">
+              <button class="cam-btn" data-act="cover" data-sub="${s.id}" title="Kapak Fotoğrafı">📷</button>
+              <div>
+                ${cov}
+                <div class="bold sm" style="padding-right:1.6rem">${s.icon} ${esc(s.name)}</div>
+              </div>
+              <div class="mt-2">
+                <div class="xs muted">📝 ${d.notes.length} Not • ❌ ${d.wrongs.length} • 🃏 ${d.cards.length}</div>
+                <div class="flex between mt-1">
+                  <button class="badge ${sm.cls}" data-act="cycleStatus" data-sub="${s.id}">${sm.txt}</button>
+                  <span class="xs muted">Aç ›</span>
+                </div>
+              </div>
+            </div>`;
+        }).join("")}
+      </div>`;
+  }
+
+  function renderSubjectDetail() {
+    const s = SUBJECTS.find(x => x.id === ui.subId) || SUBJECTS[0];
+    const d = ensureSubjectData(s.id);
+    const stLabels = ["Başlanmadı","Çalışılıyor","Bitti"];
+    const tabs = [["notes","📝 Notlar"],["wrongs","❌ Yanlışlar"],["cards","🃏 Kartlar"],["deadlines","⏱️ Süreler"],["pdfs","📄 PDF / Kaynak"],["topics","✅ Konular"]];
+    let body = "";
+
+    if (ui.subTab === "notes") {
+      body = `
+        <div class="card2">
+          <input class="inp" id="nTitle" placeholder="Not başlığı..." />
+          <textarea class="ta mt-1" id="nBody" placeholder="Özet veya kritik madde notu..."></textarea>
+          <button class="btn btn-primary mt-1" id="btnAddNote">+ Not Ekle</button>
+        </div>
+        <div class="mt-2">${d.notes.length ? d.notes.map(n => `
+          <div class="card mt-1"><div class="flex between"><div class="bold sm">${esc(n.title||"Not")}</div>
+          <button class="btn btn-xs btn-err" data-del-item="notes:${n.id}">Sil</button></div>
+          <div class="sm mt-1" style="white-space:pre-wrap">${esc(n.body)}</div></div>`).join("") : `<div class="muted sm mt-2">Henüz not eklenmedi.</div>`}</div>`;
+    } else if (ui.subTab === "wrongs") {
+      body = `
+        <div class="card2">
+          <input class="inp" id="wQ" placeholder="Yanlış yapılan soru / konu..." />
+          <textarea class="ta mt-1" id="wA" placeholder="Doğru bilgi / çözüm notu..."></textarea>
+          <button class="btn btn-primary mt-1" id="btnAddWrong">+ Yanlış Ekle</button>
+        </div>
+        <div class="mt-2">${d.wrongs.length ? d.wrongs.map(w => `
+          <div class="card mt-1"><div class="flex between"><div class="bold sm">❌ ${esc(w.q)}</div>
+          <button class="btn btn-xs btn-err" data-del-item="wrongs:${w.id}">Sil</button></div>
+          <div class="sm mt-1" style="color:var(--ok)">✅ ${esc(w.a)}</div></div>`).join("") : `<div class="muted sm mt-2">Yanlış kaydı yok.</div>`}</div>`;
+    } else if (ui.subTab === "cards") {
+      body = `
+        <div class="card2">
+          <input class="inp" id="cFront" placeholder="Ön yüz (Soru / Kavram)..." />
+          <input class="inp mt-1" id="cBack" placeholder="Arka yüz (Cevap)..." />
+          <button class="btn btn-primary mt-1" id="btnAddCard">+ Bilgi Kartı Ekle</button>
+        </div>
+        <div class="mt-2">${d.cards.length ? d.cards.map(c => `
+          <div class="card mt-1"><div class="flex between"><div class="bold sm">🃏 ${esc(c.f)}</div>
+          <button class="btn btn-xs btn-err" data-del-item="cards:${c.id}">Sil</button></div>
+          <div class="sm muted mt-1">${esc(c.b)}</div></div>`).join("") : `<div class="muted sm mt-2">Kart eklenmedi.</div>`}</div>`;
+    } else if (ui.subTab === "deadlines") {
+      const list = state.deadlines.filter(dl => normTr(s.name).includes(normTr(dl.branch)) || normTr(dl.branch).includes(normTr(s.id)));
+      body = `<div class="mt-1">${list.length ? list.map(dl => `
+        <div class="card mt-1 flex between"><div><div class="bold sm">${esc(dl.title)}</div><div class="xs muted">${esc(dl.note)}</div></div>
+        <span class="badge b-warn">${esc(dl.duration)}</span></div>`).join("") : `<div class="muted sm">Bu derse ait kayıtlı süre yok. Sol menüden tüm sürelere bakabilirsin.</div>`}</div>`;
+    } else if (ui.subTab === "pdfs") {
+      body = `
+        <div class="card2 flex between wrap gap-2">
+          <div class="sm muted">PDF dosyaları cihazında IndexedDB'de çevrimdışı saklanır.</div>
+          <button class="btn btn-primary" id="btnPickPdf">📄 PDF Ekle</button>
+        </div>
+        <div class="mt-2">${d.pdfs.length ? d.pdfs.map(p => `
+          <div class="card mt-1 flex between"><div class="bold sm">📄 ${esc(p.name)}</div>
+          <div class="flex gap-1"><button class="btn btn-xs btn-primary" data-open-pdf="${p.id}">Aç</button>
+          <button class="btn btn-xs btn-err" data-del-pdf="${p.id}">Sil</button></div></div>`).join("") : `<div class="muted sm mt-2">PDF eklenmedi.</div>`}</div>`;
+    } else if (ui.subTab === "topics") {
+      body = `
+        <div class="card2 flex gap-1">
+          <input class="inp" id="tName" placeholder="Konu adı ekle..." />
+          <button class="btn btn-primary" id="btnAddTopic">Ekle</button>
+        </div>
+        <div class="mt-2">${d.topics.length ? d.topics.map(t => `
+          <div class="card mt-1 flex between">
+            <label class="flex gap-2" style="cursor:pointer"><input type="checkbox" ${t.done?"checked":""} data-tog-topic="${t.id}" />
+            <span class="sm" style="${t.done?"text-decoration:line-through;opacity:.6":""}">${esc(t.name)}</span></label>
+            <button class="btn btn-xs btn-err" data-del-item="topics:${t.id}">Sil</button>
+          </div>`).join("") : `<div class="muted sm mt-2">Henüz konu eklenmedi.</div>`}</div>`;
+    }
+
+    return `
+      <div class="card">
+        <div class="flex between wrap gap-2">
+          <button class="btn btn-xs" id="btnBackGrid">← Dersler</button>
+          <div class="flex gap-1">
+            <button class="btn btn-xs" data-act="cover" data-sub="${s.id}">📷 Kapak Değiştir</button>
+            ${d.hasCover ? `<button class="btn btn-xs btn-err" id="btnDelCover">🗑️ Kapağı Kaldır</button>` : ""}
+          </div>
+        </div>
+        ${d.hasCover ? `<img class="sub-cover mt-2" style="height:120px" data-cover="${s.id}" src="${coverCache[s.id]||""}" alt="" />` : ""}
+        <div class="flex between wrap gap-2 mt-2">
+          <div class="bold" style="font-size:1.1rem">${s.icon} ${esc(s.name)}</div>
+          <div class="flex gap-1">${stLabels.map((lb,i) => `<button class="btn btn-xs ${d.status===i?"btn-primary":""}" data-set-st="${i}">${lb}</button>`).join("")}</div>
+        </div>
+      </div>
+      <div class="pills mt-2">${tabs.map(([k,l]) => `<button class="pill ${ui.subTab===k?"active":""}" data-subtab="${k}">${l}</button>`).join("")}</div>
+      <div class="mt-2">${body}</div>`;
+  }
+
+  function renderDeadlines() {
+    return `
+      <div class="flex between wrap gap-2 mb-2">
+        <div class="flex gap-2"><button class="btn btn-xs" data-hview="grid">← Dersler</button><span class="bold">⏱️ Karıştırılan Süreler (${state.deadlines.length})</span></div>
+        <button class="btn btn-xs ${ui.ezber?"btn-amber":""}" id="btnEzber">${ui.ezber?"👁️ Ezber Modu Açık":"🙈 Ezber Modu"}</button>
+      </div>
+      <div class="card2 mb-2">
+        <div class="grid-2">
+          <input class="inp" id="dlBranch" placeholder="Ders (örn. HMK)" />
+          <input class="inp" id="dlDur" placeholder="Süre (örn. 2 hafta)" />
+        </div>
+        <input class="inp mt-1" id="dlTitle" placeholder="Süre konusu..." />
+        <button class="btn btn-primary btn-xs mt-1" id="btnAddDl">+ Süre Ekle</button>
+      </div>
+      ${state.deadlines.map(dl => `
+        <div class="card mt-1 flex between gap-2">
+          <div><span class="badge b-acc">${esc(dl.branch)}</span> <span class="bold sm">${esc(dl.title)}</span>
+          ${dl.note ? `<div class="xs muted mt-1">${esc(dl.note)}</div>` : ""}</div>
+          <div class="flex gap-1">
+            <span class="badge b-warn ${ui.ezber?"blur-txt":""}" onclick="this.classList.toggle('rev')">${esc(dl.duration)}</span>
+            <button class="btn btn-xs btn-err" data-del-dl="${dl.id}">✕</button>
+          </div>
+        </div>`).join("")}`;
+  }
+
+  function renderGallery() {
+    const list = ui.galFilter === "Tümü" ? state.photos : state.photos.filter(p => p.sub === ui.galFilter);
+    return `
+      <div class="flex between wrap gap-2 mb-2">
+        <div class="flex gap-2"><button class="btn btn-xs" data-hview="grid">← Dersler</button><span class="bold">📸 Soru Galerisi (${state.photos.length})</span></div>
+        <button class="btn btn-primary btn-xs" id="btnAddPhoto">+ Fotoğraf Ekle</button>
+      </div>
+      <div class="flex gap-1 mb-2">
+        <select class="sel" id="galSubSel">
+          <option value="Tümü">Tüm Dersler</option>
+          ${SUBJECTS.map(s => `<option value="${s.id}" ${ui.galFilter===s.id?"selected":""}>${esc(s.name)}</option>`).join("")}
+        </select>
+      </div>
+      <div class="grid-2">${list.length ? list.map(p => `
+        <div class="card">
+          <div class="bold xs mb-2">${esc(SUBJECTS.find(s=>s.id===p.sub)?.name || "Genel")}</div>
+          <img class="sub-cover" style="height:130px;cursor:pointer" data-photo-id="${p.id}" src="" alt="Soru" />
+          <div class="flex between mt-1"><span class="xs muted">${esc(p.note||"")}</span>
+          <button class="btn btn-xs btn-err" data-del-photo="${p.id}">Sil</button></div>
+        </div>`).join("") : `<div class="muted sm">Henüz soru fotoğrafı eklenmedi.</div>`}</div>`;
+  }
+
+  async function hydratePhotos() {
+    for (const p of state.photos) {
+      const img = document.querySelector(`img[data-photo-id="${p.id}"]`);
+      if (img && !img.dataset.loaded) {
+        const data = await IDB.get("photos", p.id);
+        if (data) { img.src = data; img.dataset.loaded = "1"; }
+      }
+    }
+  }
+
+  function renderHukukGames() {
+    const allCards = [];
+    SUBJECTS.forEach(s => ensureSubjectData(s.id).cards.forEach(c => allCards.push({ ...c, sub:s.name })));
+    let body = "";
+    if (ui.hGameTab === "cards") {
+      if (!allCards.length) body = `<div class="card muted sm">Önce derslerin içindeki <b>🃏 Kartlar</b> sekmesinden bilgi kartı ekle.</div>`;
+      else {
+        const c = allCards[ui.hCardIdx % allCards.length];
+        body = `
+          <div class="card" style="text-align:center;padding:1.4rem;cursor:pointer" id="btnFlipCard">
+            <div class="badge b-acc mb-2">${esc(c.sub)} • ${(ui.hCardIdx % allCards.length)+1}/${allCards.length}</div>
+            <div class="bold" style="font-size:1.05rem">${esc(ui.hCardFlip ? c.b : c.f)}</div>
+            <div class="xs muted mt-2">${ui.hCardFlip ? "Arka Yüz (Cevap)" : "Cevabı görmek için dokun"}</div>
+          </div>
+          <div class="flex between mt-2">
+            <button class="btn" id="btnPrevCard">◀ Önceki</button>
+            <button class="btn btn-primary" id="btnNextCard">Sonraki ▶</button>
+          </div>`;
+      }
+    } else {
+      if (!ui.hDlQ && state.deadlines.length >= 4) {
+        const pool = [...state.deadlines].sort(() => Math.random() - 0.5);
+        const q = pool[0];
+        const opts = [...new Set([q.duration, ...pool.slice(1).map(x=>x.duration)])].slice(0,4).sort(() => Math.random() - 0.5);
+        ui.hDlQ = { q, opts, ans:null };
+      }
+      if (!ui.hDlQ) body = `<div class="card muted sm">Yeterli süre kaydı yok.</div>`;
+      else {
+        const { q, opts, ans } = ui.hDlQ;
+        body = `
+          <div class="card">
+            <span class="badge b-acc">${esc(q.branch)}</span>
+            <div class="bold mt-2">${esc(q.title)}</div>
+            <div class="grid-2 mt-2">${opts.map(o => {
+              let cls = "";
+              if (ans !== null) cls = o === q.duration ? "btn-ok" : (o === ans ? "btn-err" : "");
+              return `<button class="btn ${cls}" data-dl-opt="${esc(o)}">${esc(o)}</button>`;
+            }).join("")}</div>
+            ${ans !== null ? `<div class="mt-2 flex between"><span class="sm">${ans===q.duration?"✅ Doğru!":"❌ Doğru: "+esc(q.duration)}</span><button class="btn btn-primary btn-xs" id="btnNextDlQ">Sonraki ▶</button></div>` : ""}
+          </div>`;
+      }
+    }
+    return `
+      <div class="flex between mb-2"><div class="flex gap-2"><button class="btn btn-xs" data-hview="grid">← Dersler</button><span class="bold">🎮 Hukuk Oyunları</span></div></div>
+      <div class="pills mb-2">
+        <button class="pill ${ui.hGameTab==="cards"?"active":""}" data-hgtab="cards">🃏 Bilgi Kartları</button>
+        <button class="pill ${ui.hGameTab==="dl"?"active":""}" data-hgtab="dl">⏱️ Süre Testi</button>
+      </div>${body}`;
+  }
+
+  function renderPomodoro() {
+    const m = String(Math.floor(ui.pomo.left / 60)).padStart(2,"0"), s = String(ui.pomo.left % 60).padStart(2,"0");
+    return `
+      <div class="flex gap-2 mb-2"><button class="btn btn-xs" data-hview="grid">← Dersler</button><span class="bold">⏱️ Pomodoro Sayacı</span></div>
+      <div class="card" style="text-align:center;padding:1.5rem">
+        <div class="badge ${ui.pomo.isBreak?"b-ok":"b-warn"}">${ui.pomo.isBreak?"☕ Mola Zamanı":"🔥 Odaklanma"}</div>
+        <div id="pomoDisp" style="font-size:3.2rem;font-weight:800;margin:.7rem 0;font-variant-numeric:tabular-nums">${m}:${s}</div>
+        <div class="flex gap-2" style="justify-content:center">
+          <button class="btn btn-primary" id="btnPomoTog">${ui.pomo.running?"⏸ Duraklat":"▶ Başlat"}</button>
+          <button class="btn" id="btnPomoRst">↺ Sıfırla</button>
+        </div>
+        <div class="flex gap-1 wrap mt-3" style="justify-content:center">
+          ${[[25,5],[45,10],[50,10],[60,15]].map(([w,b]) => `<button class="btn btn-xs ${state.settings.pomoWork===w?"btn-amber":""}" data-pomo-pre="${w}:${b}">${w}/${b} dk</button>`).join("")}
+        </div>
+      </div>`;
+  }
+
+  function renderExams() {
+    const avg = state.exams.length ? (state.exams.reduce((a,b) => a + Number(b.score||0), 0) / state.exams.length).toFixed(1) : "0.0";
+    return `
+      <div class="flex gap-2 mb-2"><button class="btn btn-xs" data-hview="grid">← Dersler</button><span class="bold">📊 Deneme Takibi</span></div>
+      <div class="card mb-2 flex between">
+        <div><div class="xs muted">Genel Ortalama</div><div class="bold" style="font-size:1.3rem;color:var(--accent)">${avg} Puan</div></div>
+        <div class="badge ${Number(avg)>=70?"b-ok":"b-warn"}">${Number(avg)>=70?"✅ 70+ Baraj Üstü":"🎯 Hedef: 70+"}</div>
+      </div>
+      <div class="card2 mb-2">
+        <div class="grid-2">
+          <input class="inp" id="exTitle" placeholder="Deneme adı..." />
+          <input class="inp" id="exScore" type="number" min="0" max="100" step="0.5" placeholder="Puan (0-100)" />
+        </div>
+        <div class="flex gap-1 mt-1">
+          <input class="inp" id="exDate" type="date" value="${new Date().toISOString().slice(0,10)}" />
+          <button class="btn btn-primary" id="btnAddExam">+ Ekle</button>
+        </div>
+      </div>
+      ${state.exams.map(e => {
+        const sc = Number(e.score);
+        return `<div class="card mt-1 flex between">
+          <div><div class="bold sm">${esc(e.title)}</div><div class="xs muted">${esc(e.date)}</div></div>
+          <div class="flex gap-1">
+            <span class="badge ${sc>=70?"b-ok":"b-warn"}">${sc} ${sc>=70?"✅ 70+ Geçti":""}</span>
+            <span class="xs muted">${sc>=Number(avg)?"▲ Ort. Üstü":"▼ Ort. Altı"}</span>
+            <button class="btn btn-xs btn-err" data-del-exam="${e.id}">✕</button>
+          </div>
+        </div>`;
+      }).join("") || `<div class="muted sm">Henüz deneme eklenmedi.</div>`}`;
+  }
+
+  function renderSettings() {
+    const lsBytes = new Blob([localStorage.getItem(STORAGE_KEY) || ""]).size;
+    const lsKB = (lsBytes / 1024).toFixed(1);
+    const pct = Math.min(100, Math.round((lsBytes / (4.5 * 1024 * 1024)) * 100));
+    return `
+      <div class="flex gap-2 mb-2"><button class="btn btn-xs" data-hview="grid">← Dersler</button><span class="bold">⚙️ Gelişmiş Ayarlar</span></div>
+      <div class="card">
+        <div class="bold sm mb-2">🎨 Ekran Teması</div>
+        <div class="grid-2">
+          ${[["dark","🌙 Karanlık"],["light","☀️ Aydınlık"],["sepia","📖 Göz Koruyucu"],["gray","🌫️ Gri"]].map(([k,l]) =>
+            `<button class="btn ${state.settings.theme===k?"btn-primary":""}" data-set-theme="${k}">${l}</button>`).join("")}
+        </div>
+        <div class="bold sm mt-3 mb-2">👁️ Yazı Boyutu</div>
+        <div class="grid-3">
+          ${[["sm","Küçük"],["md","Normal"],["lg","Büyük"]].map(([k,l]) =>
+            `<button class="btn ${state.settings.fs===k?"btn-primary":""}" data-set-fs="${k}">${l}</button>`).join("")}
+        </div>
+        <div class="bold sm mt-3 mb-2">🔊 Ses Efektleri</div>
+        <div class="flex gap-2">
+          <button class="btn ${state.settings.sound?"btn-ok":""}" id="btnTogSound">${state.settings.sound?"🔊 Ses Açık":"🔇 Ses Kapalı"}</button>
+          <button class="btn" id="btnTestSound">🔔 Test Et</button>
+        </div>
+        <div class="bold sm mt-3 mb-2">📅 HMGS Sınav Tarihi</div>
+        <div class="flex gap-1">
+          <input class="inp" type="date" id="setExamDate" value="${esc(state.settings.examDate)}" />
+          <button class="btn btn-xs" id="btnRstDate">↺ 25 Nis 27</button>
+        </div>
+        <div class="bold sm mt-3 mb-2">💾 Cihaz Hafızası</div>
+        <div class="flex between xs mb-2"><span>localStorage: ${lsKB} KB</span><span id="idbCount">IndexedDB: ...</span></div>
+        <div class="prog"><div style="width:${pct}%"></div></div>
+      </div>`;
+  }
+
+  function renderBackup() {
+    return `
+      <div class="flex gap-2 mb-2"><button class="btn btn-xs" data-hview="grid">← Dersler</button><span class="bold">💾 Yedekleme &amp; Geri Yükleme</span></div>
+      <div class="card">
+        <div class="sm muted mb-2">Notların, yanlışların, kartların, denemelerin, sürelerin ve tarih olayların tek bir hafif JSON dosyası olarak yedeklenir.</div>
+        <div class="flex gap-2 wrap">
+          <button class="btn btn-primary" id="btnDlBackup">⬇️ Hafif JSON İndir</button>
+          <button class="btn btn-amber" id="btnImpBackup">⬆️ JSON Yedeği Yükle</button>
+        </div>
+      </div>`;
+  }
+
+  // --- TARİH & 3D ATLAS ---
+  function renderTarih() {
+    if (ui.tarihSub === "hub") {
+      return `
+        <div class="grid-2">
+          <div class="card hub-card" data-tsub="atlas"><div class="hub-ico">🌍</div><div class="bold">3D Dünya Atlası</div><div class="xs muted">~195 ülke, siyasi sınırlar, pinç zoom ve tarih pinleri</div></div>
+          <div class="card hub-card" data-tsub="chrono"><div class="hub-ico">⏳</div><div class="bold">Kronoloji &amp; Paketler</div><div class="xs muted">${state.timeline.length} olay • 📦 JSON Paket Yükle</div></div>
+          <div class="card hub-card" data-tsub="summaries"><div class="hub-ico">📖</div><div class="bold">Dönem Özetleri</div><div class="xs muted">10 sentez kartı (Türkiye, Ortadoğu, Afrika)</div></div>
+          <div class="card hub-card" data-tsub="mapgame"><div class="hub-ico">🎯</div><div class="bold">Haritada Bul</div><div class="xs muted">3D küre üzerinde ülke bulma oyunu</div></div>
+          <div class="card hub-card" data-tsub="games"><div class="hub-ico">🎮</div><div class="bold">Tarih Oyunları</div><div class="xs muted">Önce mi Sonra mı? &amp; 3 İpucunda Bil!</div></div>
+          <div class="card hub-card" data-tsub="books"><div class="hub-ico">📚</div><div class="bold">Okuma Rotası</div><div class="xs muted">Kitap takibi &amp; Kronolojiye gönder</div></div>
+        </div>`;
+    }
+
+    const backBar = (title) => `<div class="flex between mb-2"><button class="btn btn-xs" data-tsub="hub">← Tarih &amp; Atlas</button><span class="bold sm">${title}</span></div>`;
+
+    if (ui.tarihSub === "atlas" || ui.tarihSub === "mapgame") {
+      const isGame = ui.tarihSub === "mapgame";
+      if (isGame && !mapGame.target) nextMapTarget();
+      let infoCard = "";
+      if (!isGame) {
+        if (globe.selPinId) {
+          const pins = getFilteredPins();
+          const idx = pins.findIndex(p => p.id === globe.selPinId);
+          const ev = pins[idx] || state.timeline.find(x => x.id === globe.selPinId);
+          if (ev) {
+            infoCard = `
+              <div class="card mt-2">
+                <div class="flex between"><span class="badge b-warn">📍 ${esc(ev.label)} • ${esc(ev.cat)}</span><button class="btn btn-xs" id="btnCloseSel">✕</button></div>
+                <div class="bold mt-1">${esc(ev.title)}</div>
+                <div class="xs muted">${esc(ev.place||"")}</div>
+                <div class="sm mt-1">${esc(ev.summary)}</div>
+                ${renderRichHtml(ev)}
+                <div class="flex between mt-2 wrap gap-1">
+                  <button class="btn btn-xs" id="btnPinPrev">◀ Önceki</button>
+                  <button class="btn btn-xs btn-primary" data-jump-chrono="${ev.id}">⏳ Kronolojide Gör</button>
+                  <button class="btn btn-xs" id="btnPinNext">Sonraki ▶</button>
+                </div>
+              </div>`;
+          }
+        } else if (globe.selIso) {
+          const cn = COUNTRY_BY_ISO[globe.selIso] || globe.features.find(f => f.iso === globe.selIso);
+          if (cn) {
+            const wKey = cn.name;
+            const wTxt = state.wikiCache[wKey];
+            infoCard = `
+              <div class="card mt-2">
+                <div class="flex between">
+                  <div class="bold">${cn.flag||"🌐"} ${esc(cn.name)} <span class="xs muted">• Başkent: ${esc(cn.capital||"—")}</span></div>
+                  <button class="btn btn-xs" id="btnCloseSel">✕</button>
+                </div>
+                <div class="sm mt-1">${esc(cn.note || (cn.name + " bölgesi."))}</div>
+                ${wTxt ? `<div class="card2 mt-2 xs">${esc(wTxt)}</div>` : ""}
+                <div class="mt-2"><button class="btn btn-xs btn-primary" id="btnFetchWiki" data-wiki="${esc(cn.name)}">🌐 Vikipedi Özeti</button></div>
+              </div>`;
+          }
+        }
+      }
+      return `
+        ${backBar(isGame ? "🎯 Haritada Bul" : "🌍 3D Dünya Atlası")}
+        ${isGame ? `
+          <div class="card mb-2 flex between wrap gap-2">
+            <div><div class="xs muted">Haritada Bul:</div><div class="bold" style="color:var(--accent2)">${mapGame.target ? (mapGame.target.flag+" "+esc(mapGame.target.name)) : "..."}</div></div>
+            <div class="flex gap-1">
+              <span class="badge b-ok">Puan: ${mapGame.score}</span>
+              <span class="badge b-acc">Seri: ${mapGame.streak}</span>
+              <button class="btn btn-xs btn-primary" id="btnNextMap">Yeni ▶</button>
+            </div>
+          </div>` : `
+          <div class="flex between wrap gap-1 mb-2">
+            <div class="flex gap-1 wrap">
+              <button class="btn btn-xs" id="btnMapStyle">${globe.style==="political"?"🎨 Siyasi":"🌑 Koyu"}</button>
+              <button class="btn btn-xs" id="btnLblMode">🏷️ ${globe.labelMode==="smart"?"Akıllı":globe.labelMode==="all"?"Tümü":globe.labelMode==="capitals"?"Başkentler":"Gizli"}</button>
+              <button class="btn btn-xs ${globe.showPins?"btn-amber":""}" id="btnTogPins">📍 Pinler</button>
+            </div>
+            <button class="btn btn-xs" id="btnGlobeFs">${globe.fs?"✕ Küçült":"⛶ Tam Ekran"}</button>
+          </div>
+          ${globe.showPins ? `<div class="pills mb-2">
+            ${["Tümü","Osmanlı & Cumhuriyet","Ortadoğu","Afrika","Dünya"].map(r => `<button class="pill ${globe.pinReg===r?"active":""}" data-pinreg="${r}">${r}</button>`).join("")}
+          </div>` : ""}`}
+        <div class="globe-wrap ${globe.fs?"fs":""}">
+          <canvas id="globeCanvas"></canvas>
+          <div class="globe-zoom">
+            <button id="btnZIn">+</button>
+            <button id="btnZOut">−</button>
+            <button id="btnZRst">↺</button>
+          </div>
+        </div>
+        ${infoCard}`;
+    }
+
+    if (ui.tarihSub === "chrono") {
+      const list = state.timeline.filter(ev => {
+        if (ui.chronoCat !== "Tümü" && ev.cat !== ui.chronoCat) return false;
+        if (ui.chronoRichOnly && !(ev.background || ev.turningPoint || ev.consequences)) return false;
+        return true;
+      }).sort((a,b) => a.year - b.year);
+      return `
+        ${backBar("⏳ Kronoloji & Paketler")}
+        <div class="flex between wrap gap-1 mb-2">
+          <div class="flex gap-1">
+            <button class="btn btn-xs btn-amber" id="btnOpenPkg">📦 Paket Yükle</button>
+            <button class="btn btn-xs btn-primary" id="btnAddEvModal">+ Olay Ekle</button>
+          </div>
+          <button class="btn btn-xs ${ui.chronoRichOnly?"btn-ok":""}" id="btnRichOnly">✨ Sadece Detaylılar</button>
+        </div>
+        <div class="pills mb-2">
+          ${["Tümü","Osmanlı & Cumhuriyet","Ortadoğu","Afrika","Dünya"].map(c => `<button class="pill ${ui.chronoCat===c?"active":""}" data-ccat="${c}">${c}</button>`).join("")}
+        </div>
+        ${list.map(ev => {
+          const hasRich = !!(ev.background || ev.turningPoint || ev.consequences || ev.figures);
+          const isOpen = ui.chronoOpenId === ev.id;
+          return `<div class="card mt-1">
+            <div class="flex between gap-1">
+              <div><span class="badge b-warn">${esc(ev.label)}</span> <span class="badge">${esc(ev.cat)}</span></div>
+              <div class="flex gap-1">
+                ${typeof ev.lat==="number" ? `<button class="btn btn-xs" data-pin-fly="${ev.id}">📍 Küre</button>` : ""}
+                ${hasRich ? `<button class="btn btn-xs btn-primary" data-tog-rich="${ev.id}">${isOpen?"Gizle":"📖 Detayı Gör"}</button>` : ""}
+              </div>
+            </div>
+            <div class="bold sm mt-1">${esc(ev.title)}</div>
+            <div class="sm muted mt-1">${esc(ev.summary)}</div>
+            ${isOpen ? renderRichHtml(ev) : ""}
+          </div>`;
+        }).join("")}`;
+    }
+
+    if (ui.tarihSub === "summaries") {
+      const list = ui.sumReg === "Tümü" ? SUMMARIES : SUMMARIES.filter(s => s.region === ui.sumReg);
+      return `
+        ${backBar("📖 Dönem Özetleri")}
+        <div class="pills mb-2">
+          ${["Tümü","Osmanlı & Cumhuriyet","Ortadoğu","Afrika"].map(r => `<button class="pill ${ui.sumReg===r?"active":""}" data-sreg="${r}">${r}</button>`).join("")}
+        </div>
+        ${list.map(s => `
+          <div class="card mt-1">
+            <span class="badge b-acc">${esc(s.region)}</span>
+            <div class="bold mt-1">${esc(s.title)}</div>
+            <div class="sm mt-1">${esc(s.text)}</div>
+            <div class="xs muted mt-1">🔑 ${esc(s.tags)}</div>
+            <div class="flex gap-1 mt-2">
+              <button class="btn btn-xs" data-sum-chrono="${esc(s.region)}">⏳ Kronolojide Filtrele</button>
+              <button class="btn btn-xs btn-primary" data-sum-globe="${s.lon}:${s.lat}">📍 3D Kürede Gör</button>
+            </div>
+          </div>`).join("")}`;
+    }
+
+    if (ui.tarihSub === "games") {
+      let body = "";
+      if (ui.gameTab === "chrono") {
+        if (!ui.chronoGame.pair) nextChronoPair();
+        const g = ui.chronoGame;
+        if (!g.pair) body = `<div class="card muted sm">Yeterli olay yok.</div>`;
+        else {
+          const [a,b] = g.pair;
+          body = `
+            <div class="card">
+              <div class="flex between mb-2"><span class="bold sm">Hangisi DAHA ÖNCE oldu?</span><span class="badge b-ok">Puan: ${g.score} • Seri: ${g.streak}</span></div>
+              <div class="grid-2">
+                <button class="card2" style="text-align:left" data-cg-pick="0">
+                  <div class="bold sm">${esc(a.title)}</div>
+                  ${g.answered ? `<div class="badge b-warn mt-1">${esc(a.label)}</div>` : ""}
+                </button>
+                <button class="card2" style="text-align:left" data-cg-pick="1">
+                  <div class="bold sm">${esc(b.title)}</div>
+                  ${g.answered ? `<div class="badge b-warn mt-1">${esc(b.label)}</div>` : ""}
+                </button>
+              </div>
+              ${g.answered ? `<div class="flex between mt-2"><span class="bold sm">${g.ok?"✅ Doğru!":"❌ Yanlış"}</span><button class="btn btn-primary btn-xs" id="btnNextCG">Sonraki ▶</button></div>` : ""}
+            </div>`;
+        }
+      } else {
+        if (!ui.clueGame.q) nextClueQ();
+        const g = ui.clueGame;
+        if (!g.q) body = `<div class="card muted sm">Soru bulunamadı.</div>`;
+        else {
+          body = `
+            <div class="card">
+              <div class="flex between mb-2"><span class="badge b-acc">${esc(g.q.cat)}</span><span class="badge b-ok">Puan: ${g.score} • Seri: ${g.streak}</span></div>
+              ${g.q.clues.slice(0, g.step).map((c,i) => `<div class="card2 mt-1 sm"><b>İpucu ${i+1}:</b> ${esc(c)}</div>`).join("")}
+              ${!g.answered && g.step < 3 ? `<button class="btn btn-xs btn-amber mt-2" id="btnMoreClue">💡 Sonraki İpucunu Aç (${g.step}/3)</button>` : ""}
+              <div class="grid-2 mt-2">${g.opts.map(o => {
+                let cls = "";
+                if (g.answered) cls = o === g.q.answer ? "btn-ok" : (o === g.picked ? "btn-err" : "");
+                return `<button class="btn ${cls}" data-clue-opt="${esc(o)}">${esc(o)}</button>`;
+              }).join("")}</div>
+              ${g.answered ? `<div class="flex between mt-2"><span class="bold sm">${g.ok?"✅ Doğru!":"❌ Cevap: "+esc(g.q.answer)}</span><button class="btn btn-primary btn-xs" id="btnNextClue">Sonraki ▶</button></div>` : ""}
+            </div>`;
+        }
+      }
+      return `
+        ${backBar("🎮 Tarih Oyunları")}
+        <div class="pills mb-2">
+          <button class="pill ${ui.gameTab==="chrono"?"active":""}" data-gtab="chrono">⏳ Önce mi, Sonra mı?</button>
+          <button class="pill ${ui.gameTab==="clue"?"active":""}" data-gtab="clue">🕵️ 3 İpucunda Bil!</button>
+        </div>${body}`;
+    }
+
+    if (ui.tarihSub === "books") {
+      return `
+        ${backBar("📚 Okuma Rotası")}
+        <div class="card2 mb-2">
+          <div class="grid-2">
+            <input class="inp" id="bkTitle" placeholder="Kitap adı..." />
+            <input class="inp" id="bkAuthor" placeholder="Yazar..." />
+          </div>
+          <textarea class="ta mt-1" id="bkNote" placeholder="Kitaptan tarih notu..."></textarea>
+          <button class="btn btn-primary btn-xs mt-1" id="btnAddBook">+ Kitap Ekle</button>
+        </div>
+        ${state.books.map(b => `
+          <div class="card mt-1">
+            <div class="flex between"><div class="bold sm">📘 ${esc(b.title)} <span class="xs muted">• ${esc(b.author)}</span></div>
+            <button class="btn btn-xs btn-err" data-del-book="${b.id}">Sil</button></div>
+            ${b.note ? `<div class="sm muted mt-1">${esc(b.note)}</div>` : ""}
+            <div class="mt-2"><button class="btn btn-xs btn-amber" data-bk-chrono="${b.id}">⏳ Kronolojiye Gönder</button></div>
+          </div>`).join("") || `<div class="muted sm">Henüz kitap eklenmedi.</div>`}`;
+    }
+    return "";
+  }
+
+  function renderRichHtml(ev) {
+    if (!(ev.background || ev.turningPoint || ev.consequences || ev.figures || ev.concepts)) return "";
+    return `<div class="card2 mt-2 sm">
+      ${ev.background ? `<div><b>🧭 Arka Plan &amp; Nedenler:</b> ${esc(ev.background)}</div>` : ""}
+      ${ev.turningPoint ? `<div class="mt-1"><b>⚡ Gelişim &amp; Kırılma:</b> ${esc(ev.turningPoint)}</div>` : ""}
+      ${ev.consequences ? `<div class="mt-1"><b>📌 Sonuçları:</b> ${esc(ev.consequences)}</div>` : ""}
+      ${ev.figures ? `<div class="mt-1 xs muted"><b>👤 Kilit İsimler:</b> ${esc(Array.isArray(ev.figures)?ev.figures.join(", "):ev.figures)}</div>` : ""}
+      ${ev.concepts ? `<div class="mt-1 xs muted"><b>🔑 Kavramlar:</b> ${esc(Array.isArray(ev.concepts)?ev.concepts.join(", "):ev.concepts)}</div>` : ""}
+    </div>`;
+  }
+
+  function nextMapTarget() {
+    const pool = COUNTRIES.filter(c => c.tier >= 1);
+    mapGame.target = pool[Math.floor(Math.random() * pool.length)];
+    mapGame.answered = false; globe.selIso = null;
+  }
+  function nextChronoPair() {
+    const pool = state.timeline.filter(e => ui.chronoGame.reg === "Tümü" || e.cat === ui.chronoGame.reg);
+    if (pool.length < 2) { ui.chronoGame.pair = null; return; }
+    let a = pool[Math.floor(Math.random()*pool.length)], b = pool[Math.floor(Math.random()*pool.length)];
+    for (let i=0; i<15 && a.year === b.year; i++) b = pool[Math.floor(Math.random()*pool.length)];
+    ui.chronoGame.pair = [a, b]; ui.chronoGame.answered = false;
+  }
+  function nextClueQ() {
+    const q = CLUE_QUIZ[Math.floor(Math.random() * CLUE_QUIZ.length)];
+    ui.clueGame.q = q; ui.clueGame.step = 1; ui.clueGame.answered = false; ui.clueGame.picked = null;
+    ui.clueGame.opts = [q.answer, ...q.wrong].sort(() => Math.random() - 0.5);
+  }
+
+  // --- JSON PAKET YÜKLEME MODALI ---
+  function openPkgModal() {
+    openModal(`
+      <div class="flex between mb-2"><div class="bold">📦 Tarih Paketi Yükle (JSON)</div><button class="icon-btn" id="btnCloseM">✕</button></div>
+      <div class="xs muted mb-2">Mevcut olayların ve notların silinmez; eşleşen olaylar zenginleştirilir, yenileri eklenir.</div>
+      <div class="flex gap-1 mb-2"><button class="btn btn-xs btn-primary" id="btnPickPkgFile">📂 .json Dosyası Seç</button></div>
+      <textarea class="ta" id="pkgText" style="min-height:130px" placeholder='{"events":[{"year":1923,"label":"29 Ekim 1923","title":"Cumhuriyetin İlanı","cat":"Osmanlı & Cumhuriyet","summary":"...","background":"...","consequences":"..."}]}'></textarea>
+      <div id="pkgPrev" class="xs muted mt-2">Önizleme için JSON yapıştır veya dosya seç.</div>
+      <div class="flex between mt-2">
+        <button class="btn btn-xs" id="btnCheckPkg">🔍 Önizle</button>
+        <button class="btn btn-ok" id="btnApplyPkg" disabled>✅ Birleştir &amp; Yükle</button>
+      </div>`);
+    let parsedEvs = null;
+    const preview = () => {
+      try {
+        const obj = JSON.parse(document.getElementById("pkgText").value);
+        const arr = Array.isArray(obj) ? obj : (Array.isArray(obj.events) ? obj.events : []);
+        if (!arr.length) throw new Error("Olay listesi boş.");
+        let added = 0, enriched = 0;
+        arr.forEach(ev => {
+          const ex = state.timeline.find(t => (ev.id && t.id === ev.id) || (Number(t.year)===Number(ev.year) && normTr(t.title)===normTr(ev.title)));
+          if (ex) enriched++; else added++;
+        });
+        parsedEvs = arr;
+        document.getElementById("pkgPrev").innerHTML = `<span class="badge b-ok">+${added} Yeni Olay</span> <span class="badge b-acc">✨ ${enriched} Zenginleştirilecek</span>`;
+        document.getElementById("btnApplyPkg").disabled = false;
+      } catch (err) {
+        parsedEvs = null;
+        document.getElementById("pkgPrev").innerHTML = `<span class="badge b-err">Geçersiz JSON: ${esc(err.message)}</span>`;
+        document.getElementById("btnApplyPkg").disabled = true;
+      }
+    };
+    document.getElementById("btnCloseM").onclick = closeModal;
+    document.getElementById("btnCheckPkg").onclick = preview;
+    document.getElementById("pkgText").oninput = preview;
+    document.getElementById("btnPickPkgFile").onclick = () => {
+      const inp = document.getElementById("jsonInput");
+      inp.onchange = e => {
+        const f = e.target.files[0]; if (!f) return;
+        const fr = new FileReader(); fr.onload = () => { document.getElementById("pkgText").value = fr.result; preview(); };
+        fr.readAsText(f); inp.value = "";
+      };
+      inp.click();
+    };
+    document.getElementById("btnApplyPkg").onclick = () => {
+      if (!parsedEvs) return;
+      parsedEvs.forEach(ev => {
+        const ex = state.timeline.find(t => (ev.id && t.id === ev.id) || (Number(t.year)===Number(ev.year) && normTr(t.title)===normTr(ev.title)));
+        if (ex) Object.assign(ex, ev);
+        else state.timeline.push({ id:ev.id || uid(), year:Number(ev.year)||1900, label:ev.label||String(ev.year||""), title:ev.title||"Olay", cat:ev.cat||"Dünya", summary:ev.summary||"", lat:typeof ev.lat==="number"?ev.lat:39, lon:typeof ev.lon==="number"?ev.lon:35, place:ev.place||"", background:ev.background, turningPoint:ev.turningPoint, consequences:ev.consequences, figures:ev.figures, concepts:ev.concepts });
+      });
+      saveState(); closeModal(); toast("✅ Tarih paketi birleştirildi!"); renderAll();
+    };
+  }
+
+  function openAddEventModal(prefill = {}) {
+    openModal(`
+      <div class="flex between mb-2"><div class="bold">+ Kronolojiye Olay Ekle</div><button class="icon-btn" id="btnCloseM">✕</button></div>
+      <div class="grid-2">
+        <input class="inp" id="evY" type="number" placeholder="Yıl (örn. 1923)" value="${esc(prefill.year||"")}" />
+        <select class="sel" id="evC">${["Osmanlı & Cumhuriyet","Ortadoğu","Afrika","Dünya"].map(c=>`<option>${c}</option>`).join("")}</select>
+      </div>
+      <input class="inp mt-1" id="evT" placeholder="Olay başlığı..." value="${esc(prefill.title||"")}" />
+      <textarea class="ta mt-1" id="evS" placeholder="Kısa özet...">${esc(prefill.summary||"")}</textarea>
+      <input class="inp mt-1" id="evP" placeholder="Yer (örn. Ankara, Türkiye)" />
+      <button class="btn btn-primary mt-2" id="btnSaveEv">Kaydet</button>`);
+    document.getElementById("btnCloseM").onclick = closeModal;
+    document.getElementById("btnSaveEv").onclick = () => {
+      const y = Number(document.getElementById("evY").value) || 1900;
+      const t = document.getElementById("evT").value.trim(); if (!t) return toast("Başlık gerekli!");
+      const s = document.getElementById("evS").value.trim();
+      const c = document.getElementById("evC").value;
+      const p = document.getElementById("evP").value.trim();
+      const cn = COUNTRIES.find(x => normTr(p).includes(normTr(x.name)) || normTr(p).includes(normTr(x.capital)));
+      state.timeline.push({ id:uid(), year:y, label:String(y), title:t, cat:c, summary:s, place:p, lat:cn?cn.lat:39, lon:cn?cn.lon:35 });
+      saveState(); closeModal(); toast("✅ Olay eklendi!"); renderAll();
+    };
+  }
+
+  // --- ANA RENDER & EVENT DELEGATION ---
+  function renderAll() {
+    try {
+      applyTheme();
+      document.getElementById("tabHukuk").classList.toggle("active", ui.mainTab === "hukuk");
+      document.getElementById("tabTarih").classList.toggle("active", ui.mainTab === "tarih");
+      const root = document.getElementById("appRoot");
+      root.innerHTML = ui.mainTab === "hukuk" ? renderHukuk() : renderTarih();
+
+      if (ui.mainTab === "hukuk") {
+        hydrateCovers();
+        if (ui.hukukView === "gallery") hydratePhotos();
+        if (ui.hukukView === "settings") IDB.countAll().then(c => { const el = document.getElementById("idbCount"); if (el) el.textContent = "IndexedDB: " + c + " dosya"; });
+      } else if (ui.tarihSub === "atlas" || ui.tarihSub === "mapgame") {
+        bindGlobeEvents(); drawGlobe(); loadBorders();
+      }
+    } catch (e) { showDiag(e.message || "Render hatası"); }
+  }
+
+  // Global Event Delegation
+  document.getElementById("appRoot").addEventListener("click", async e => {
+    const t = e.target.closest("button, [data-sub], [data-tsub], [data-search-act], [data-photo-id]");
+    if (!t) return;
+
+    // Ders kartı alt aksiyonları
+    if (t.dataset.act === "cover") {
+      e.stopPropagation(); pendingCoverSub = t.dataset.sub; document.getElementById("coverInput").click(); return;
+    }
+    if (t.dataset.act === "cycleStatus") {
+      e.stopPropagation(); const d = ensureSubjectData(t.dataset.sub); d.status = (d.status + 1) % 3; saveState(); renderAll(); return;
+    }
+    if (t.dataset.sub && !t.dataset.act) {
+      ui.subId = t.dataset.sub; ui.hukukView = "subject"; ui.subTab = "notes"; renderAll(); return;
+    }
+    if (t.dataset.hview) { ui.hukukView = t.dataset.hview; renderAll(); return; }
+    if (t.dataset.tsub) { ui.tarihSub = t.dataset.tsub; globe.fs = false; renderAll(); return; }
+    if (t.dataset.subtab) { ui.subTab = t.dataset.subtab; renderAll(); return; }
+    if (t.dataset.setSt != null) { ensureSubjectData(ui.subId).status = Number(t.dataset.setSt); saveState(); renderAll(); return; }
+    if (t.dataset.setTheme) { state.settings.theme = t.dataset.setTheme; saveState(); renderAll(); return; }
+    if (t.dataset.setFs) { state.settings.fs = t.dataset.setFs; saveState(); renderAll(); return; }
+    if (t.dataset.ccat) { ui.chronoCat = t.dataset.ccat; renderAll(); return; }
+    if (t.dataset.sreg) { ui.sumReg = t.dataset.sreg; renderAll(); return; }
+    if (t.dataset.pinreg) { globe.pinReg = t.dataset.pinreg; drawGlobe(); renderAll(); return; }
+    if (t.dataset.gtab) { ui.gameTab = t.dataset.gtab; renderAll(); return; }
+    if (t.dataset.hgtab) { ui.hGameTab = t.dataset.hgtab; renderAll(); return; }
+    if (t.dataset.togRich) { ui.chronoOpenId = ui.chronoOpenId === t.dataset.togRich ? null : t.dataset.togRich; renderAll(); return; }
+
+    if (t.dataset.searchAct) {
+      const [a,b,c] = t.dataset.searchAct.split(":");
+      if (a === "openSub") { ui.subId = b; ui.hukukView = "subject"; ui.subTab = c || "notes"; }
+      else if (a === "view") { ui.hukukView = b; }
+      else if (a === "goChrono") { ui.mainTab = "tarih"; ui.tarihSub = "chrono"; }
+      renderAll(); return;
+    }
+
+    if (t.dataset.delItem) {
+      const [arr, id] = t.dataset.delItem.split(":");
+      const d = ensureSubjectData(ui.subId); d[arr] = d[arr].filter(x => x.id !== id); saveState(); renderAll(); return;
+    }
+    if (t.dataset.delDl) { state.deadlines = state.deadlines.filter(x => x.id !== t.dataset.delDl); saveState(); renderAll(); return; }
+    if (t.dataset.delExam) { state.exams = state.exams.filter(x => x.id !== t.dataset.delExam); saveState(); renderAll(); return; }
+    if (t.dataset.delBook) { state.books = state.books.filter(x => x.id !== t.dataset.delBook); saveState(); renderAll(); return; }
+    if (t.dataset.delPhoto) {
+      await IDB.del("photos", t.dataset.delPhoto);
+      state.photos = state.photos.filter(x => x.id !== t.dataset.delPhoto); saveState(); renderAll(); return;
+    }
+    if (t.dataset.photoId && t.tagName === "IMG" && t.src) {
+      openModal(`<div class="flex between mb-2"><span class="bold">📸 Soru Fotoğrafı</span><button class="icon-btn" onclick="document.getElementById('modalMask').classList.remove('open')">✕</button></div><img src="${t.src}" style="width:100%;border-radius:10px" />`);
+      return;
+    }
+    if (t.dataset.openPdf) {
+      const blob = await IDB.get("pdfs", t.dataset.openPdf);
+      if (blob) window.open(URL.createObjectURL(blob), "_blank"); else toast("PDF bulunamadı.");
+      return;
+    }
+    if (t.dataset.delPdf) {
+      await IDB.del("pdfs", t.dataset.delPdf);
+      const d = ensureSubjectData(ui.subId); d.pdfs = d.pdfs.filter(x => x.id !== t.dataset.delPdf); saveState(); renderAll(); return;
+    }
+
+    if (t.dataset.pinFly) {
+      const ev = state.timeline.find(x => x.id === t.dataset.pinFly);
+      if (ev) { ui.tarihSub = "atlas"; globe.showPins = true; globe.selPinId = ev.id; globe.selIso = null; renderAll(); flyTo(ev.lon, ev.lat, 2.5); }
+      return;
+    }
+    if (t.dataset.jumpChrono) { ui.tarihSub = "chrono"; ui.chronoOpenId = t.dataset.jumpChrono; renderAll(); return; }
+    if (t.dataset.sumChrono) { ui.tarihSub = "chrono"; ui.chronoCat = t.dataset.sumChrono; renderAll(); return; }
+    if (t.dataset.sumGlobe) { const [lo,la] = t.dataset.sumGlobe.split(":").map(Number); ui.tarihSub = "atlas"; renderAll(); flyTo(lo, la, 2.2); return; }
+    if (t.dataset.bkChrono) { const b = state.books.find(x => x.id === t.dataset.bkChrono); if (b) openAddEventModal({ title:b.title, summary:b.note }); return; }
+
+    if (t.dataset.pomoPre) {
+      const [w,b] = t.dataset.pomoPre.split(":").map(Number);
+      state.settings.pomoWork = w; state.settings.pomoBreak = b;
+      clearInterval(ui.pomo.timer); ui.pomo.running = false; ui.pomo.isBreak = false; ui.pomo.left = w * 60;
+      saveState(); renderAll(); return;
+    }
+    if (t.dataset.dlOpt && ui.hDlQ && ui.hDlQ.ans === null) {
+      ui.hDlQ.ans = t.dataset.dlOpt; if (ui.hDlQ.ans === ui.hDlQ.q.duration) beep(); renderAll(); return;
+    }
+    if (t.dataset.cgPick != null && !ui.chronoGame.answered) {
+      const [a,b] = ui.chronoGame.pair; const pick = Number(t.dataset.cgPick);
+      const ok = (pick === 0 && a.year <= b.year) || (pick === 1 && b.year <= a.year);
+      ui.chronoGame.answered = true; ui.chronoGame.ok = ok;
+      if (ok) { ui.chronoGame.score += 10; ui.chronoGame.streak++; beep(); } else ui.chronoGame.streak = 0;
+      renderAll(); return;
+    }
+    if (t.dataset.clueOpt && !ui.clueGame.answered) {
+      ui.clueGame.answered = true; ui.clueGame.picked = t.dataset.clueOpt;
+      ui.clueGame.ok = ui.clueGame.picked === ui.clueGame.q.answer;
+      if (ui.clueGame.ok) { ui.clueGame.score += (4 - ui.clueGame.step) * 5; ui.clueGame.streak++; beep(); } else ui.clueGame.streak = 0;
+      renderAll(); return;
+    }
+
+    // ID bazlı butonlar
+    const id = t.id;
+    if (id === "btnBackGrid") { ui.hukukView = "grid"; renderAll(); }
+    else if (id === "btnDelCover") { await IDB.del("covers", ui.subId); delete coverCache[ui.subId]; ensureSubjectData(ui.subId).hasCover = false; saveState(); renderAll(); }
+    else if (id === "btnAddNote") {
+      const ti = document.getElementById("nTitle").value.trim(), bd = document.getElementById("nBody").value.trim();
+      if (!ti && !bd) return;
+      ensureSubjectData(ui.subId).notes.unshift({ id:uid(), title:ti, body:bd }); saveState(); renderAll();
+    }
+    else if (id === "btnAddWrong") {
+      const q = document.getElementById("wQ").value.trim(), a = document.getElementById("wA").value.trim();
+      if (!q) return;
+      ensureSubjectData(ui.subId).wrongs.unshift({ id:uid(), q, a }); saveState(); renderAll();
+    }
+    else if (id === "btnAddCard") {
+      const f = document.getElementById("cFront").value.trim(), b = document.getElementById("cBack").value.trim();
+      if (!f || !b) return;
+      ensureSubjectData(ui.subId).cards.unshift({ id:uid(), f, b }); saveState(); renderAll();
+    }
+    else if (id === "btnAddTopic") {
+      const n = document.getElementById("tName").value.trim(); if (!n) return;
+      ensureSubjectData(ui.subId).topics.push({ id:uid(), name:n, done:false }); saveState(); renderAll();
+    }
+    else if (id === "btnPickPdf") { document.getElementById("pdfInput").click(); }
+    else if (id === "btnEzber") { ui.ezber = !ui.ezber; renderAll(); }
+    else if (id === "btnAddDl") {
+      const br = document.getElementById("dlBranch").value.trim(), du = document.getElementById("dlDur").value.trim(), ti = document.getElementById("dlTitle").value.trim();
+      if (!ti || !du) return toast("Başlık ve süre gir!");
+      state.deadlines.unshift({ id:uid(), branch:br||"Genel", title:ti, duration:du, note:"" }); saveState(); renderAll();
+    }
+    else if (id === "btnAddPhoto") { document.getElementById("photoInput").click(); }
+    else if (id === "btnFlipCard") { ui.hCardFlip = !ui.hCardFlip; renderAll(); }
+    else if (id === "btnPrevCard") { ui.hCardIdx = Math.max(0, ui.hCardIdx - 1); ui.hCardFlip = false; renderAll(); }
+    else if (id === "btnNextCard") { ui.hCardIdx++; ui.hCardFlip = false; renderAll(); }
+    else if (id === "btnNextDlQ") { ui.hDlQ = null; renderAll(); }
+    else if (id === "btnPomoTog") {
+      if (ui.pomo.running) { clearInterval(ui.pomo.timer); ui.pomo.running = false; }
+      else {
+        ui.pomo.running = true;
+        ui.pomo.timer = setInterval(() => {
+          ui.pomo.left--;
+          if (ui.pomo.left <= 0) {
+            beep(); ui.pomo.isBreak = !ui.pomo.isBreak;
+            ui.pomo.left = (ui.pomo.isBreak ? state.settings.pomoBreak : state.settings.pomoWork) * 60;
+            toast(ui.pomo.isBreak ? "☕ Mola başladı!" : "🔥 Çalışma zamanı!");
+          }
+          const d = document.getElementById("pomoDisp");
+          if (d) d.textContent = String(Math.floor(ui.pomo.left/60)).padStart(2,"0") + ":" + String(ui.pomo.left%60).padStart(2,"0");
+        }, 1000);
+      }
+      renderAll();
+    }
+    else if (id === "btnPomoRst") { clearInterval(ui.pomo.timer); ui.pomo.running = false; ui.pomo.isBreak = false; ui.pomo.left = state.settings.pomoWork * 60; renderAll(); }
+    else if (id === "btnAddExam") {
+      const ti = document.getElementById("exTitle").value.trim(), sc = document.getElementById("exScore").value, dt = document.getElementById("exDate").value;
+      if (!ti || sc === "") return toast("Deneme adı ve puan gir!");
+      state.exams.unshift({ id:uid(), title:ti, score:Number(sc), date:dt }); saveState(); renderAll();
+    }
+    else if (id === "btnTogSound") { state.settings.sound = !state.settings.sound; saveState(); renderAll(); }
+    else if (id === "btnTestSound") { beep(); }
+    else if (id === "btnRstDate") { state.settings.examDate = "2027-04-25"; saveState(); renderAll(); }
+    else if (id === "btnDlBackup") {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type:"application/json" });
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "hmgs-yedek-" + new Date().toISOString().slice(0,10) + ".json"; a.click();
+      toast("⬇️ Yedek indirildi!");
+    }
+    else if (id === "btnImpBackup") {
+      const inp = document.getElementById("jsonInput");
+      inp.onchange = ev => {
+        const f = ev.target.files[0]; if (!f) return;
+        const fr = new FileReader();
+        fr.onload = () => {
+          try {
+            const p = JSON.parse(fr.result);
+            if (!p.subjects) throw new Error("Geçersiz yedek dosyası.");
+            state = Object.assign(makeDefaultState(), p); saveState(); toast("✅ Yedek yüklendi!"); renderAll();
+          } catch (err) { toast("❌ " + err.message); }
+        };
+        fr.readAsText(f); inp.value = "";
+      };
+      inp.click();
+    }
+    else if (id === "btnMapStyle") { globe.style = globe.style === "political" ? "dark" : "political"; renderAll(); }
+    else if (id === "btnLblMode") { const m=["smart","all","capitals","none"]; globe.labelMode = m[(m.indexOf(globe.labelMode)+1)%m.length]; renderAll(); }
+    else if (id === "btnTogPins") { globe.showPins = !globe.showPins; renderAll(); }
+    else if (id === "btnGlobeFs") { globe.fs = !globe.fs; renderAll(); }
+    else if (id === "btnZIn") { globe.scale = Math.min(14, globe.scale * 1.35); drawGlobe(); }
+    else if (id === "btnZOut") { globe.scale = Math.max(0.85, globe.scale / 1.35); drawGlobe(); }
+    else if (id === "btnZRst") { globe.rot = [-35,-32]; globe.scale = 1.25; drawGlobe(); }
+    else if (id === "btnCloseSel") { globe.selIso = null; globe.selPinId = null; renderAll(); }
+    else if (id === "btnPinPrev" || id === "btnPinNext") {
+      const pins = getFilteredPins(); if (!pins.length) return;
+      const i = pins.findIndex(p => p.id === globe.selPinId);
+      const ni = id === "btnPinNext" ? (i + 1) % pins.length : (i - 1 + pins.length) % pins.length;
+      globe.selPinId = pins[ni].id; renderAll(); flyTo(pins[ni].lon, pins[ni].lat, Math.max(globe.scale, 2.2));
+    }
+    else if (id === "btnFetchWiki") {
+      const name = t.dataset.wiki; toast("Vikipedi getiriliyor...");
+      try {
+        const r = await fetch("https://tr.wikipedia.org/api/rest_v1/page/summary/" + encodeURIComponent(name));
+        if (r.ok) { const j = await r.json(); if (j.extract) { state.wikiCache[name] = j.extract; saveState(); renderAll(); return; } }
+        toast("Özet bulunamadı.");
+      } catch { toast("Çevrimdışı: Vikipedi'ye ulaşılamadı."); }
+    }
+    else if (id === "btnNextMap") { nextMapTarget(); renderAll(); }
+    else if (id === "btnOpenPkg") { openPkgModal(); }
+    else if (id === "btnAddEvModal") { openAddEventModal(); }
+    else if (id === "btnRichOnly") { ui.chronoRichOnly = !ui.chronoRichOnly; renderAll(); }
+    else if (id === "btnNextCG") { nextChronoPair(); renderAll(); }
+    else if (id === "btnMoreClue") { ui.clueGame.step = Math.min(3, ui.clueGame.step + 1); renderAll(); }
+    else if (id === "btnNextClue") { nextClueQ(); renderAll(); }
+    else if (id === "btnAddBook") {
+      const ti = document.getElementById("bkTitle").value.trim(), au = document.getElementById("bkAuthor").value.trim(), nt = document.getElementById("bkNote").value.trim();
+      if (!ti) return toast("Kitap adı gir!");
+      state.books.unshift({ id:uid(), title:ti, author:au||"Bilinmiyor", note:nt }); saveState(); renderAll();
+    }
+  });
+
+  // Input / Change Delegations
+  document.getElementById("appRoot").addEventListener("input", e => {
+    if (e.target.id === "uniSearch") { ui.search = e.target.value; renderAll(); const el = document.getElementById("uniSearch"); if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); } }
+  });
+  document.getElementById("appRoot").addEventListener("change", e => {
+    if (e.target.dataset.togTopic) {
+      const t = ensureSubjectData(ui.subId).topics.find(x => x.id === e.target.dataset.togTopic);
+      if (t) { t.done = e.target.checked; saveState(); renderAll(); }
+    } else if (e.target.id === "galSubSel") { ui.galFilter = e.target.value; renderAll(); }
+    else if (e.target.id === "setExamDate") { state.settings.examDate = e.target.value; saveState(); toast("Sınav tarihi güncellendi!"); }
+  });
+
+  // Dosya inputları
+  document.getElementById("coverInput").addEventListener("change", async e => {
+    const f = e.target.files[0]; e.target.value = ""; if (!f || !pendingCoverSub) return;
+    try {
+      const dataUrl = await resizeImage(f, 600);
+      await IDB.put("covers", pendingCoverSub, dataUrl);
+      coverCache[pendingCoverSub] = dataUrl;
+      ensureSubjectData(pendingCoverSub).hasCover = true;
+      saveState(); toast("📷 Kapak kaydedildi!"); renderAll();
+    } catch { toast("Kapak yüklenemedi."); }
+  });
+  document.getElementById("photoInput").addEventListener("change", async e => {
+    const f = e.target.files[0]; e.target.value = ""; if (!f) return;
+    try {
+      const dataUrl = await resizeImage(f, 900);
+      const id = uid(); await IDB.put("photos", id, dataUrl);
+      state.photos.unshift({ id, sub: ui.galFilter === "Tümü" ? "anayasa" : ui.galFilter, note: new Date().toLocaleDateString("tr-TR") });
+      saveState(); toast("📸 Fotoğraf eklendi!"); renderAll();
+    } catch { toast("Fotoğraf yüklenemedi."); }
+  });
+  document.getElementById("pdfInput").addEventListener("change", async e => {
+    const f = e.target.files[0]; e.target.value = ""; if (!f || !ui.subId) return;
+    const id = uid(); await IDB.put("pdfs", id, f);
+    ensureSubjectData(ui.subId).pdfs.unshift({ id, name:f.name });
+    saveState(); toast("📄 PDF kaydedildi!"); renderAll();
+  });
+
+  // Üst bar & Drawer bağlantıları
+  document.getElementById("btnMenu").onclick = () => toggleDrawer(true);
+  document.getElementById("btnDrawerClose").onclick = () => toggleDrawer(false);
+  document.getElementById("drawerMask").onclick = () => toggleDrawer(false);
+  document.getElementById("modalMask").onclick = e => { if (e.target.id === "modalMask") closeModal(); };
+  document.getElementById("btnTheme").onclick = () => {
+    const order = ["dark","light","sepia","gray"];
+    state.settings.theme = order[(order.indexOf(state.settings.theme)+1)%order.length];
+    saveState(); applyTheme();
+  };
+  document.getElementById("tabHukuk").onclick = () => { ui.mainTab = "hukuk"; renderAll(); };
+  document.getElementById("tabTarih").onclick = () => {
+    if (ui.mainTab === "tarih" && ui.tarihSub !== "hub") ui.tarihSub = "hub";
+    ui.mainTab = "tarih"; globe.fs = false; renderAll();
+  };
+  document.querySelectorAll(".drawer-item").forEach(btn => {
+    btn.onclick = () => {
+      toggleDrawer(false); ui.mainTab = "hukuk"; ui.hukukView = btn.dataset.tool; renderAll();
+    };
+  });
+
+  window.addEventListener("resize", () => { if (ui.mainTab === "tarih" && (ui.tarihSub === "atlas" || ui.tarihSub === "mapgame")) drawGlobe(); });
+
+  // BAŞLATMA
+  try { startClock(); renderAll(); } catch (e) { showDiag(e.message || "Başlatma hatası"); }
+})();
+</script>
+</body>
+</html>
