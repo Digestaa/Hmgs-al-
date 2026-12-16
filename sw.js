@@ -1,4 +1,4 @@
-const CACHE_NAME = 'hmgs-bilader-v1';
+const CACHE_NAME = 'hmgs-çalış-v49';
 const ASSETS = [
   './',
   './index.html',
