@@ -794,6 +794,215 @@ Berlin Duvarı'nın Yıkılışı|Kasım 1989'da gerçekleşti.|Doğu ve Batı A
     b.innerHTML = html; m.classList.add("open");
   }
   function closeModal() { document.getElementById("modalMask").classList.remove("open"); }
+
+  function confirmDelete(label, onConfirm) {
+    openModal(`
+      <div class="flex between mb-2"><div class="bold" style="color:var(--err)">🗑️ Silmeyi Onayla</div><button class="icon-btn" id="btnCloseM">✕</button></div>
+      <div class="sm mb-2"><b>${esc(label)}</b> kaydını silmek istediğine emin misin? Bu işlem geri alınamaz.</div>
+      <div class="flex between gap-2 mt-3">
+        <button class="btn" id="btnCancelDel" style="flex:1">Vazgeç</button>
+        <button class="btn btn-err" id="btnConfirmDel" style="flex:1">🗑️ Evet, Sil</button>
+      </div>`);
+    document.getElementById("btnCloseM").onclick = closeModal;
+    document.getElementById("btnCancelDel").onclick = closeModal;
+    document.getElementById("btnConfirmDel").onclick = async () => { closeModal(); await onConfirm(); };
+  }
+
+  function openEditItemModal(arr, id) {
+    const d = ensureSubjectData(ui.subId);
+    const item = (d[arr] || []).find(x => x.id === id);
+    if (!item) return;
+    if (arr === "notes") {
+      openModal(`
+        <div class="flex between mb-2"><div class="bold">✏️ Notu Düzenle</div><button class="icon-btn" id="btnCloseM">✕</button></div>
+        <input class="inp" id="edTitle" placeholder="Not başlığı..." value="${esc(item.title||"")}" />
+        <textarea class="ta mt-2" id="edBody" style="min-height:220px" placeholder="Not içeriği...">${esc(item.body||"")}</textarea>
+        <div class="flex between gap-2 mt-2">
+          <button class="btn" id="btnCancelEd">Vazgeç</button>
+          <button class="btn btn-primary" id="btnSaveEd">💾 Kaydet</button>
+        </div>`);
+      document.getElementById("btnCloseM").onclick = closeModal;
+      document.getElementById("btnCancelEd").onclick = closeModal;
+      document.getElementById("btnSaveEd").onclick = () => {
+        item.title = document.getElementById("edTitle").value.trim() || "Not";
+        item.body = document.getElementById("edBody").value;
+        saveState(); closeModal(); toast("✅ Not güncellendi!"); renderAll();
+      };
+    } else if (arr === "wrongs") {
+      openModal(`
+        <div class="flex between mb-2"><div class="bold">✏️ Yanlış Kaydını Düzenle</div><button class="icon-btn" id="btnCloseM">✕</button></div>
+        <input class="inp" id="edQ" placeholder="Soru / Konu..." value="${esc(item.q||"")}" />
+        <textarea class="ta mt-2" id="edA" style="min-height:140px" placeholder="Doğru bilgi / Çözüm...">${esc(item.a||"")}</textarea>
+        <div class="flex between gap-2 mt-2">
+          <button class="btn" id="btnCancelEd">Vazgeç</button>
+          <button class="btn btn-primary" id="btnSaveEd">💾 Kaydet</button>
+        </div>`);
+      document.getElementById("btnCloseM").onclick = closeModal;
+      document.getElementById("btnCancelEd").onclick = closeModal;
+      document.getElementById("btnSaveEd").onclick = () => {
+        const q = document.getElementById("edQ").value.trim(); if (!q) return toast("Soru boş olamaz!");
+        item.q = q; item.a = document.getElementById("edA").value.trim();
+        saveState(); closeModal(); toast("✅ Yanlış kaydı güncellendi!"); renderAll();
+      };
+    } else if (arr === "cards") {
+      openModal(`
+        <div class="flex between mb-2"><div class="bold">✏️ Bilgi Kartını Düzenle</div><button class="icon-btn" id="btnCloseM">✕</button></div>
+        <textarea class="ta" id="edF" style="min-height:90px" placeholder="Ön yüz (Soru / Kavram)...">${esc(item.f||"")}</textarea>
+        <textarea class="ta mt-2" id="edB" style="min-height:110px" placeholder="Arka yüz (Cevap)...">${esc(item.b||"")}</textarea>
+        <div class="flex between gap-2 mt-2">
+          <button class="btn" id="btnCancelEd">Vazgeç</button>
+          <button class="btn btn-primary" id="btnSaveEd">💾 Kaydet</button>
+        </div>`);
+      document.getElementById("btnCloseM").onclick = closeModal;
+      document.getElementById("btnCancelEd").onclick = closeModal;
+      document.getElementById("btnSaveEd").onclick = () => {
+        const f = document.getElementById("edF").value.trim(), b = document.getElementById("edB").value.trim();
+        if (!f || !b) return toast("Ön ve arka yüz boş olamaz!");
+        item.f = f; item.b = b;
+        saveState(); closeModal(); toast("✅ Bilgi kartı güncellendi!"); renderAll();
+      };
+    } else if (arr === "questions") {
+      const opts = Array.isArray(item.opts) ? item.opts : [];
+      openModal(`
+        <div class="flex between mb-2"><div class="bold">✏️ Soruyu Düzenle (5 Şık)</div><button class="icon-btn" id="btnCloseM">✕</button></div>
+        <textarea class="ta" id="edQT" style="min-height:90px" placeholder="Soru metni...">${esc(item.q||"")}</textarea>
+        <div class="mt-1" style="display:flex;flex-direction:column;gap:.4rem">
+          ${[0,1,2,3,4].map(i => `<input class="inp" id="edQO${i}" placeholder="${String.fromCharCode(65+i)} şıkkı" value="${esc(opts[i]||"")}" />`).join("")}
+        </div>
+        <div class="grid-2 mt-2">
+          <select class="sel" id="edQA">${[0,1,2,3,4].map(i => `<option value="${i}" ${Number(item.ans)===i?"selected":""}>Doğru: ${String.fromCharCode(65+i)}</option>`).join("")}</select>
+          <input class="inp" id="edQE" placeholder="Açıklama..." value="${esc(item.exp||"")}" />
+        </div>
+        <div class="flex between gap-2 mt-2">
+          <button class="btn" id="btnCancelEd">Vazgeç</button>
+          <button class="btn btn-primary" id="btnSaveEd">💾 Kaydet</button>
+        </div>`);
+      document.getElementById("btnCloseM").onclick = closeModal;
+      document.getElementById("btnCancelEd").onclick = closeModal;
+      document.getElementById("btnSaveEd").onclick = () => {
+        const qt = document.getElementById("edQT").value.trim();
+        const newOpts = [0,1,2,3,4].map(i => document.getElementById("edQO"+i).value.trim()).filter(Boolean);
+        const ans = Number(document.getElementById("edQA").value) || 0;
+        if (!qt || newOpts.length < 2) return toast("Soru ve en az 2 şık gir!");
+        item.q = qt; item.opts = newOpts; item.ans = Math.min(ans, newOpts.length - 1);
+        item.exp = document.getElementById("edQE").value.trim();
+        delete ui.subQAns[item.id];
+        saveState(); closeModal(); toast("✅ Soru güncellendi!"); renderAll();
+      };
+    } else if (arr === "topics") {
+      openModal(`
+        <div class="flex between mb-2"><div class="bold">✏️ Konuyu Düzenle</div><button class="icon-btn" id="btnCloseM">✕</button></div>
+        <input class="inp" id="edTN" value="${esc(item.name||"")}" />
+        <div class="flex between gap-2 mt-2">
+          <button class="btn" id="btnCancelEd">Vazgeç</button>
+          <button class="btn btn-primary" id="btnSaveEd">💾 Kaydet</button>
+        </div>`);
+      document.getElementById("btnCloseM").onclick = closeModal;
+      document.getElementById("btnCancelEd").onclick = closeModal;
+      document.getElementById("btnSaveEd").onclick = () => {
+        const n = document.getElementById("edTN").value.trim(); if (!n) return toast("Konu adı boş olamaz!");
+        item.name = n; saveState(); closeModal(); toast("✅ Konu güncellendi!"); renderAll();
+      };
+    }
+  }
+
+  function openEditDeadlineModal(id) {
+    const dl = state.deadlines.find(x => x.id === id);
+    if (!dl) return;
+    openModal(`
+      <div class="flex between mb-2"><div class="bold">✏️ Süreyi Düzenle</div><button class="icon-btn" id="btnCloseM">✕</button></div>
+      <div class="grid-2">
+        <input class="inp" id="edDlBr" placeholder="Ders" value="${esc(dl.branch||"")}" />
+        <input class="inp" id="edDlDu" placeholder="Süre" value="${esc(dl.duration||"")}" />
+      </div>
+      <input class="inp mt-1" id="edDlTi" placeholder="Süre konusu..." value="${esc(dl.title||"")}" />
+      <textarea class="ta mt-1" id="edDlNt" placeholder="Açıklama / madde notu...">${esc(dl.note||"")}</textarea>
+      <div class="flex between gap-2 mt-2">
+        <button class="btn" id="btnCancelEd">Vazgeç</button>
+        <button class="btn btn-primary" id="btnSaveEd">💾 Kaydet</button>
+      </div>`);
+    document.getElementById("btnCloseM").onclick = closeModal;
+    document.getElementById("btnCancelEd").onclick = closeModal;
+    document.getElementById("btnSaveEd").onclick = () => {
+      const ti = document.getElementById("edDlTi").value.trim(), du = document.getElementById("edDlDu").value.trim();
+      if (!ti || !du) return toast("Başlık ve süre gerekli!");
+      dl.branch = document.getElementById("edDlBr").value.trim() || "Genel";
+      dl.title = ti; dl.duration = du; dl.note = document.getElementById("edDlNt").value.trim();
+      saveState(); closeModal(); toast("✅ Süre güncellendi!"); renderAll();
+    };
+  }
+
+  function openEditEventModal(id) {
+    const ev = state.timeline.find(x => x.id === id);
+    if (!ev) return;
+    const figs = Array.isArray(ev.figures) ? ev.figures.join(", ") : (ev.figures || "");
+    const concs = Array.isArray(ev.concepts) ? ev.concepts.join(", ") : (ev.concepts || "");
+    openModal(`
+      <div class="flex between mb-2"><div class="bold">✏️ Tarih Olayını Düzenle</div><button class="icon-btn" id="btnCloseM">✕</button></div>
+      <div class="grid-2">
+        <input class="inp" id="edEvY" type="number" placeholder="Yıl" value="${esc(ev.year||"")}" />
+        <input class="inp" id="edEvL" placeholder="Etiket (örn. 1919–1923)" value="${esc(ev.label||"")}" />
+      </div>
+      <div class="grid-2 mt-1">
+        <select class="sel" id="edEvC">${["Osmanlı & Cumhuriyet","Ortadoğu","Afrika","Dünya"].map(c => `<option ${ev.cat===c?"selected":""}>${c}</option>`).join("")}</select>
+        <input class="inp" id="edEvP" placeholder="Yer" value="${esc(ev.place||"")}" />
+      </div>
+      <input class="inp mt-1" id="edEvT" placeholder="Olay başlığı..." value="${esc(ev.title||"")}" />
+      <textarea class="ta mt-1" id="edEvS" placeholder="Kısa özet...">${esc(ev.summary||"")}</textarea>
+      <textarea class="ta mt-1" id="edEvBg" placeholder="Arka Plan & Nedenler...">${esc(ev.background||"")}</textarea>
+      <textarea class="ta mt-1" id="edEvTp" placeholder="Gelişim & Kırılma...">${esc(ev.turningPoint||"")}</textarea>
+      <textarea class="ta mt-1" id="edEvCs" placeholder="Sonuçları...">${esc(ev.consequences||"")}</textarea>
+      <input class="inp mt-1" id="edEvFg" placeholder="Kilit İsimler (virgülle)..." value="${esc(figs)}" />
+      <input class="inp mt-1" id="edEvCn" placeholder="Kavramlar (virgülle)..." value="${esc(concs)}" />
+      <div class="flex between gap-2 mt-2">
+        <button class="btn" id="btnCancelEd">Vazgeç</button>
+        <button class="btn btn-primary" id="btnSaveEd">💾 Kaydet</button>
+      </div>`);
+    document.getElementById("btnCloseM").onclick = closeModal;
+    document.getElementById("btnCancelEd").onclick = closeModal;
+    document.getElementById("btnSaveEd").onclick = () => {
+      const ti = document.getElementById("edEvT").value.trim(); if (!ti) return toast("Başlık boş olamaz!");
+      ev.year = Number(document.getElementById("edEvY").value) || ev.year;
+      ev.label = document.getElementById("edEvL").value.trim() || String(ev.year);
+      ev.cat = document.getElementById("edEvC").value;
+      ev.place = document.getElementById("edEvP").value.trim();
+      ev.title = ti;
+      ev.summary = document.getElementById("edEvS").value.trim();
+      ev.background = document.getElementById("edEvBg").value.trim();
+      ev.turningPoint = document.getElementById("edEvTp").value.trim();
+      ev.consequences = document.getElementById("edEvCs").value.trim();
+      const fg = document.getElementById("edEvFg").value.trim();
+      const cn = document.getElementById("edEvCn").value.trim();
+      ev.figures = fg ? fg.split(",").map(s=>s.trim()).filter(Boolean) : "";
+      ev.concepts = cn ? cn.split(",").map(s=>s.trim()).filter(Boolean) : "";
+      saveState(); closeModal(); toast("✅ Tarih olayı güncellendi!"); renderAll();
+    };
+  }
+
+  function openEditBookModal(id) {
+    const b = state.books.find(x => x.id === id);
+    if (!b) return;
+    openModal(`
+      <div class="flex between mb-2"><div class="bold">✏️ Kitabı Düzenle</div><button class="icon-btn" id="btnCloseM">✕</button></div>
+      <div class="grid-2">
+        <input class="inp" id="edBkT" placeholder="Kitap adı" value="${esc(b.title||"")}" />
+        <input class="inp" id="edBkA" placeholder="Yazar" value="${esc(b.author||"")}" />
+      </div>
+      <textarea class="ta mt-2" id="edBkN" style="min-height:130px" placeholder="Not...">${esc(b.note||"")}</textarea>
+      <div class="flex between gap-2 mt-2">
+        <button class="btn" id="btnCancelEd">Vazgeç</button>
+        <button class="btn btn-primary" id="btnSaveEd">💾 Kaydet</button>
+      </div>`);
+    document.getElementById("btnCloseM").onclick = closeModal;
+    document.getElementById("btnCancelEd").onclick = closeModal;
+    document.getElementById("btnSaveEd").onclick = () => {
+      const ti = document.getElementById("edBkT").value.trim(); if (!ti) return toast("Kitap adı boş olamaz!");
+      b.title = ti; b.author = document.getElementById("edBkA").value.trim() || "Bilinmiyor";
+      b.note = document.getElementById("edBkN").value;
+      saveState(); closeModal(); toast("✅ Kitap güncellendi!"); renderAll();
+    };
+  }
+
   function toggleDrawer(force) {
     const dr = document.getElementById("drawer"), mk = document.getElementById("drawerMask");
     const open = typeof force === "boolean" ? force : !dr.classList.contains("open");
@@ -1258,7 +1467,7 @@ Berlin Duvarı'nın Yıkılışı|Kasım 1989'da gerçekleşti.|Doğu ve Batı A
         </div>
         <div class="mt-2">${d.notes.length ? d.notes.map(n => `
           <div class="card mt-1"><div class="flex between"><div class="bold sm">${esc(n.title||"Not")}</div>
-          <button class="btn btn-xs btn-err" data-del-item="notes:${n.id}">Sil</button></div>
+          <div class="flex gap-1" style="flex-shrink:0"><button class="btn btn-xs" data-edit-item="notes:${n.id}">✏️</button><button class="btn btn-xs btn-err" data-del-item="notes:${n.id}">Sil</button></div></div>
           <div class="sm mt-1" style="white-space:pre-wrap">${esc(n.body)}</div></div>`).join("") : `<div class="muted sm mt-2">Henüz not eklenmedi.</div>`}</div>`;
     } else if (ui.subTab === "wrongs") {
       body = `
@@ -1269,7 +1478,7 @@ Berlin Duvarı'nın Yıkılışı|Kasım 1989'da gerçekleşti.|Doğu ve Batı A
         </div>
         <div class="mt-2">${d.wrongs.length ? d.wrongs.map(w => `
           <div class="card mt-1"><div class="flex between"><div class="bold sm">❌ ${esc(w.q)}</div>
-          <button class="btn btn-xs btn-err" data-del-item="wrongs:${w.id}">Sil</button></div>
+          <div class="flex gap-1" style="flex-shrink:0"><button class="btn btn-xs" data-edit-item="wrongs:${w.id}">✏️</button><button class="btn btn-xs btn-err" data-del-item="wrongs:${w.id}">Sil</button></div></div>
           <div class="sm mt-1" style="color:var(--ok)">✅ ${esc(w.a)}</div></div>`).join("") : `<div class="muted sm mt-2">Yanlış kaydı yok.</div>`}</div>`;
     } else if (ui.subTab === "cards") {
       body = `
@@ -1280,34 +1489,35 @@ Berlin Duvarı'nın Yıkılışı|Kasım 1989'da gerçekleşti.|Doğu ve Batı A
         </div>
         <div class="mt-2">${d.cards.length ? d.cards.map(c => `
           <div class="card mt-1"><div class="flex between"><div class="bold sm">🃏 ${esc(c.f)}</div>
-          <button class="btn btn-xs btn-err" data-del-item="cards:${c.id}">Sil</button></div>
+          <div class="flex gap-1" style="flex-shrink:0"><button class="btn btn-xs" data-edit-item="cards:${c.id}">✏️</button><button class="btn btn-xs btn-err" data-del-item="cards:${c.id}">Sil</button></div></div>
           <div class="sm muted mt-1">${esc(c.b)}</div></div>`).join("") : `<div class="muted sm mt-2">Kart eklenmedi.</div>`}</div>`;
     } else if (ui.subTab === "questions") {
       body = `
         <div class="card2">
-          <input class="inp" id="qText" placeholder="Soru metni..." />
-          <div class="grid-2 mt-1">
+          <textarea class="ta" id="qText" style="min-height:68px" placeholder="Soru metni..."></textarea>
+          <div class="mt-1" style="display:flex;flex-direction:column;gap:.4rem">
             <input class="inp" id="qOpt0" placeholder="A şıkkı" />
             <input class="inp" id="qOpt1" placeholder="B şıkkı" />
             <input class="inp" id="qOpt2" placeholder="C şıkkı" />
             <input class="inp" id="qOpt3" placeholder="D şıkkı" />
+            <input class="inp" id="qOpt4" placeholder="E şıkkı" />
           </div>
           <div class="grid-2 mt-1">
-            <select class="sel" id="qAns"><option value="0">Doğru: A</option><option value="1">Doğru: B</option><option value="2">Doğru: C</option><option value="3">Doğru: D</option></select>
+            <select class="sel" id="qAns"><option value="0">Doğru: A</option><option value="1">Doğru: B</option><option value="2">Doğru: C</option><option value="3">Doğru: D</option><option value="4">Doğru: E</option></select>
             <input class="inp" id="qExp" placeholder="Kısa çözüm / madde açıklaması..." />
           </div>
-          <button class="btn btn-primary mt-1" id="btnAddQuestion">+ Soru Ekle</button>
+          <button class="btn btn-primary mt-1" id="btnAddQuestion">+ Soru Ekle (5 Şık)</button>
         </div>
         <div class="mt-2">${d.questions.length ? d.questions.map((q, qi) => {
           const picked = ui.subQAns[q.id];
           const opts = Array.isArray(q.opts) ? q.opts : [];
           return `<div class="card mt-1">
-            <div class="flex between gap-1"><div class="bold sm">❓ ${qi+1}. ${esc(q.q)}</div>
-            <button class="btn btn-xs btn-err" data-del-item="questions:${q.id}">Sil</button></div>
-            <div class="grid-2 mt-2">${opts.map((o, oi) => {
+            <div class="flex between gap-1" style="align-items:flex-start"><div class="bold sm" style="white-space:pre-wrap">❓ ${qi+1}. ${esc(q.q)}</div>
+            <div class="flex gap-1" style="flex-shrink:0"><button class="btn btn-xs" data-edit-item="questions:${q.id}">✏️</button><button class="btn btn-xs btn-err" data-del-item="questions:${q.id}">Sil</button></div></div>
+            <div class="mt-2" style="display:flex;flex-direction:column;gap:.4rem">${opts.map((o, oi) => {
               let cls = "";
               if (picked != null) cls = oi === Number(q.ans) ? "btn-ok" : (oi === picked ? "btn-err" : "");
-              return `<button class="btn btn-xs ${cls}" style="justify-content:flex-start;text-align:left;height:auto;padding:.45rem .6rem" data-subq-pick="${q.id}:${oi}">${String.fromCharCode(65+oi)}) ${esc(o)}</button>`;
+              return `<button class="btn btn-xs ${cls}" style="width:100%;justify-content:flex-start;text-align:left;height:auto;padding:.5rem .65rem;line-height:1.35" data-subq-pick="${q.id}:${oi}"><b>${String.fromCharCode(65+oi)})</b>&nbsp;${esc(o)}</button>`;
             }).join("")}</div>
             ${picked != null ? `<div class="card2 mt-2 xs">${picked === Number(q.ans) ? "✅ Doğru!" : "❌ Yanlış! Doğru şık: <b>" + String.fromCharCode(65+Number(q.ans)) + "</b>"} ${q.exp ? "<div class='mt-1 muted'>" + esc(q.exp) + "</div>" : ""}</div>` : ""}
           </div>`;
@@ -1337,7 +1547,7 @@ Berlin Duvarı'nın Yıkılışı|Kasım 1989'da gerçekleşti.|Doğu ve Batı A
           <div class="card mt-1 flex between">
             <label class="flex gap-2" style="cursor:pointer"><input type="checkbox" ${t.done?"checked":""} data-tog-topic="${t.id}" />
             <span class="sm" style="${t.done?"text-decoration:line-through;opacity:.6":""}">${esc(t.name)}</span></label>
-            <button class="btn btn-xs btn-err" data-del-item="topics:${t.id}">Sil</button>
+            <div class="flex gap-1" style="flex-shrink:0"><button class="btn btn-xs" data-edit-item="topics:${t.id}">✏️</button><button class="btn btn-xs btn-err" data-del-item="topics:${t.id}">Sil</button></div>
           </div>`).join("") : `<div class="muted sm mt-2">Henüz konu eklenmedi.</div>`}</div>`;
     }
 
@@ -1381,7 +1591,7 @@ Berlin Duvarı'nın Yıkılışı|Kasım 1989'da gerçekleşti.|Doğu ve Batı A
           ${dl.note ? `<div class="xs muted mt-1">${esc(dl.note)}</div>` : ""}</div>
           <div class="flex gap-1">
             <span class="badge b-warn ${ui.ezber?"blur-txt":""}" onclick="this.classList.toggle('rev')">${esc(dl.duration)}</span>
-            <button class="btn btn-xs btn-err" data-del-dl="${dl.id}">✕</button>
+            <button class="btn btn-xs" data-edit-dl="${dl.id}" title="Düzenle">✏️</button><button class="btn btn-xs btn-err" data-del-dl="${dl.id}" title="Sil">✕</button>
           </div>
         </div>`).join("")}`;
   }
@@ -1451,8 +1661,8 @@ Berlin Duvarı'nın Yıkılışı|Kasım 1989'da gerçekleşti.|Doğu ve Batı A
         body = `
           <div class="card">
             <span class="badge b-acc">${esc(q.subName)}</span>
-            <div class="bold mt-2">${esc(q.q)}</div>
-            <div class="grid-2 mt-2">${opts.map((o, oi) => {
+            <div class="bold mt-2" style="white-space:pre-wrap">${esc(q.q)}</div>
+            <div class="mt-2" style="display:flex;flex-direction:column;gap:.45rem">${opts.map((o, oi) => {
               let cls = "";
               if (ans !== null) cls = oi === Number(q.ans) ? "btn-ok" : (oi === ans ? "btn-err" : "");
               return `<button class="btn ${cls}" style="justify-content:flex-start;text-align:left;height:auto;padding:.5rem .65rem" data-hq-opt="${oi}">${String.fromCharCode(65+oi)}) ${esc(o)}</button>`;
@@ -1471,7 +1681,7 @@ Berlin Duvarı'nın Yıkılışı|Kasım 1989'da gerçekleşti.|Doğu ve Batı A
       if (!ui.hDlQ && state.deadlines.length >= 4) {
         const pool = [...state.deadlines].sort(() => Math.random() - 0.5);
         const q = pool[0];
-        const opts = [...new Set([q.duration, ...pool.slice(1).map(x=>x.duration)])].slice(0,4).sort(() => Math.random() - 0.5);
+        const opts = [...new Set([q.duration, ...pool.slice(1).map(x=>x.duration)])].slice(0,5).sort(() => Math.random() - 0.5);
         ui.hDlQ = { q, opts, ans:null };
       }
       if (!ui.hDlQ) body = `<div class="card muted sm">Yeterli süre kaydı yok.</div>`;
@@ -1718,7 +1928,7 @@ Berlin Duvarı'nın Yıkılışı|Kasım 1989'da gerçekleşti.|Doğu ve Batı A
               <div class="flex gap-1">
                 ${typeof ev.lat==="number" ? `<button class="btn btn-xs" data-pin-fly="${ev.id}">📍 Küre</button>` : ""}
                 ${hasRich ? `<button class="btn btn-xs btn-primary" data-tog-rich="${ev.id}">${isOpen?"Gizle":"📖 Detayı Gör"}</button>` : ""}
-                <button class="btn btn-xs btn-err" data-del-ev="${ev.id}" title="Olayı Sil">✕</button>
+                <button class="btn btn-xs" data-edit-ev="${ev.id}" title="Düzenle">✏️</button><button class="btn btn-xs btn-err" data-del-ev="${ev.id}" title="Olayı Sil">✕</button>
               </div>
             </div>
             <div class="bold sm mt-1">${esc(ev.title)}</div>
@@ -1813,7 +2023,7 @@ Berlin Duvarı'nın Yıkılışı|Kasım 1989'da gerçekleşti.|Doğu ve Batı A
         ${state.books.map(b => `
           <div class="card mt-1">
             <div class="flex between"><div class="bold sm">📘 ${esc(b.title)} <span class="xs muted">• ${esc(b.author)}</span></div>
-            <button class="btn btn-xs btn-err" data-del-book="${b.id}">Sil</button></div>
+            <div class="flex gap-1"><button class="btn btn-xs" data-edit-book="${b.id}">✏️</button><button class="btn btn-xs btn-err" data-del-book="${b.id}">Sil</button></div></div>
             ${b.note ? `<div class="sm muted mt-1">${esc(b.note)}</div>` : ""}
             <div class="mt-2"><button class="btn btn-xs btn-amber" data-bk-chrono="${b.id}">⏳ Kronolojiye Gönder</button></div>
           </div>`).join("") || `<div class="muted sm">Henüz kitap eklenmedi.</div>`}`;
@@ -2092,17 +2302,48 @@ Berlin Duvarı'nın Yıkılışı|Kasım 1989'da gerçekleşti.|Doğu ve Batı A
       renderAll(); return;
     }
 
+    if (t.dataset.editItem) {
+      const [arr, id] = t.dataset.editItem.split(":");
+      openEditItemModal(arr, id); return;
+    }
+    if (t.dataset.editDl) { openEditDeadlineModal(t.dataset.editDl); return; }
+    if (t.dataset.editEv) { openEditEventModal(t.dataset.editEv); return; }
+    if (t.dataset.editBook) { openEditBookModal(t.dataset.editBook); return; }
+
     if (t.dataset.delItem) {
       const [arr, id] = t.dataset.delItem.split(":");
-      const d = ensureSubjectData(ui.subId); d[arr] = d[arr].filter(x => x.id !== id); saveState(); renderAll(); return;
+      const d = ensureSubjectData(ui.subId);
+      const it = (d[arr] || []).find(x => x.id === id);
+      const lbl = (it && (it.title || it.q || it.f || it.name)) ? String(it.title || it.q || it.f || it.name).slice(0, 50) : "Seçili kayıt";
+      confirmDelete(lbl, () => { d[arr] = d[arr].filter(x => x.id !== id); saveState(); toast("🗑️ Kayıt silindi."); renderAll(); });
+      return;
     }
-    if (t.dataset.delDl) { state.deadlines = state.deadlines.filter(x => x.id !== t.dataset.delDl); saveState(); renderAll(); return; }
-    if (t.dataset.delExam) { state.exams = state.exams.filter(x => x.id !== t.dataset.delExam); saveState(); renderAll(); return; }
-    if (t.dataset.delBook) { state.books = state.books.filter(x => x.id !== t.dataset.delBook); saveState(); renderAll(); return; }
-    if (t.dataset.delEv) { state.timeline = state.timeline.filter(x => x.id !== t.dataset.delEv); saveState(); toast("🗑️ Olay silindi."); renderAll(); return; }
+    if (t.dataset.delDl) {
+      const dl = state.deadlines.find(x => x.id === t.dataset.delDl);
+      confirmDelete(dl ? dl.title.slice(0,50) : "Süre kaydı", () => { state.deadlines = state.deadlines.filter(x => x.id !== t.dataset.delDl); saveState(); toast("🗑️ Süre silindi."); renderAll(); });
+      return;
+    }
+    if (t.dataset.delExam) {
+      const ex = state.exams.find(x => x.id === t.dataset.delExam);
+      confirmDelete(ex ? ex.title : "Deneme", () => { state.exams = state.exams.filter(x => x.id !== t.dataset.delExam); saveState(); toast("🗑️ Deneme silindi."); renderAll(); });
+      return;
+    }
+    if (t.dataset.delBook) {
+      const bk = state.books.find(x => x.id === t.dataset.delBook);
+      confirmDelete(bk ? bk.title : "Kitap", () => { state.books = state.books.filter(x => x.id !== t.dataset.delBook); saveState(); toast("🗑️ Kitap silindi."); renderAll(); });
+      return;
+    }
+    if (t.dataset.delEv) {
+      const ev = state.timeline.find(x => x.id === t.dataset.delEv);
+      confirmDelete(ev ? `${ev.label} • ${ev.title.slice(0,45)}` : "Tarih olayı", () => { state.timeline = state.timeline.filter(x => x.id !== t.dataset.delEv); saveState(); toast("🗑️ Olay silindi."); renderAll(); });
+      return;
+    }
     if (t.dataset.delPhoto) {
-      await IDB.del("photos", t.dataset.delPhoto);
-      state.photos = state.photos.filter(x => x.id !== t.dataset.delPhoto); saveState(); renderAll(); return;
+      confirmDelete("Soru fotoğrafı", async () => {
+        await IDB.del("photos", t.dataset.delPhoto);
+        state.photos = state.photos.filter(x => x.id !== t.dataset.delPhoto); saveState(); toast("🗑️ Fotoğraf silindi."); renderAll();
+      });
+      return;
     }
     if (t.dataset.photoId && t.tagName === "IMG" && t.src) {
       openModal(`<div class="flex between mb-2"><span class="bold">📸 Soru Fotoğrafı</span><button class="icon-btn" onclick="document.getElementById('modalMask').classList.remove('open')">✕</button></div><img src="${t.src}" style="width:100%;border-radius:10px" />`);
@@ -2114,8 +2355,13 @@ Berlin Duvarı'nın Yıkılışı|Kasım 1989'da gerçekleşti.|Doğu ve Batı A
       return;
     }
     if (t.dataset.delPdf) {
-      await IDB.del("pdfs", t.dataset.delPdf);
-      const d = ensureSubjectData(ui.subId); d.pdfs = d.pdfs.filter(x => x.id !== t.dataset.delPdf); saveState(); renderAll(); return;
+      const d = ensureSubjectData(ui.subId);
+      const p = d.pdfs.find(x => x.id === t.dataset.delPdf);
+      confirmDelete(p ? p.name : "PDF dosyası", async () => {
+        await IDB.del("pdfs", t.dataset.delPdf);
+        d.pdfs = d.pdfs.filter(x => x.id !== t.dataset.delPdf); saveState(); toast("🗑️ PDF silindi."); renderAll();
+      });
+      return;
     }
 
     if (t.dataset.pinFly) {
@@ -2164,7 +2410,7 @@ Berlin Duvarı'nın Yıkılışı|Kasım 1989'da gerçekleşti.|Doğu ve Batı A
     // ID bazlı butonlar
     const id = t.id;
     if (id === "btnBackGrid") { ui.hukukView = "grid"; renderAll(); }
-    else if (id === "btnDelCover") { await IDB.del("covers", ui.subId); delete coverCache[ui.subId]; ensureSubjectData(ui.subId).hasCover = false; saveState(); renderAll(); }
+    else if (id === "btnDelCover") { confirmDelete("Ders kapak fotoğrafı", async () => { await IDB.del("covers", ui.subId); delete coverCache[ui.subId]; ensureSubjectData(ui.subId).hasCover = false; saveState(); toast("🗑️ Kapak kaldırıldı."); renderAll(); }); }
     else if (id === "btnAddNote") {
       const ti = document.getElementById("nTitle").value.trim(), bd = document.getElementById("nBody").value.trim();
       if (!ti && !bd) return;
@@ -2186,7 +2432,7 @@ Berlin Duvarı'nın Yıkılışı|Kasım 1989'da gerçekleşti.|Doğu ve Batı A
     }
     else if (id === "btnAddQuestion") {
       const qt = document.getElementById("qText").value.trim();
-      const opts = [0,1,2,3].map(i => document.getElementById("qOpt"+i).value.trim()).filter(Boolean);
+      const opts = [0,1,2,3,4].map(i => document.getElementById("qOpt"+i).value.trim()).filter(Boolean);
       const ans = Number(document.getElementById("qAns").value) || 0;
       const exp = document.getElementById("qExp").value.trim();
       if (!qt || opts.length < 2) return toast("Soru ve en az 2 şık gir!");
