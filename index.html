@@ -4,8 +4,8 @@
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0f172a">
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
-<title>HMGS Çalışıyore</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>HMGS Çalış</title>
 <style>
   :root {
     --bg:#0b1120; --card:#111a2e; --card2:#18233c; --text:#f1f5f9; --muted:#94a3b8;
@@ -119,7 +119,7 @@
     <div class="flex gap-1" style="min-width:0">
       <button class="icon-btn" id="btnMenu" title="Menü">☰</button>
       <button class="icon-btn" id="btnTheme" title="Tema Değiştir">🌙</button>
-      <div class="brand">HMGS Çalış Bilader</div>
+      <div class="brand">HMGS Çalış</div>
     </div>
     <div class="clock-box">
       <div class="clock-time" id="clkTime">--:--:--</div>
@@ -155,7 +155,7 @@
 <div class="toast" id="toast"></div>
 <input type="file" id="coverInput" accept="image/*" style="display:none" />
 <input type="file" id="photoInput" accept="image/*" style="display:none" />
-<input type="file" id="pdfInput" accept="application/pdf,.pdf" style="display:none" />
+<input type="file" id="pdfInput" accept="application/pdf,.pdf" multiple style="display:none" />
 <input type="file" id="jsonInput" accept="application/json,.json" style="display:none" />
 
 <script>
@@ -611,7 +611,7 @@ Berlin Duvarı'nın Yıkılışı|Kasım 1989'da gerçekleşti.|Doğu ve Batı A
   const STORAGE_KEY = "hmgs_state_v3";
   function makeDefaultState() {
     const subs = {};
-    SUBJECTS.forEach(s => { subs[s.id] = { status:0, hasCover:false, notes:[], wrongs:[], cards:[], pdfs:[], topics:[] }; });
+    SUBJECTS.forEach(s => { subs[s.id] = { status:0, hasCover:false, notes:[], wrongs:[], cards:[], questions:[], pdfs:[], topics:[] }; });
     return {
       settings: { theme:"dark", fs:"md", sound:true, examDate:"2027-04-25", pomoWork:25, pomoBreak:5 },
       subjects: subs,
@@ -623,6 +623,95 @@ Berlin Duvarı'nın Yıkılışı|Kasım 1989'da gerçekleşti.|Doğu ve Batı A
       wikiCache: {}
     };
   }
+
+  const normTarihEv = (ev) => {
+    const id = ev.id || uid();
+    let cat = "";
+    if (/^(osm|cum)-/i.test(id)) cat = "Osmanlı & Cumhuriyet";
+    else if (/^me-/i.test(id)) cat = "Ortadoğu";
+    else if (/^afr-/i.test(id)) cat = "Afrika";
+    else if (/^wld-/i.test(id)) cat = "Dünya";
+    else {
+      const rawCat = ev.cat || ev.category || ev.region || "Dünya";
+      const nc = normTr(rawCat);
+      if (nc.includes("osmanli") || nc.includes("cumhuriyet") || nc.includes("turkiye")) cat = "Osmanlı & Cumhuriyet";
+      else if (nc.includes("ortadogu") || nc.includes("orta dogu")) cat = "Ortadoğu";
+      else if (nc.includes("afrika")) cat = "Afrika";
+      else if (["Osmanlı & Cumhuriyet","Ortadoğu","Afrika","Dünya"].includes(rawCat)) cat = rawCat;
+      else cat = "Dünya";
+    }
+    return {
+      id,
+      year: Number(ev.year) || 1900,
+      label: ev.label || ev.yearLabel || String(ev.year || ""),
+      title: ev.title || "Olay",
+      cat,
+      summary: ev.summary || ev.desc || "",
+      lat: typeof ev.lat === "number" ? ev.lat : 39,
+      lon: typeof ev.lon === "number" ? ev.lon : 35,
+      place: ev.place || "",
+      background: ev.background || "",
+      turningPoint: ev.turningPoint || ev.development || "",
+      consequences: ev.consequences || ev.results || "",
+      figures: ev.figures || ev.actors || "",
+      concepts: ev.concepts || ""
+    };
+  };
+
+  const evRichScore = (e) =>
+    (e.summary||"").length + (e.background||"").length + (e.turningPoint||"").length + (e.consequences||"").length;
+
+  const SUPERSEDED_DEFAULTS = {
+    ev_0:"wld-1789-fransiz-ihtilali", ev_1:"me-1798-napolyon-misir", ev_2:"me-1798-napolyon-misir",
+    ev_3:"osm-1808-senediittifak", ev_4:"osm-1826-vakaihayriye", ev_5:"afr-1830-cezayir-isgali",
+    ev_6:"osm-1839-tanzimat", ev_7:"osm-1856-kirim-islahat", ev_8:"me-1869-suveys-misir",
+    ev_9:"osm-1876-mesrutiyet", ev_11:"me-1869-suveys-misir", ev_12:"afr-1884-berlin-konferansi",
+    ev_13:"afr-1896-adwa-etiyopya", ev_14:"me-1906-iran-mesrutiyet", ev_15:"osm-1908-ikincimesrutiyet",
+    ev_16:"afr-1911-trablusgarp-senusi", ev_17:"wld-1914-birincidunyasavasi", ev_18:"osm-1914-dunyasavasi",
+    ev_19:"me-1916-sykespicot-balfour", ev_20:"me-1916-sykespicot-balfour", ev_21:"cum-1919-samsun-kongreler",
+    ev_22:"cum-1920-tbmm", ev_23:"osm-1922-saltanat", ev_24:"cum-1923-lozan",
+    ev_25:"cum-1923-cumhuriyet", ev_26:"cum-1924-devrimyasalari", ev_27:"cum-1928-harfinkilabi",
+    ev_28:"afr-1911-trablusgarp-senusi", ev_29:"me-1932-suudi-arabistan", ev_30:"cum-1930-kadin-devletcilik",
+    ev_31:"cum-1936-montro-hatay", ev_32:"cum-1936-montro-hatay", ev_33:"wld-1945-bm-nurnberg",
+    ev_34:"me-1948-israil-nakba", ev_35:"afr-1948-apartheid-guneyafrika", ev_36:"cum-1952-nato",
+    ev_37:"me-1952-nasir-misir", ev_38:"me-1953-musaddik-darbesi", ev_39:"afr-1954-cezayir-bagimsizlik",
+    ev_40:"me-1956-suveys-krizi", ev_41:"afr-1957-gana-nkrumah", ev_42:"afr-1957-gana-nkrumah",
+    ev_43:"afr-1957-gana-nkrumah", ev_44:"me-1967-altigun", ev_45:"cum-1974-kibris",
+    ev_46:"me-1979-iran-devrimi", ev_47:"wld-1989-berlin-sscb", ev_48:"me-1987-intifada-oslo",
+    ev_49:"afr-1948-apartheid-guneyafrika", ev_50:"me-2011-arap-bahari"
+  };
+
+  function dedupeTimeline(list) {
+    const byId = new Map();
+    (list || []).forEach(raw => {
+      const ev = normTarihEv(raw);
+      const ex = byId.get(ev.id);
+      if (!ex || evRichScore(ev) >= evRichScore(ex)) byId.set(ev.id, ev);
+    });
+    let arr = Array.from(byId.values());
+    const idSet = new Set(arr.map(e => e.id));
+    const richList = arr.filter(e => !/^ev_\d+$/.test(e.id) && (e.background || e.turningPoint || e.consequences));
+    const words = s => normTr(s).split(/[^a-z0-9]+/).filter(w => w.length >= 4);
+
+    // 1) Kısa varsayılan olay (ev_*) zengin bir paket olayıyla kapsanıyorsa kaldır
+    arr = arr.filter(e => {
+      if (!/^ev_\d+$/.test(e.id) || e.background || e.turningPoint || e.consequences) return true;
+      const mapped = SUPERSEDED_DEFAULTS[e.id];
+      if (mapped && idSet.has(mapped)) return false;
+      const ew = words(e.title);
+      return !richList.some(r => r.cat === e.cat && Math.abs(r.year - e.year) <= 1 && ew.some(w => normTr(r.title + " " + r.summary).includes(w)));
+    });
+
+    // 2) Aynı yıl + aynı kategori + aynı normalize başlık tekrarlarını temizle
+    const finalMap = new Map();
+    arr.forEach(ev => {
+      const key = ev.year + "|" + ev.cat + "|" + normTr(ev.title);
+      const ex = finalMap.get(key);
+      if (!ex || evRichScore(ev) >= evRichScore(ex)) finalMap.set(key, ev);
+    });
+    return Array.from(finalMap.values()).sort((a,b) => a.year - b.year);
+  }
+
   function loadState() {
     const def = makeDefaultState();
     try {
@@ -639,12 +728,14 @@ Berlin Duvarı'nın Yıkılışı|Kasım 1989'da gerçekleşti.|Doğu ve Batı A
           notes: Array.isArray(cur.notes) ? cur.notes : [],
           wrongs: Array.isArray(cur.wrongs) ? cur.wrongs : [],
           cards: Array.isArray(cur.cards) ? cur.cards : [],
+          questions: Array.isArray(cur.questions) ? cur.questions : [],
           pdfs: Array.isArray(cur.pdfs) ? cur.pdfs : [],
           topics: Array.isArray(cur.topics) ? cur.topics : []
         };
       });
       if (!Array.isArray(st.deadlines) || !st.deadlines.length) st.deadlines = DEFAULT_DEADLINES;
       if (!Array.isArray(st.timeline) || !st.timeline.length) st.timeline = DEFAULT_TIMELINE;
+      else st.timeline = dedupeTimeline(st.timeline);
       if (!Array.isArray(st.exams)) st.exams = [];
       if (!Array.isArray(st.photos)) st.photos = [];
       if (!Array.isArray(st.books)) st.books = [];
@@ -655,7 +746,8 @@ Berlin Duvarı'nın Yıkılışı|Kasım 1989'da gerçekleşti.|Doğu ve Batı A
   let state = loadState();
   const saveState = () => { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch { toast("Depolama doldu!"); } };
   const ensureSubjectData = id => {
-    if (!state.subjects[id]) state.subjects[id] = { status:0, hasCover:false, notes:[], wrongs:[], cards:[], pdfs:[], topics:[] };
+    if (!state.subjects[id]) state.subjects[id] = { status:0, hasCover:false, notes:[], wrongs:[], cards:[], questions:[], pdfs:[], topics:[] };
+    if (!Array.isArray(state.subjects[id].questions)) state.subjects[id].questions = [];
     return state.subjects[id];
   };
 
@@ -666,10 +758,10 @@ Berlin Duvarı'nın Yıkılışı|Kasım 1989'da gerçekleşti.|Doğu ve Batı A
     subId: null, subTab: "notes",
     search: "", ezber: false, galFilter: "Tümü",
     tarihSub: "hub", // hub | atlas | chrono | summaries | mapgame | games | books
-    chronoCat: "Tümü", chronoRichOnly: false, chronoOpenId: null,
+    chronoCat: "Tümü", chronoRichOnly: false, chronoOpenId: null, chronoSearch: "",
     sumReg: "Tümü",
     gameTab: "chrono", // chrono | clue
-    hGameTab: "cards", hCardIdx: 0, hCardFlip: false, hDlQ: null,
+    hGameTab: "cards", hCardIdx: 0, hCardFlip: false, hDlQ: null, hQuizQ: null, subQAns: {},
     pomo: { running:false, isBreak:false, left:25*60, timer:null },
     chronoGame: { reg:"Tümü", pair:null, answered:false, ok:false, score:0, streak:0 },
     clueGame: { cat:"Tümü", q:null, step:1, answered:false, ok:false, score:0, streak:0 }
@@ -959,19 +1051,28 @@ Berlin Duvarı'nın Yıkılışı|Kasım 1989'da gerçekleşti.|Doğu ve Batı A
     };
 
     c.addEventListener("mousedown", e => { globe.drag = true; globe.moved = false; globe.last = getPt(e); });
-    window.addEventListener("mousemove", e => {
-      if (!globe.drag || !globe.last) return;
-      const pt = getPt(e), dx = pt[0] - globe.last[0], dy = pt[1] - globe.last[1];
-      if (Math.hypot(dx, dy) > 3) globe.moved = true;
-      globe.rot[0] += dx * (0.32 / globe.scale);
-      globe.rot[1] = Math.max(-85, Math.min(85, globe.rot[1] - dy * (0.32 / globe.scale)));
-      globe.last = pt; drawGlobe();
-    });
-    window.addEventListener("mouseup", e => {
-      if (!globe.drag) return;
-      globe.drag = false;
-      if (!globe.moved) { const pt = getPt(e); handleTap(pt[0], pt[1]); }
-    });
+    globe._handleTap = handleTap;
+    if (!globe._winBound) {
+      globe._winBound = true;
+      window.addEventListener("mousemove", e => {
+        if (!globe.drag || !globe.last || !globe.canvas) return;
+        const r = globe.canvas.getBoundingClientRect();
+        const pt = [e.clientX - r.left, e.clientY - r.top];
+        const dx = pt[0] - globe.last[0], dy = pt[1] - globe.last[1];
+        if (Math.hypot(dx, dy) > 3) globe.moved = true;
+        globe.rot[0] += dx * (0.32 / globe.scale);
+        globe.rot[1] = Math.max(-85, Math.min(85, globe.rot[1] - dy * (0.32 / globe.scale)));
+        globe.last = pt; drawGlobe();
+      });
+      window.addEventListener("mouseup", e => {
+        if (!globe.drag || !globe.canvas) return;
+        globe.drag = false;
+        if (!globe.moved && globe._handleTap) {
+          const r = globe.canvas.getBoundingClientRect();
+          globe._handleTap(e.clientX - r.left, e.clientY - r.top);
+        }
+      });
+    }
     c.addEventListener("wheel", e => {
       e.preventDefault();
       globe.scale = Math.max(0.85, Math.min(14, globe.scale * (e.deltaY < 0 ? 1.15 : 0.87)));
@@ -1076,6 +1177,7 @@ Berlin Duvarı'nın Yıkılışı|Kasım 1989'da gerçekleşti.|Doğu ve Batı A
         d.notes.forEach(n => { if (normTr(n.title+" "+n.body).includes(q)) hits.push({ t:"Not", title:n.title||s.name, sub:n.body.slice(0,70), act:`openSub:${s.id}:notes` }); });
         d.wrongs.forEach(w => { if (normTr(w.q+" "+w.a).includes(q)) hits.push({ t:"Yanlış", title:w.q.slice(0,60), sub:s.name, act:`openSub:${s.id}:wrongs` }); });
         d.cards.forEach(c => { if (normTr(c.f+" "+c.b).includes(q)) hits.push({ t:"Kart", title:c.f.slice(0,60), sub:s.name, act:`openSub:${s.id}:cards` }); });
+        d.questions.forEach(qs => { if (normTr(qs.q+" "+(qs.exp||"")).includes(q)) hits.push({ t:"Soru", title:qs.q.slice(0,60), sub:s.name, act:`openSub:${s.id}:questions` }); });
       });
       state.deadlines.forEach(dl => { if (normTr(dl.branch+" "+dl.title+" "+dl.duration).includes(q)) hits.push({ t:"Süre", title:`${dl.branch}: ${dl.title}`, sub:dl.duration, act:"view:deadlines" }); });
       state.timeline.forEach(ev => { if (normTr(ev.title+" "+ev.summary+" "+ev.year).includes(q)) hits.push({ t:"Tarih", title:`${ev.label} • ${ev.title}`, sub:ev.summary.slice(0,70), act:"goChrono" }); });
@@ -1108,6 +1210,7 @@ Berlin Duvarı'nın Yıkılışı|Kasım 1989'da gerçekleşti.|Doğu ve Batı A
         <button class="pill" data-hview="deadlines">⏱️ Süreler</button>
         <button class="pill" data-hview="gallery">📸 Galeri</button>
         <button class="pill" data-hview="hukukGames">🎮 Oyunlar</button>
+        <button class="pill" id="btnOpenGlobalSubPkg">📦 Ders Paketi</button>
       </div>
 
       <div class="mt-2">
@@ -1128,7 +1231,7 @@ Berlin Duvarı'nın Yıkılışı|Kasım 1989'da gerçekleşti.|Doğu ve Batı A
                 <div class="bold sm" style="padding-right:1.6rem">${s.icon} ${esc(s.name)}</div>
               </div>
               <div class="mt-2">
-                <div class="xs muted">📝 ${d.notes.length} Not • ❌ ${d.wrongs.length} • 🃏 ${d.cards.length}</div>
+                <div class="xs muted">📝 ${d.notes.length} • 🃏 ${d.cards.length} • ❓ ${d.questions.length} • ❌ ${d.wrongs.length}</div>
                 <div class="flex between mt-1">
                   <button class="badge ${sm.cls}" data-act="cycleStatus" data-sub="${s.id}">${sm.txt}</button>
                   <span class="xs muted">Aç ›</span>
@@ -1143,7 +1246,7 @@ Berlin Duvarı'nın Yıkılışı|Kasım 1989'da gerçekleşti.|Doğu ve Batı A
     const s = SUBJECTS.find(x => x.id === ui.subId) || SUBJECTS[0];
     const d = ensureSubjectData(s.id);
     const stLabels = ["Başlanmadı","Çalışılıyor","Bitti"];
-    const tabs = [["notes","📝 Notlar"],["wrongs","❌ Yanlışlar"],["cards","🃏 Kartlar"],["deadlines","⏱️ Süreler"],["pdfs","📄 PDF / Kaynak"],["topics","✅ Konular"]];
+    const tabs = [["notes","📝 Notlar"],["cards","🃏 Kartlar"],["questions","❓ Sorular ("+d.questions.length+")"],["wrongs","❌ Yanlışlar"],["deadlines","⏱️ Süreler"],["pdfs","📄 PDF / Kaynak"],["topics","✅ Konular"]];
     let body = "";
 
     if (ui.subTab === "notes") {
@@ -1179,6 +1282,36 @@ Berlin Duvarı'nın Yıkılışı|Kasım 1989'da gerçekleşti.|Doğu ve Batı A
           <div class="card mt-1"><div class="flex between"><div class="bold sm">🃏 ${esc(c.f)}</div>
           <button class="btn btn-xs btn-err" data-del-item="cards:${c.id}">Sil</button></div>
           <div class="sm muted mt-1">${esc(c.b)}</div></div>`).join("") : `<div class="muted sm mt-2">Kart eklenmedi.</div>`}</div>`;
+    } else if (ui.subTab === "questions") {
+      body = `
+        <div class="card2">
+          <input class="inp" id="qText" placeholder="Soru metni..." />
+          <div class="grid-2 mt-1">
+            <input class="inp" id="qOpt0" placeholder="A şıkkı" />
+            <input class="inp" id="qOpt1" placeholder="B şıkkı" />
+            <input class="inp" id="qOpt2" placeholder="C şıkkı" />
+            <input class="inp" id="qOpt3" placeholder="D şıkkı" />
+          </div>
+          <div class="grid-2 mt-1">
+            <select class="sel" id="qAns"><option value="0">Doğru: A</option><option value="1">Doğru: B</option><option value="2">Doğru: C</option><option value="3">Doğru: D</option></select>
+            <input class="inp" id="qExp" placeholder="Kısa çözüm / madde açıklaması..." />
+          </div>
+          <button class="btn btn-primary mt-1" id="btnAddQuestion">+ Soru Ekle</button>
+        </div>
+        <div class="mt-2">${d.questions.length ? d.questions.map((q, qi) => {
+          const picked = ui.subQAns[q.id];
+          const opts = Array.isArray(q.opts) ? q.opts : [];
+          return `<div class="card mt-1">
+            <div class="flex between gap-1"><div class="bold sm">❓ ${qi+1}. ${esc(q.q)}</div>
+            <button class="btn btn-xs btn-err" data-del-item="questions:${q.id}">Sil</button></div>
+            <div class="grid-2 mt-2">${opts.map((o, oi) => {
+              let cls = "";
+              if (picked != null) cls = oi === Number(q.ans) ? "btn-ok" : (oi === picked ? "btn-err" : "");
+              return `<button class="btn btn-xs ${cls}" style="justify-content:flex-start;text-align:left;height:auto;padding:.45rem .6rem" data-subq-pick="${q.id}:${oi}">${String.fromCharCode(65+oi)}) ${esc(o)}</button>`;
+            }).join("")}</div>
+            ${picked != null ? `<div class="card2 mt-2 xs">${picked === Number(q.ans) ? "✅ Doğru!" : "❌ Yanlış! Doğru şık: <b>" + String.fromCharCode(65+Number(q.ans)) + "</b>"} ${q.exp ? "<div class='mt-1 muted'>" + esc(q.exp) + "</div>" : ""}</div>` : ""}
+          </div>`;
+        }).join("") : `<div class="muted sm mt-2">Henüz soru eklenmedi. Yukarıdaki <b>📦 Ders Paketi Yükle</b> ile toplu soru yükleyebilirsin.</div>`}</div>`;
     } else if (ui.subTab === "deadlines") {
       const list = state.deadlines.filter(dl => normTr(s.name).includes(normTr(dl.branch)) || normTr(dl.branch).includes(normTr(s.id)));
       body = `<div class="mt-1">${list.length ? list.map(dl => `
@@ -1188,7 +1321,7 @@ Berlin Duvarı'nın Yıkılışı|Kasım 1989'da gerçekleşti.|Doğu ve Batı A
       body = `
         <div class="card2 flex between wrap gap-2">
           <div class="sm muted">PDF dosyaları cihazında IndexedDB'de çevrimdışı saklanır.</div>
-          <button class="btn btn-primary" id="btnPickPdf">📄 PDF Ekle</button>
+          <button class="btn btn-primary" id="btnPickPdf">📄 Toplu PDF Ekle</button>
         </div>
         <div class="mt-2">${d.pdfs.length ? d.pdfs.map(p => `
           <div class="card mt-1 flex between"><div class="bold sm">📄 ${esc(p.name)}</div>
@@ -1213,6 +1346,7 @@ Berlin Duvarı'nın Yıkılışı|Kasım 1989'da gerçekleşti.|Doğu ve Batı A
         <div class="flex between wrap gap-2">
           <button class="btn btn-xs" id="btnBackGrid">← Dersler</button>
           <div class="flex gap-1">
+            <button class="btn btn-xs btn-amber" id="btnOpenSubPkg">📦 Ders Paketi Yükle</button>
             <button class="btn btn-xs" data-act="cover" data-sub="${s.id}">📷 Kapak Değiştir</button>
             ${d.hasCover ? `<button class="btn btn-xs btn-err" id="btnDelCover">🗑️ Kapağı Kaldır</button>` : ""}
           </div>
@@ -1303,6 +1437,36 @@ Berlin Duvarı'nın Yıkılışı|Kasım 1989'da gerçekleşti.|Doğu ve Batı A
             <button class="btn btn-primary" id="btnNextCard">Sonraki ▶</button>
           </div>`;
       }
+    } else if (ui.hGameTab === "quiz") {
+      const allQs = [];
+      SUBJECTS.forEach(s => ensureSubjectData(s.id).questions.forEach(q => allQs.push({ ...q, subId:s.id, subName:s.name })));
+      if (!allQs.length) body = `<div class="card muted sm">Henüz kayıtlı soru yok. Derslerin içinden <b>📦 Ders Paketi Yükle</b> ile toplu soru ekleyebilirsin.</div>`;
+      else {
+        if (!ui.hQuizQ) {
+          const q = allQs[Math.floor(Math.random() * allQs.length)];
+          ui.hQuizQ = { q, ans:null };
+        }
+        const { q, ans } = ui.hQuizQ;
+        const opts = Array.isArray(q.opts) ? q.opts : [];
+        body = `
+          <div class="card">
+            <span class="badge b-acc">${esc(q.subName)}</span>
+            <div class="bold mt-2">${esc(q.q)}</div>
+            <div class="grid-2 mt-2">${opts.map((o, oi) => {
+              let cls = "";
+              if (ans !== null) cls = oi === Number(q.ans) ? "btn-ok" : (oi === ans ? "btn-err" : "");
+              return `<button class="btn ${cls}" style="justify-content:flex-start;text-align:left;height:auto;padding:.5rem .65rem" data-hq-opt="${oi}">${String.fromCharCode(65+oi)}) ${esc(o)}</button>`;
+            }).join("")}</div>
+            ${ans !== null ? `<div class="card2 mt-2 sm">
+              <div class="bold">${ans === Number(q.ans) ? "✅ Doğru!" : "❌ Yanlış! Doğru cevap: " + String.fromCharCode(65+Number(q.ans))}</div>
+              ${q.exp ? `<div class="xs muted mt-1">${esc(q.exp)}</div>` : ""}
+              <div class="flex between mt-2 wrap gap-1">
+                ${ans !== Number(q.ans) ? `<button class="btn btn-xs btn-amber" id="btnSendWrongFromQ">❌ Yanlışlara Ekle</button>` : `<span></span>`}
+                <button class="btn btn-primary btn-xs" id="btnNextHQ">Sonraki Soru ▶</button>
+              </div>
+            </div>` : ""}
+          </div>`;
+      }
     } else {
       if (!ui.hDlQ && state.deadlines.length >= 4) {
         const pool = [...state.deadlines].sort(() => Math.random() - 0.5);
@@ -1331,6 +1495,7 @@ Berlin Duvarı'nın Yıkılışı|Kasım 1989'da gerçekleşti.|Doğu ve Batı A
       <div class="pills mb-2">
         <button class="pill ${ui.hGameTab==="cards"?"active":""}" data-hgtab="cards">🃏 Bilgi Kartları</button>
         <button class="pill ${ui.hGameTab==="dl"?"active":""}" data-hgtab="dl">⏱️ Süre Testi</button>
+        <button class="pill ${ui.hGameTab==="quiz"?"active":""}" data-hgtab="quiz">❓ Soru Testi</button>
       </div>${body}`;
   }
 
@@ -1519,39 +1684,48 @@ Berlin Duvarı'nın Yıkılışı|Kasım 1989'da gerçekleşti.|Doğu ve Batı A
     }
 
     if (ui.tarihSub === "chrono") {
+      const cq = normTr(ui.chronoSearch || "");
+      const cats = ["Tümü","Osmanlı & Cumhuriyet","Ortadoğu","Afrika","Dünya"];
+      const catCnt = c => c === "Tümü" ? state.timeline.length : state.timeline.filter(e => e.cat === c).length;
       const list = state.timeline.filter(ev => {
         if (ui.chronoCat !== "Tümü" && ev.cat !== ui.chronoCat) return false;
         if (ui.chronoRichOnly && !(ev.background || ev.turningPoint || ev.consequences)) return false;
+        if (cq && !normTr(ev.title + " " + ev.summary + " " + ev.label + " " + ev.cat).includes(cq)) return false;
         return true;
       }).sort((a,b) => a.year - b.year);
       return `
-        ${backBar("⏳ Kronoloji & Paketler")}
+        ${backBar("⏳ Kronoloji & Paketler (" + state.timeline.length + ")")}
         <div class="flex between wrap gap-1 mb-2">
-          <div class="flex gap-1">
+          <div class="flex gap-1 wrap">
             <button class="btn btn-xs btn-amber" id="btnOpenPkg">📦 Paket Yükle</button>
             <button class="btn btn-xs btn-primary" id="btnAddEvModal">+ Olay Ekle</button>
+            <button class="btn btn-xs" id="btnCleanDupes" title="Çift kayıtları ve kategorileri düzelt">🧹 Temizle</button>
           </div>
-          <button class="btn btn-xs ${ui.chronoRichOnly?"btn-ok":""}" id="btnRichOnly">✨ Sadece Detaylılar</button>
+          <button class="btn btn-xs ${ui.chronoRichOnly?"btn-ok":""}" id="btnRichOnly">✨ Detaylılar</button>
+        </div>
+        <div class="mb-2">
+          <input class="inp" id="chronoSearchInp" value="${esc(ui.chronoSearch)}" placeholder="🔍 Olay, yıl veya kavram ara..." />
         </div>
         <div class="pills mb-2">
-          ${["Tümü","Osmanlı & Cumhuriyet","Ortadoğu","Afrika","Dünya"].map(c => `<button class="pill ${ui.chronoCat===c?"active":""}" data-ccat="${c}">${c}</button>`).join("")}
+          ${cats.map(c => `<button class="pill ${ui.chronoCat===c?"active":""}" data-ccat="${c}">${c} (${catCnt(c)})</button>`).join("")}
         </div>
-        ${list.map(ev => {
+        ${list.length ? list.map(ev => {
           const hasRich = !!(ev.background || ev.turningPoint || ev.consequences || ev.figures);
           const isOpen = ui.chronoOpenId === ev.id;
           return `<div class="card mt-1">
-            <div class="flex between gap-1">
+            <div class="flex between gap-1 wrap">
               <div><span class="badge b-warn">${esc(ev.label)}</span> <span class="badge">${esc(ev.cat)}</span></div>
               <div class="flex gap-1">
                 ${typeof ev.lat==="number" ? `<button class="btn btn-xs" data-pin-fly="${ev.id}">📍 Küre</button>` : ""}
                 ${hasRich ? `<button class="btn btn-xs btn-primary" data-tog-rich="${ev.id}">${isOpen?"Gizle":"📖 Detayı Gör"}</button>` : ""}
+                <button class="btn btn-xs btn-err" data-del-ev="${ev.id}" title="Olayı Sil">✕</button>
               </div>
             </div>
             <div class="bold sm mt-1">${esc(ev.title)}</div>
             <div class="sm muted mt-1">${esc(ev.summary)}</div>
             ${isOpen ? renderRichHtml(ev) : ""}
           </div>`;
-        }).join("")}`;
+        }).join("") : `<div class="card muted sm">Bu filtrede olay bulunamadı.</div>`}`;
     }
 
     if (ui.tarihSub === "summaries") {
@@ -1722,12 +1896,120 @@ Berlin Duvarı'nın Yıkılışı|Kasım 1989'da gerçekleşti.|Doğu ve Batı A
     };
     document.getElementById("btnApplyPkg").onclick = () => {
       if (!parsedEvs) return;
-      parsedEvs.forEach(ev => {
-        const ex = state.timeline.find(t => (ev.id && t.id === ev.id) || (Number(t.year)===Number(ev.year) && normTr(t.title)===normTr(ev.title)));
-        if (ex) Object.assign(ex, ev);
-        else state.timeline.push({ id:ev.id || uid(), year:Number(ev.year)||1900, label:ev.label||String(ev.year||""), title:ev.title||"Olay", cat:ev.cat||"Dünya", summary:ev.summary||"", lat:typeof ev.lat==="number"?ev.lat:39, lon:typeof ev.lon==="number"?ev.lon:35, place:ev.place||"", background:ev.background, turningPoint:ev.turningPoint, consequences:ev.consequences, figures:ev.figures, concepts:ev.concepts });
+      const merged = [...state.timeline, ...parsedEvs.map(normTarihEv)];
+      state.timeline = dedupeTimeline(merged);
+      saveState(); closeModal(); toast(`✅ Paket birleştirildi! Toplam ${state.timeline.length} benzersiz olay.`); renderAll();
+    };
+  }
+
+  function openSubjectPkgModal(defaultSubId = null) {
+    const targetSub = defaultSubId || ui.subId || SUBJECTS[0].id;
+    openModal(`
+      <div class="flex between mb-2"><div class="bold">📦 Hukuk Ders Paketi Yükle (Toplu)</div><button class="icon-btn" id="btnCloseM">✕</button></div>
+      <div class="xs muted mb-2">Tek bir JSON dosyasıyla derse toplu <b>Özet Not, Bilgi Kartı, Süre, Soru, Yanlış ve Konu</b> ekleyebilirsin. Mevcut kayıtların silinmez.</div>
+      <div class="mb-2">
+        <div class="xs muted mb-1">Varsayılan Hedef Ders (JSON'da belirtilmemişse):</div>
+        <select class="sel" id="subPkgTarget">${SUBJECTS.map(s => `<option value="${s.id}" ${s.id===targetSub?"selected":""}>${s.icon} ${esc(s.name)}</option>`).join("")}</select>
+      </div>
+      <div class="flex gap-1 mb-2"><button class="btn btn-xs btn-primary" id="btnPickSubPkgFile">📂 .json Dosyası Seç</button></div>
+      <textarea class="ta" id="subPkgText" style="min-height:130px" placeholder='{"subjectId":"cmk","notes":[{"title":"...","body":"..."}],"cards":[{"f":"Soru","b":"Cevap"}],"deadlines":[{"title":"...","duration":"2 hafta","note":"..."}],"questions":[{"q":"...","opts":["A","B","C","D"],"ans":0,"exp":"..."}],"topics":["Konu 1"]}'></textarea>
+      <div id="subPkgPrev" class="xs muted mt-2">Önizleme için JSON dosyası seç veya yapıştır.</div>
+      <div class="flex between mt-2">
+        <button class="btn btn-xs" id="btnCheckSubPkg">🔍 Önizle</button>
+        <button class="btn btn-ok" id="btnApplySubPkg" disabled>✅ Birleştir &amp; Yükle</button>
+      </div>`);
+    let parsedPacks = null;
+    const extractPacks = (raw) => {
+      const obj = JSON.parse(raw);
+      if (Array.isArray(obj)) return obj;
+      if (Array.isArray(obj.packs)) return obj.packs;
+      if (Array.isArray(obj.subjects)) return obj.subjects;
+      return [obj];
+    };
+    const preview = () => {
+      try {
+        const packs = extractPacks(document.getElementById("subPkgText").value);
+        let cN=0, cC=0, cD=0, cQ=0, cW=0, cT=0;
+        packs.forEach(p => {
+          if (Array.isArray(p.notes)) cN += p.notes.length;
+          if (Array.isArray(p.cards)) cC += p.cards.length;
+          if (Array.isArray(p.deadlines)) cD += p.deadlines.length;
+          if (Array.isArray(p.questions)) cQ += p.questions.length;
+          if (Array.isArray(p.wrongs)) cW += p.wrongs.length;
+          if (Array.isArray(p.topics)) cT += p.topics.length;
+        });
+        if (cN+cC+cD+cQ+cW+cT === 0) throw new Error("Eklenecek not, kart, süre, soru veya konu bulunamadı.");
+        parsedPacks = packs;
+        document.getElementById("subPkgPrev").innerHTML =
+          `<div class="flex wrap gap-1">${cN?`<span class="badge b-acc">📝 ${cN} Not</span>`:""}${cC?`<span class="badge b-ok">🃏 ${cC} Kart</span>`:""}${cD?`<span class="badge b-warn">⏱️ ${cD} Süre</span>`:""}${cQ?`<span class="badge b-ok">❓ ${cQ} Soru</span>`:""}${cW?`<span class="badge b-err">❌ ${cW} Yanlış</span>`:""}${cT?`<span class="badge">✅ ${cT} Konu</span>`:""}</div>`;
+        document.getElementById("btnApplySubPkg").disabled = false;
+      } catch (err) {
+        parsedPacks = null;
+        document.getElementById("subPkgPrev").innerHTML = `<span class="badge b-err">Geçersiz JSON: ${esc(err.message)}</span>`;
+        document.getElementById("btnApplySubPkg").disabled = true;
+      }
+    };
+    document.getElementById("btnCloseM").onclick = closeModal;
+    document.getElementById("btnCheckSubPkg").onclick = preview;
+    document.getElementById("subPkgText").oninput = preview;
+    document.getElementById("btnPickSubPkgFile").onclick = () => {
+      const inp = document.getElementById("jsonInput");
+      inp.onchange = e => {
+        const f = e.target.files[0]; if (!f) return;
+        const fr = new FileReader(); fr.onload = () => { document.getElementById("subPkgText").value = fr.result; preview(); };
+        fr.readAsText(f); inp.value = "";
+      };
+      inp.click();
+    };
+    document.getElementById("btnApplySubPkg").onclick = () => {
+      if (!parsedPacks) return;
+      const fallbackSubId = document.getElementById("subPkgTarget").value;
+      parsedPacks.forEach(p => {
+        const sid = (p.subjectId && SUBJECTS.some(x => x.id === p.subjectId)) ? p.subjectId : fallbackSubId;
+        const subMeta = SUBJECTS.find(x => x.id === sid) || SUBJECTS[0];
+        const d = ensureSubjectData(sid);
+        (p.notes || []).forEach(n => {
+          const title = n.title || "Özet Not", body = n.body || n.text || "";
+          if (!body && !title) return;
+          const ex = d.notes.find(x => (n.id && x.id === n.id) || normTr(x.title) === normTr(title));
+          if (ex) { ex.title = title; ex.body = body; } else d.notes.unshift({ id: n.id || uid(), title, body });
+        });
+        (p.cards || []).forEach(c => {
+          const f = c.f || c.front || c.q || "", b = c.b || c.back || c.a || "";
+          if (!f || !b) return;
+          const ex = d.cards.find(x => (c.id && x.id === c.id) || normTr(x.f) === normTr(f));
+          if (ex) { ex.f = f; ex.b = b; } else d.cards.unshift({ id: c.id || uid(), f, b });
+        });
+        (p.wrongs || []).forEach(w => {
+          const q = w.q || w.question || "", a = w.a || w.answer || "";
+          if (!q) return;
+          const ex = d.wrongs.find(x => (w.id && x.id === w.id) || normTr(x.q) === normTr(q));
+          if (ex) { ex.q = q; ex.a = a; } else d.wrongs.unshift({ id: w.id || uid(), q, a });
+        });
+        (p.questions || []).forEach(q => {
+          const qt = q.q || q.question || "", opts = Array.isArray(q.opts) ? q.opts : (Array.isArray(q.options) ? q.options : []);
+          const ans = Number(q.ans != null ? q.ans : (q.correct != null ? q.correct : 0));
+          const exp = q.exp || q.explanation || "";
+          if (!qt || opts.length < 2) return;
+          const ex = d.questions.find(x => (q.id && x.id === q.id) || normTr(x.q) === normTr(qt));
+          if (ex) { ex.q = qt; ex.opts = opts; ex.ans = ans; ex.exp = exp; }
+          else d.questions.push({ id: q.id || uid(), q: qt, opts, ans, exp });
+        });
+        (p.topics || []).forEach(t => {
+          const name = typeof t === "string" ? t : (t.name || "");
+          if (!name) return;
+          if (!d.topics.some(x => normTr(x.name) === normTr(name))) d.topics.push({ id: uid(), name, done: !!(t && t.done) });
+        });
+        (p.deadlines || []).forEach(dl => {
+          const title = dl.title || "", duration = dl.duration || "", note = dl.note || "";
+          const branch = dl.branch || subMeta.name;
+          if (!title || !duration) return;
+          const ex = state.deadlines.find(x => (dl.id && x.id === dl.id) || (normTr(x.title) === normTr(title) && normTr(x.branch) === normTr(branch)));
+          if (ex) { ex.duration = duration; ex.note = note || ex.note; }
+          else state.deadlines.unshift({ id: dl.id || uid(), branch, title, duration, note });
+        });
       });
-      saveState(); closeModal(); toast("✅ Tarih paketi birleştirildi!"); renderAll();
+      saveState(); closeModal(); toast("✅ Hukuk ders paketi yüklendi!"); renderAll();
     };
   }
 
@@ -1817,6 +2099,7 @@ Berlin Duvarı'nın Yıkılışı|Kasım 1989'da gerçekleşti.|Doğu ve Batı A
     if (t.dataset.delDl) { state.deadlines = state.deadlines.filter(x => x.id !== t.dataset.delDl); saveState(); renderAll(); return; }
     if (t.dataset.delExam) { state.exams = state.exams.filter(x => x.id !== t.dataset.delExam); saveState(); renderAll(); return; }
     if (t.dataset.delBook) { state.books = state.books.filter(x => x.id !== t.dataset.delBook); saveState(); renderAll(); return; }
+    if (t.dataset.delEv) { state.timeline = state.timeline.filter(x => x.id !== t.dataset.delEv); saveState(); toast("🗑️ Olay silindi."); renderAll(); return; }
     if (t.dataset.delPhoto) {
       await IDB.del("photos", t.dataset.delPhoto);
       state.photos = state.photos.filter(x => x.id !== t.dataset.delPhoto); saveState(); renderAll(); return;
@@ -1854,6 +2137,16 @@ Berlin Duvarı'nın Yıkılışı|Kasım 1989'da gerçekleşti.|Doğu ve Batı A
     if (t.dataset.dlOpt && ui.hDlQ && ui.hDlQ.ans === null) {
       ui.hDlQ.ans = t.dataset.dlOpt; if (ui.hDlQ.ans === ui.hDlQ.q.duration) beep(); renderAll(); return;
     }
+    if (t.dataset.hqOpt != null && ui.hQuizQ && ui.hQuizQ.ans === null) {
+      ui.hQuizQ.ans = Number(t.dataset.hqOpt); if (ui.hQuizQ.ans === Number(ui.hQuizQ.q.ans)) beep(); renderAll(); return;
+    }
+    if (t.dataset.subqPick) {
+      const [qid, oi] = t.dataset.subqPick.split(":");
+      ui.subQAns[qid] = Number(oi);
+      const qObj = ensureSubjectData(ui.subId).questions.find(x => x.id === qid);
+      if (qObj && Number(oi) === Number(qObj.ans)) beep();
+      renderAll(); return;
+    }
     if (t.dataset.cgPick != null && !ui.chronoGame.answered) {
       const [a,b] = ui.chronoGame.pair; const pick = Number(t.dataset.cgPick);
       const ok = (pick === 0 && a.year <= b.year) || (pick === 1 && b.year <= a.year);
@@ -1890,6 +2183,26 @@ Berlin Duvarı'nın Yıkılışı|Kasım 1989'da gerçekleşti.|Doğu ve Batı A
     else if (id === "btnAddTopic") {
       const n = document.getElementById("tName").value.trim(); if (!n) return;
       ensureSubjectData(ui.subId).topics.push({ id:uid(), name:n, done:false }); saveState(); renderAll();
+    }
+    else if (id === "btnAddQuestion") {
+      const qt = document.getElementById("qText").value.trim();
+      const opts = [0,1,2,3].map(i => document.getElementById("qOpt"+i).value.trim()).filter(Boolean);
+      const ans = Number(document.getElementById("qAns").value) || 0;
+      const exp = document.getElementById("qExp").value.trim();
+      if (!qt || opts.length < 2) return toast("Soru ve en az 2 şık gir!");
+      ensureSubjectData(ui.subId).questions.push({ id:uid(), q:qt, opts, ans:Math.min(ans, opts.length-1), exp });
+      saveState(); toast("✅ Soru eklendi!"); renderAll();
+    }
+    else if (id === "btnOpenSubPkg") { openSubjectPkgModal(ui.subId); }
+    else if (id === "btnOpenGlobalSubPkg") { openSubjectPkgModal(null); }
+    else if (id === "btnNextHQ") { ui.hQuizQ = null; renderAll(); }
+    else if (id === "btnSendWrongFromQ" && ui.hQuizQ) {
+      const q = ui.hQuizQ.q;
+      const d = ensureSubjectData(q.subId);
+      const ansTxt = (q.opts[Number(q.ans)] || "") + (q.exp ? " — " + q.exp : "");
+      if (!d.wrongs.some(w => normTr(w.q) === normTr(q.q))) {
+        d.wrongs.unshift({ id:uid(), q:q.q, a:ansTxt }); saveState(); toast("❌ Yanlışlar defterine eklendi!");
+      } else toast("Zaten yanlışlar defterinde kayıtlı.");
     }
     else if (id === "btnPickPdf") { document.getElementById("pdfInput").click(); }
     else if (id === "btnEzber") { ui.ezber = !ui.ezber; renderAll(); }
@@ -1943,7 +2256,7 @@ Berlin Duvarı'nın Yıkılışı|Kasım 1989'da gerçekleşti.|Doğu ve Batı A
           try {
             const p = JSON.parse(fr.result);
             if (!p.subjects) throw new Error("Geçersiz yedek dosyası.");
-            state = Object.assign(makeDefaultState(), p); saveState(); toast("✅ Yedek yüklendi!"); renderAll();
+            state = Object.assign(makeDefaultState(), p); SUBJECTS.forEach(s => ensureSubjectData(s.id)); state.timeline = dedupeTimeline(state.timeline); saveState(); toast("✅ Yedek yüklendi!"); renderAll();
           } catch (err) { toast("❌ " + err.message); }
         };
         fr.readAsText(f); inp.value = "";
@@ -1976,6 +2289,7 @@ Berlin Duvarı'nın Yıkılışı|Kasım 1989'da gerçekleşti.|Doğu ve Batı A
     else if (id === "btnOpenPkg") { openPkgModal(); }
     else if (id === "btnAddEvModal") { openAddEventModal(); }
     else if (id === "btnRichOnly") { ui.chronoRichOnly = !ui.chronoRichOnly; renderAll(); }
+    else if (id === "btnCleanDupes") { const before = state.timeline.length; state.timeline = dedupeTimeline(state.timeline); saveState(); toast(`🧹 Temizlendi! ${before - state.timeline.length} tekrar kaldırıldı.`); renderAll(); }
     else if (id === "btnNextCG") { nextChronoPair(); renderAll(); }
     else if (id === "btnMoreClue") { ui.clueGame.step = Math.min(3, ui.clueGame.step + 1); renderAll(); }
     else if (id === "btnNextClue") { nextClueQ(); renderAll(); }
@@ -1989,6 +2303,7 @@ Berlin Duvarı'nın Yıkılışı|Kasım 1989'da gerçekleşti.|Doğu ve Batı A
   // Input / Change Delegations
   document.getElementById("appRoot").addEventListener("input", e => {
     if (e.target.id === "uniSearch") { ui.search = e.target.value; renderAll(); const el = document.getElementById("uniSearch"); if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); } }
+    else if (e.target.id === "chronoSearchInp") { ui.chronoSearch = e.target.value; renderAll(); const el = document.getElementById("chronoSearchInp"); if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); } }
   });
   document.getElementById("appRoot").addEventListener("change", e => {
     if (e.target.dataset.togTopic) {
@@ -2019,10 +2334,13 @@ Berlin Duvarı'nın Yıkılışı|Kasım 1989'da gerçekleşti.|Doğu ve Batı A
     } catch { toast("Fotoğraf yüklenemedi."); }
   });
   document.getElementById("pdfInput").addEventListener("change", async e => {
-    const f = e.target.files[0]; e.target.value = ""; if (!f || !ui.subId) return;
-    const id = uid(); await IDB.put("pdfs", id, f);
-    ensureSubjectData(ui.subId).pdfs.unshift({ id, name:f.name });
-    saveState(); toast("📄 PDF kaydedildi!"); renderAll();
+    const files = Array.from(e.target.files || []); e.target.value = ""; if (!files.length || !ui.subId) return;
+    const d = ensureSubjectData(ui.subId);
+    for (const f of files) {
+      const id = uid(); await IDB.put("pdfs", id, f);
+      d.pdfs.unshift({ id, name:f.name });
+    }
+    saveState(); toast(`📄 ${files.length} PDF kaydedildi!`); renderAll();
   });
 
   // Üst bar & Drawer bağlantıları
@@ -2052,6 +2370,6 @@ Berlin Duvarı'nın Yıkılışı|Kasım 1989'da gerçekleşti.|Doğu ve Batı A
   try { startClock(); renderAll(); } catch (e) { showDiag(e.message || "Başlatma hatası"); }
 })();
 </script>
-  <script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js'));}</script>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js'));}</script>
 </body>
 </html>
