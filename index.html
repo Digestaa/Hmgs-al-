@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="tr" data-theme="dark" data-fs="md">
+<html lang="tr" data-theme="dark" data-fs="md" data-lh="normal" data-gray="0">
 <head>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0f172a">
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
 <title>HMGS Çalış</title>
 <style>
   :root {
@@ -30,33 +30,40 @@
   html[data-fs="sm"] { font-size:14px; }
   html[data-fs="md"] { font-size:15.5px; }
   html[data-fs="lg"] { font-size:17.5px; }
+  html[data-fs="xl"] { font-size:19.5px; }
+  html[data-lh="tight"] body { line-height:1.35; }
+  html[data-lh="normal"] body { line-height:1.55; }
+  html[data-lh="wide"] body { line-height:1.8; }
+  html[data-gray="1"] { filter:grayscale(100%); }
   * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
   body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif; background:var(--bg); color:var(--text); min-height:100vh; overflow-x:hidden; transition:background .2s,color .2s; }
   button,input,select,textarea { font:inherit; color:inherit; }
   button { cursor:pointer; border:none; background:none; }
-  .app-header { position:sticky; top:0; z-index:40; background:var(--card); border-bottom:1px solid var(--border); padding:.55rem .75rem; }
+  .app-header { position:sticky; top:0; z-index:40; background:var(--card); border-bottom:1px solid var(--border); padding:.55rem .75rem; padding-top:max(.55rem, env(safe-area-inset-top)); }
   .top-row { display:flex; align-items:center; justify-content:space-between; gap:.5rem; }
-  .brand { font-weight:800; font-size:1.02rem; letter-spacing:-.2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .brand-btn { display:inline-flex; align-items:center; gap:.35rem; font-weight:800; font-size:1.05rem; letter-spacing:-.2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; padding:.3rem .55rem; border-radius:10px; transition:background .15s, transform .1s; }
+  .brand-btn:hover { background:var(--card2); }
+  .brand-btn:active { transform:scale(.97); }
   .clock-box { text-align:right; line-height:1.15; flex-shrink:0; }
   .clock-time { font-weight:800; font-size:.92rem; color:var(--accent2); font-variant-numeric:tabular-nums; }
   .clock-date { font-size:.7rem; color:var(--muted); }
-  .main-tabs { display:grid; grid-template-columns:1fr 1fr; gap:.4rem; margin-top:.5rem; }
-  .tab-btn { padding:.5rem .6rem; border-radius:12px; font-weight:700; font-size:.86rem; background:var(--card2); color:var(--muted); border:1px solid var(--border); transition:.15s; }
-  .tab-btn.active { background:var(--accent); color:#0b1120; border-color:var(--accent); }
+  .main-tabs { display:grid; grid-template-columns:1fr 1fr; gap:.45rem; margin-top:.5rem; }
+  .tab-btn { padding:.58rem .65rem; border-radius:12px; font-weight:800; font-size:.88rem; background:var(--card2); color:var(--muted); border:1px solid var(--border); transition:.15s; }
+  .tab-btn.active { background:var(--accent); color:#0b1120; border-color:var(--accent); box-shadow:0 4px 12px rgba(56,189,248,.25); }
   html[data-theme="light"] .tab-btn.active, html[data-theme="sepia"] .tab-btn.active { color:#fff; }
-  .container { max-width:980px; margin:0 auto; padding:.75rem; padding-bottom:4rem; }
-  .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:.8rem; box-shadow:var(--shadow); }
-  .card2 { background:var(--card2); border:1px solid var(--border); border-radius:12px; padding:.65rem; }
-  .btn { display:inline-flex; align-items:center; justify-content:center; gap:.35rem; padding:.5rem .8rem; border-radius:10px; font-weight:700; font-size:.84rem; background:var(--card2); color:var(--text); border:1px solid var(--border); transition:.15s; min-height:36px; }
+  .container { max-width:980px; margin:0 auto; padding:.75rem; padding-bottom:4.5rem; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:.85rem; box-shadow:var(--shadow); }
+  .card2 { background:var(--card2); border:1px solid var(--border); border-radius:12px; padding:.68rem; }
+  .btn { display:inline-flex; align-items:center; justify-content:center; gap:.35rem; padding:.5rem .82rem; border-radius:10px; font-weight:700; font-size:.84rem; background:var(--card2); color:var(--text); border:1px solid var(--border); transition:.15s; min-height:38px; }
   .btn:active { transform:scale(.97); }
   .btn-primary { background:var(--accent); color:#0b1120; border-color:var(--accent); }
   html[data-theme="light"] .btn-primary, html[data-theme="sepia"] .btn-primary { color:#fff; }
   .btn-amber { background:var(--accent2); color:#0b1120; border-color:var(--accent2); }
   .btn-ok { background:var(--ok); color:#052e16; border-color:var(--ok); }
   .btn-err { background:rgba(239,68,68,.15); color:var(--err); border-color:rgba(239,68,68,.35); }
-  .btn-xs { padding:.3rem .55rem; font-size:.76rem; min-height:30px; border-radius:8px; }
-  .icon-btn { width:36px; height:36px; border-radius:10px; background:var(--card2); border:1px solid var(--border); display:inline-flex; align-items:center; justify-content:center; font-size:1.05rem; flex-shrink:0; }
-  .inp, .sel, .ta { width:100%; padding:.55rem .7rem; border-radius:10px; background:var(--bg); border:1px solid var(--border); color:var(--text); outline:none; }
+  .btn-xs { padding:.32rem .58rem; font-size:.77rem; min-height:32px; border-radius:8px; }
+  .icon-btn { width:38px; height:38px; border-radius:10px; background:var(--card2); border:1px solid var(--border); display:inline-flex; align-items:center; justify-content:center; font-size:1.05rem; flex-shrink:0; }
+  .inp, .sel, .ta { width:100%; padding:.58rem .72rem; border-radius:10px; background:var(--bg); border:1px solid var(--border); color:var(--text); outline:none; }
   .inp:focus, .sel:focus, .ta:focus { border-color:var(--accent); }
   .ta { min-height:76px; resize:vertical; }
   .flex { display:flex; align-items:center; }
@@ -64,52 +71,106 @@
   .wrap { flex-wrap:wrap; }
   .gap-1 { gap:.35rem; } .gap-2 { gap:.6rem; } .gap-3 { gap:.85rem; }
   .mt-1 { margin-top:.35rem; } .mt-2 { margin-top:.65rem; } .mt-3 { margin-top:1rem; }
-  .mb-2 { margin-bottom:.65rem; }
+  .mb-1 { margin-bottom:.35rem; } .mb-2 { margin-bottom:.65rem; }
   .muted { color:var(--muted); }
-  .sm { font-size:.82rem; } .xs { font-size:.73rem; }
+  .sm { font-size:.84rem; } .xs { font-size:.74rem; }
   .bold { font-weight:700; }
   .grid-2 { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.65rem; }
   .grid-3 { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.65rem; }
   @media(max-width:640px) { .grid-3 { grid-template-columns:repeat(2,minmax(0,1fr)); } }
-  .badge { display:inline-flex; align-items:center; gap:.25rem; padding:.18rem .5rem; border-radius:999px; font-size:.72rem; font-weight:700; background:var(--card2); border:1px solid var(--border); }
+  .badge { display:inline-flex; align-items:center; gap:.25rem; padding:.2rem .55rem; border-radius:999px; font-size:.73rem; font-weight:700; background:var(--card2); border:1px solid var(--border); }
   .b-ok { background:rgba(34,197,94,.16); color:var(--ok); border-color:rgba(34,197,94,.35); }
   .b-warn { background:rgba(245,158,11,.16); color:var(--accent2); border-color:rgba(245,158,11,.35); }
   .b-err { background:rgba(239,68,68,.16); color:var(--err); border-color:rgba(239,68,68,.35); }
   .b-acc { background:rgba(56,189,248,.16); color:var(--accent); border-color:rgba(56,189,248,.35); }
-  .prog { height:8px; border-radius:999px; background:var(--card2); overflow:hidden; border:1px solid var(--border); }
+  .prog { height:9px; border-radius:999px; background:var(--card2); overflow:hidden; border:1px solid var(--border); }
   .prog > div { height:100%; background:linear-gradient(90deg,var(--accent),var(--ok)); transition:width .25s; }
-  .sub-card { position:relative; overflow:hidden; cursor:pointer; display:flex; flex-direction:column; justify-content:space-between; min-height:118px; transition:transform .12s,border-color .15s; }
+
+  /* Belirgin Geri Dönüş Çubuğu */
+  .nav-back-bar { display:flex; align-items:center; justify-content:space-between; gap:.6rem; background:var(--card); border:1px solid var(--border); border-radius:14px; padding:.5rem .65rem; margin-bottom:.75rem; box-shadow:var(--shadow); flex-wrap:wrap; }
+  .nav-back-btn { display:inline-flex; align-items:center; gap:.45rem; padding:.55rem .95rem; min-height:44px; border-radius:11px; font-weight:800; font-size:.9rem; background:rgba(56,189,248,.16); color:var(--accent); border:1.5px solid rgba(56,189,248,.45); transition:.15s; }
+  .nav-back-btn:active { transform:scale(.97); }
+  .nav-back-title { font-weight:800; font-size:.92rem; color:var(--text); }
+
+  /* Hukuk Sekme Çubuğu */
+  .sub-nav-strip { display:flex; gap:.4rem; overflow-x:auto; padding:.25rem 0 .4rem; margin-bottom:.5rem; scrollbar-width:none; }
+  .sub-nav-strip::-webkit-scrollbar { display:none; }
+  .snav-btn { flex-shrink:0; display:inline-flex; align-items:center; gap:.35rem; padding:.5rem .85rem; min-height:40px; border-radius:11px; font-weight:700; font-size:.82rem; background:var(--card); color:var(--muted); border:1px solid var(--border); transition:.15s; }
+  .snav-btn.active { background:var(--accent); color:#0b1120; border-color:var(--accent); }
+  html[data-theme="light"] .snav-btn.active, html[data-theme="sepia"] .snav-btn.active { color:#fff; }
+
+  .sub-card { position:relative; overflow:hidden; cursor:pointer; display:flex; flex-direction:column; justify-content:space-between; min-height:122px; transition:transform .12s,border-color .15s; }
   .sub-card:hover { border-color:var(--accent); }
   .sub-cover { width:100%; height:72px; object-fit:cover; border-radius:10px; margin-bottom:.45rem; display:block; border:1px solid var(--border); }
   .cam-btn { position:absolute; top:.45rem; right:.45rem; z-index:3; width:30px; height:30px; border-radius:8px; background:rgba(15,23,42,.75); color:#fff; display:flex; align-items:center; justify-content:center; font-size:.85rem; border:1px solid rgba(255,255,255,.2); }
-  .hub-card { cursor:pointer; padding:1rem; display:flex; flex-direction:column; gap:.35rem; transition:transform .12s,border-color .15s; }
+  .hub-card { cursor:pointer; padding:1rem; display:flex; flex-direction:column; gap:.38rem; transition:transform .12s,border-color .15s; min-height:112px; justify-content:center; }
   .hub-card:hover { border-color:var(--accent); transform:translateY(-1px); }
-  .hub-ico { font-size:1.75rem; line-height:1; }
+  .hub-ico { font-size:1.8rem; line-height:1; }
+
+  /* Not / Mevzuat Önizleme Kartı */
+  .note-card { cursor:pointer; transition:border-color .15s, transform .1s; }
+  .note-card:hover { border-color:var(--accent); }
+  .note-snippet { display:-webkit-box; -webkit-line-clamp:4; -webkit-box-orient:vertical; overflow:hidden; white-space:pre-wrap; }
+
+  /* Tam Sayfa Not & Mevzuat Okuyucu */
+  .reader-overlay { position:fixed; inset:0; z-index:85; background:var(--bg); display:none; flex-direction:column; }
+  .reader-overlay.open { display:flex; }
+  .reader-top { display:flex; align-items:center; justify-content:space-between; gap:.5rem; padding:.6rem .8rem; padding-top:max(.6rem, env(safe-area-inset-top)); background:var(--card); border-bottom:1px solid var(--border); flex-shrink:0; }
+  .reader-body { flex:1; overflow-y:auto; padding:1.1rem .95rem 2.5rem; }
+  .reader-inner { max-width:780px; margin:0 auto; }
+  .reader-title { font-size:1.25rem; font-weight:800; line-height:1.3; margin-bottom:.65rem; }
+  .reader-content { white-space:pre-wrap; line-height:1.78; word-break:break-word; }
+  .reader-foot { display:flex; align-items:center; justify-content:space-between; gap:.6rem; padding:.6rem .8rem; padding-bottom:max(.6rem, env(safe-area-inset-bottom)); background:var(--card); border-top:1px solid var(--border); flex-shrink:0; }
+
+  /* Klasik Çevirmeli Bilgi Kartı */
+  .fc-card { width:100%; text-align:center; padding:1.5rem 1.15rem; min-height:230px; display:flex; flex-direction:column; align-items:center; justify-content:space-between; gap:.85rem; border-radius:16px; background:var(--card); border:2px solid var(--accent); box-shadow:var(--shadow); cursor:pointer; transition:border-color .2s, background .2s, transform .12s; }
+  .fc-card.is-back { border-color:var(--ok); background:linear-gradient(180deg, rgba(34,197,94,.08), var(--card)); }
+  .fc-card:active { transform:scale(.99); }
+  .fc-anim { animation:fcPop .2s ease-out; }
+  @keyframes fcPop { from { opacity:.45; transform:scale(.97); } to { opacity:1; transform:scale(1); } }
+  .fc-text { font-size:1.08rem; font-weight:700; line-height:1.55; white-space:pre-wrap; max-width:100%; }
+
+  /* Hukuk Kariyeri Merdiveni */
+  .rank-banner { background:linear-gradient(135deg, rgba(56,189,248,.16), rgba(245,158,11,.14)); border:1.5px solid rgba(245,158,11,.45); border-radius:14px; padding:.85rem; }
+  .rank-step { display:flex; align-items:center; justify-content:space-between; padding:.38rem .55rem; border-radius:9px; font-size:.8rem; border:1px solid transparent; }
+  .rank-step.cur { background:rgba(245,158,11,.18); border-color:rgba(245,158,11,.5); font-weight:800; }
+  .rank-step.done { color:var(--ok); }
+
+  /* Drawer & Modal & Toast */
   .drawer-mask { position:fixed; inset:0; z-index:60; background:rgba(0,0,0,.55); display:none; }
   .drawer-mask.open { display:block; }
-  .drawer { position:fixed; top:0; left:0; bottom:0; width:min(320px,86vw); z-index:61; background:var(--card); border-right:1px solid var(--border); padding:.85rem; overflow-y:auto; transform:translateX(-105%); transition:transform .2s; }
+  .drawer { position:fixed; top:0; left:0; bottom:0; width:min(320px,86vw); z-index:61; background:var(--card); border-right:1px solid var(--border); padding:.85rem; padding-top:max(.85rem, env(safe-area-inset-top)); overflow-y:auto; transform:translateX(-105%); transition:transform .2s; }
   .drawer.open { transform:translateX(0); }
-  .drawer-item { width:100%; text-align:left; padding:.6rem .75rem; border-radius:10px; display:flex; align-items:center; gap:.55rem; font-weight:600; font-size:.88rem; margin-bottom:.25rem; background:var(--card2); border:1px solid transparent; }
+  .drawer-item { width:100%; text-align:left; padding:.65rem .78rem; border-radius:10px; display:flex; align-items:center; gap:.55rem; font-weight:600; font-size:.88rem; margin-bottom:.28rem; background:var(--card2); border:1px solid transparent; }
   .drawer-item:hover { border-color:var(--accent); }
-  .modal-mask { position:fixed; inset:0; z-index:80; background:rgba(0,0,0,.65); display:none; align-items:center; justify-content:center; padding:.75rem; }
+  .modal-mask { position:fixed; inset:0; z-index:90; background:rgba(0,0,0,.68); display:none; align-items:center; justify-content:center; padding:.75rem; }
   .modal-mask.open { display:flex; }
   .modal-box { width:min(560px,100%); max-height:88vh; overflow-y:auto; background:var(--card); border:1px solid var(--border); border-radius:16px; padding:1rem; box-shadow:var(--shadow); }
-  .toast { position:fixed; bottom:1.1rem; left:50%; transform:translateX(-50%); z-index:95; background:var(--text); color:var(--bg); padding:.55rem 1rem; border-radius:999px; font-weight:700; font-size:.83rem; box-shadow:var(--shadow); display:none; max-width:90vw; text-align:center; }
+  .toast { position:fixed; bottom:1.1rem; left:50%; transform:translateX(-50%); z-index:98; background:var(--text); color:var(--bg); padding:.55rem 1.05rem; border-radius:999px; font-weight:700; font-size:.83rem; box-shadow:var(--shadow); display:none; max-width:90vw; text-align:center; }
   .toast.show { display:block; }
+
+  /* 3D Dünya Atlası & Tam Ekran Çıkış Barı */
   .globe-wrap { position:relative; width:100%; height:410px; border-radius:14px; overflow:hidden; background:#070d1a; border:1px solid var(--border); }
-  .globe-wrap.fs { position:fixed; inset:0; z-index:70; height:100vh; border-radius:0; border:none; }
+  .globe-wrap.fs { position:fixed; inset:0; z-index:75; height:100vh; height:100dvh; border-radius:0; border:none; }
   #globeCanvas { width:100%; height:100%; display:block; touch-action:none; cursor:grab; }
   #globeCanvas:active { cursor:grabbing; }
-  .globe-zoom { position:absolute; right:.65rem; bottom:.65rem; display:flex; flex-direction:column; gap:.35rem; z-index:5; }
-  .globe-zoom button { width:38px; height:38px; border-radius:10px; background:rgba(15,23,42,.82); color:#fff; border:1px solid rgba(255,255,255,.22); font-weight:800; font-size:1.05rem; }
+  .globe-fs-bar { position:absolute; top:max(.75rem, env(safe-area-inset-top)); left:.75rem; right:.75rem; z-index:25; display:flex; align-items:center; justify-content:space-between; gap:.5rem; pointer-events:none; }
+  .globe-fs-bar > * { pointer-events:auto; }
+  .globe-fs-exit { display:inline-flex; align-items:center; gap:.45rem; padding:.6rem 1rem; min-height:44px; border-radius:12px; background:rgba(15,23,42,.92); color:#fff; border:1.5px solid rgba(56,189,248,.65); font-weight:800; font-size:.88rem; box-shadow:0 6px 18px rgba(0,0,0,.45); }
+  .globe-fs-pill { display:inline-flex; align-items:center; gap:.25rem; padding:.48rem .7rem; min-height:40px; border-radius:10px; background:rgba(15,23,42,.88); color:#fff; border:1px solid rgba(255,255,255,.24); font-weight:700; font-size:.78rem; }
+  .globe-zoom { position:absolute; right:.75rem; bottom:max(.85rem, env(safe-area-inset-bottom)); display:flex; flex-direction:column; gap:.35rem; z-index:20; }
+  .globe-zoom button { width:40px; height:40px; border-radius:10px; background:rgba(15,23,42,.86); color:#fff; border:1px solid rgba(255,255,255,.24); font-weight:800; font-size:1.1rem; }
+
   .blur-txt { filter:blur(6px); user-select:none; transition:filter .15s; cursor:pointer; }
   .blur-txt.rev { filter:none; }
   .err-banner { display:none; background:#7f1d1d; color:#fecaca; padding:.75rem; font-size:.82rem; border-bottom:2px solid #ef4444; }
-  .pills { display:flex; gap:.35rem; overflow-x:auto; padding-bottom:.25rem; scrollbar-width:none; }
+  .pills { display:flex; gap:.38rem; overflow-x:auto; padding-bottom:.3rem; scrollbar-width:none; }
   .pills::-webkit-scrollbar { display:none; }
-  .pill { flex-shrink:0; padding:.38rem .7rem; border-radius:999px; font-size:.78rem; font-weight:700; background:var(--card2); color:var(--muted); border:1px solid var(--border); }
+  .pill { flex-shrink:0; padding:.45rem .8rem; min-height:36px; border-radius:999px; font-size:.8rem; font-weight:700; background:var(--card2); color:var(--muted); border:1px solid var(--border); }
   .pill.active { background:var(--accent); color:#0b1120; border-color:var(--accent); }
   html[data-theme="light"] .pill.active, html[data-theme="sepia"] .pill.active { color:#fff; }
+  .setting-row { display:flex; align-items:center; justify-content:space-between; gap:.75rem; padding:.6rem 0; border-bottom:1px solid var(--border); }
+  .setting-row:last-child { border-bottom:none; }
 </style>
 </head>
 <body>
@@ -119,7 +180,7 @@
     <div class="flex gap-1" style="min-width:0">
       <button class="icon-btn" id="btnMenu" title="Menü">☰</button>
       <button class="icon-btn" id="btnTheme" title="Tema Değiştir">🌙</button>
-      <div class="brand">HMGS Çalış</div>
+      <button class="brand-btn" id="btnBrandHome" title="Ana Ekrana Dön">⚖️ HMGS Çalış</button>
     </div>
     <div class="clock-box">
       <div class="clock-time" id="clkTime">--:--:--</div>
@@ -134,6 +195,25 @@
 
 <main class="container" id="appRoot"></main>
 
+<div class="reader-overlay" id="readerOverlay">
+  <div class="reader-top">
+    <button class="nav-back-btn" id="btnReaderClose" style="min-height:40px;padding:.45rem .8rem">← Geri</button>
+    <div class="xs muted bold" id="readerCounter"></div>
+    <div class="flex gap-1">
+      <button class="btn btn-xs" id="btnReaderDec" title="Yazıyı Küçült">A−</button>
+      <button class="btn btn-xs" id="btnReaderInc" title="Yazıyı Büyüt">A+</button>
+      <button class="btn btn-xs btn-amber" id="btnReaderEdit" title="Düzenle">✏️</button>
+    </div>
+  </div>
+  <div class="reader-body">
+    <div class="reader-inner" id="readerInner"></div>
+  </div>
+  <div class="reader-foot">
+    <button class="btn" id="btnReaderPrev">◀ Önceki</button>
+    <button class="btn btn-primary" id="btnReaderNext">Sonraki ▶</button>
+  </div>
+</div>
+
 <div class="drawer-mask" id="drawerMask"></div>
 <aside class="drawer" id="drawer">
   <div class="flex between mb-2">
@@ -141,11 +221,13 @@
     <button class="icon-btn" id="btnDrawerClose">✕</button>
   </div>
   <div class="xs muted bold mt-2 mb-2">📚 ÇALIŞMA ARAÇLARI</div>
+  <button class="drawer-item" data-tool="hub">🏠 Hukuk Ana Ekran</button>
+  <button class="drawer-item" data-tool="grid">📚 Tüm Dersler (16)</button>
   <button class="drawer-item" data-tool="pomodoro">⏱️ Pomodoro Sayacı</button>
   <button class="drawer-item" data-tool="exams">📊 Deneme Takibi</button>
   <button class="drawer-item" data-tool="deadlines">⏱️ Karıştırılan Süreler</button>
   <button class="drawer-item" data-tool="gallery">📸 Soru Galerisi</button>
-  <button class="drawer-item" data-tool="hukukGames">🎮 Hukuk Oyunları</button>
+  <button class="drawer-item" data-tool="hukukGames">🎮 Hukuk Oyunları &amp; Kariyer</button>
   <div class="xs muted bold mt-3 mb-2">⚙️ GÖRÜNÜM &amp; YEDEKLEME</div>
   <button class="drawer-item" data-tool="settings">⚙️ Gelişmiş Ayarlar</button>
   <button class="drawer-item" data-tool="backup">💾 Yedekleme</button>
@@ -184,18 +266,18 @@
   function toast(msg) {
     const t = document.getElementById("toast");
     t.textContent = msg; t.classList.add("show");
-    clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove("show"), 2400);
+    clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove("show"), 2500);
   }
 
-  function beep() {
+  function beep(freq = 880, dur = 0.25) {
     if (!state.settings.sound) return;
     try {
       const ctx = new (window.AudioContext || window.webkitAudioContext)();
       const o = ctx.createOscillator(), g = ctx.createGain();
-      o.type = "sine"; o.frequency.value = 880;
-      g.gain.setValueAtTime(0.18, ctx.currentTime);
-      g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.35);
-      o.connect(g); g.connect(ctx.destination); o.start(); o.stop(ctx.currentTime + 0.36);
+      o.type = "sine"; o.frequency.value = freq;
+      g.gain.setValueAtTime(0.16, ctx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
+      o.connect(g); g.connect(ctx.destination); o.start(); o.stop(ctx.currentTime + dur + 0.02);
     } catch {}
   }
 
@@ -607,23 +689,51 @@ Berlin Duvarı'nın Yıkılışı|Kasım 1989'da gerçekleşti.|Doğu ve Batı A
   const COUNTRY_BY_NUM = Object.fromEntries(COUNTRIES.map(c => [c.num, c]));
   const COUNTRY_BY_ISO = Object.fromEntries(COUNTRIES.map(c => [c.iso, c]));
 
+
+  // --- HUKUK KARİYERİ RÜTBELERİ ---
+  const CAREER_RANKS = [
+    { min:0,  icon:"🎓", name:"Hukuk 1. Sınıf" },
+    { min:3,  icon:"📚", name:"Hukuk 4. Sınıf" },
+    { min:6,  icon:"⚖️", name:"Hukuk Mezunu (HMGS Adayı)" },
+    { min:10, icon:"💼", name:"Stajyer Avukat" },
+    { min:15, icon:"👔", name:"Avukat" },
+    { min:21, icon:"🔍", name:"Cumhuriyet Savcısı" },
+    { min:28, icon:"🔨", name:"Hâkim" },
+    { min:36, icon:"🏛️", name:"Ağır Ceza Mahkemesi Başkanı" },
+    { min:45, icon:"⭐", name:"Yargıtay / Danıştay Üyesi" },
+    { min:55, icon:"👑", name:"Anayasa Mahkemesi Başkanı" }
+  ];
+  function getCareerRankIndex(correct) {
+    let idx = 0;
+    for (let i = 0; i < CAREER_RANKS.length; i++) {
+      if (correct >= CAREER_RANKS[i].min) idx = i;
+    }
+    return idx;
+  }
+
   // --- STATE YÖNETİMİ ---
   const STORAGE_KEY = "hmgs_state_v3";
   function makeDefaultState() {
     const subs = {};
-    SUBJECTS.forEach(s => { subs[s.id] = { status:0, hasCover:false, notes:[], wrongs:[], cards:[], questions:[], pdfs:[], topics:[] }; });
+    SUBJECTS.forEach(s => {
+      subs[s.id] = { status:0, hasCover:false, notes:[], legislation:[], wrongs:[], cards:[], questions:[], pdfs:[], topics:[] };
+    });
     return {
-      settings: { theme:"dark", fs:"md", sound:true, examDate:"2027-04-25", pomoWork:25, pomoBreak:5 },
+      settings: {
+        theme:"dark", fs:"md", lh:"normal", grayscale:false, sound:true,
+        examDate:"2027-04-25", targetScore:70, pomoWork:25, pomoBreak:5,
+        shuffleOpts:false, autoAddWrong:false, cardAnim:true, readerFs:1.05
+      },
       subjects: subs,
       deadlines: DEFAULT_DEADLINES,
       exams: [],
       photos: [],
       timeline: DEFAULT_TIMELINE,
       books: [],
-      wikiCache: {}
+      wikiCache: {},
+      career: { bestRankIdx:0, bestCorrect:0, totalCorrect:0, gamesPlayed:0 }
     };
   }
-
   const normTarihEv = (ev) => {
     const id = ev.id || uid();
     let cat = "";
@@ -712,6 +822,7 @@ Berlin Duvarı'nın Yıkılışı|Kasım 1989'da gerçekleşti.|Doğu ve Batı A
     return Array.from(finalMap.values()).sort((a,b) => a.year - b.year);
   }
 
+
   function loadState() {
     const def = makeDefaultState();
     try {
@@ -720,12 +831,14 @@ Berlin Duvarı'nın Yıkılışı|Kasım 1989'da gerçekleşti.|Doğu ve Batı A
       const p = JSON.parse(raw);
       const st = Object.assign(def, p);
       st.settings = Object.assign(def.settings, p.settings || {});
+      st.career = Object.assign(def.career, p.career || {});
       st.subjects = st.subjects || {};
       SUBJECTS.forEach(s => {
         const cur = st.subjects[s.id] || {};
         st.subjects[s.id] = {
           status: Number(cur.status) || 0, hasCover: !!cur.hasCover,
           notes: Array.isArray(cur.notes) ? cur.notes : [],
+          legislation: Array.isArray(cur.legislation) ? cur.legislation : [],
           wrongs: Array.isArray(cur.wrongs) ? cur.wrongs : [],
           cards: Array.isArray(cur.cards) ? cur.cards : [],
           questions: Array.isArray(cur.questions) ? cur.questions : [],
@@ -746,22 +859,30 @@ Berlin Duvarı'nın Yıkılışı|Kasım 1989'da gerçekleşti.|Doğu ve Batı A
   let state = loadState();
   const saveState = () => { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch { toast("Depolama doldu!"); } };
   const ensureSubjectData = id => {
-    if (!state.subjects[id]) state.subjects[id] = { status:0, hasCover:false, notes:[], wrongs:[], cards:[], questions:[], pdfs:[], topics:[] };
+    if (!state.subjects[id]) state.subjects[id] = { status:0, hasCover:false, notes:[], legislation:[], wrongs:[], cards:[], questions:[], pdfs:[], topics:[] };
     if (!Array.isArray(state.subjects[id].questions)) state.subjects[id].questions = [];
+    if (!Array.isArray(state.subjects[id].legislation)) state.subjects[id].legislation = [];
     return state.subjects[id];
   };
 
   // --- UI STATE ---
   const ui = {
     mainTab: "hukuk", // hukuk | tarih
-    hukukView: "grid", // grid | subject | deadlines | gallery | hukukGames | pomodoro | exams | settings | backup
+    hukukView: "hub", // hub | grid | subject | deadlines | gallery | hukukGames | pomodoro | exams | settings | backup
     subId: null, subTab: "notes",
+    subCardMode: "study", // study | manage
+    legSearch: "",
+    noteSearch: "",
     search: "", ezber: false, galFilter: "Tümü",
     tarihSub: "hub", // hub | atlas | chrono | summaries | mapgame | games | books
     chronoCat: "Tümü", chronoRichOnly: false, chronoOpenId: null, chronoSearch: "",
     sumReg: "Tümü",
     gameTab: "chrono", // chrono | clue
-    hGameTab: "cards", hCardIdx: 0, hCardFlip: false, hDlQ: null, hQuizQ: null, subQAns: {},
+    hGameTab: "career", // career | cards | dl | quiz
+    fc: { subFilter:"Tümü", statusFilter:"all", idx:0, flipped:false, shuffled:false, orderKey:"", order:[] },
+    careerRun: { active:false, subFilter:"Tümü", lives:3, correct:0, streak:0, j50:true, jSkip:true, usedIds:[], cur:null, eliminated:[], picked:null, over:false },
+    hDlQ: null, hQuizQ: null, subQAns: {},
+    reader: { open:false, type:"notes", subId:null, idx:0 },
     pomo: { running:false, isBreak:false, left:25*60, timer:null },
     chronoGame: { reg:"Tümü", pair:null, answered:false, ok:false, score:0, streak:0 },
     clueGame: { cat:"Tümü", q:null, step:1, answered:false, ok:false, score:0, streak:0 }
@@ -772,10 +893,61 @@ Berlin Duvarı'nın Yıkılışı|Kasım 1989'da gerçekleşti.|Doğu ve Batı A
   function applyTheme() {
     document.documentElement.setAttribute("data-theme", state.settings.theme || "dark");
     document.documentElement.setAttribute("data-fs", state.settings.fs || "md");
+    document.documentElement.setAttribute("data-lh", state.settings.lh || "normal");
+    document.documentElement.setAttribute("data-gray", state.settings.grayscale ? "1" : "0");
     const ico = { dark:"🌙", light:"☀️", sepia:"📖", gray:"🌫️" }[state.settings.theme] || "🌙";
     const bt = document.getElementById("btnTheme");
     if (bt) bt.textContent = ico;
   }
+
+  // --- MOBİL GERİ TUŞU & NAVİGASYON YÖNETİMİ (HISTORY API) ---
+  let lastBackTs = 0;
+  function initHistoryGuard() {
+    try {
+      history.replaceState({ hmgsRoot: true }, "");
+      history.pushState({ hmgsGuard: true }, "");
+    } catch {}
+  }
+  function pushGuard() {
+    try { history.pushState({ hmgsGuard: true, t: Date.now() }, ""); } catch {}
+  }
+
+  function goHome() {
+    closeModal();
+    toggleDrawer(false);
+    closeReader();
+    globe.fs = false;
+    ui.mainTab = "hukuk";
+    ui.hukukView = "hub";
+    ui.subId = null;
+    ui.search = "";
+    renderAll();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  window.addEventListener("popstate", () => {
+    const modalOpen = document.getElementById("modalMask").classList.contains("open");
+    const drawerOpen = document.getElementById("drawer").classList.contains("open");
+    if (modalOpen) { closeModal(); pushGuard(); return; }
+    if (drawerOpen) { toggleDrawer(false); pushGuard(); return; }
+    if (ui.reader.open) { closeReader(); pushGuard(); return; }
+    if (globe.fs) { globe.fs = false; renderAll(); pushGuard(); return; }
+    if (ui.mainTab === "tarih") {
+      if (ui.tarihSub !== "hub") { ui.tarihSub = "hub"; renderAll(); pushGuard(); return; }
+      ui.mainTab = "hukuk"; ui.hukukView = "hub"; renderAll(); pushGuard(); return;
+    }
+    if (ui.mainTab === "hukuk") {
+      if (ui.hukukView === "subject") { ui.hukukView = "grid"; renderAll(); pushGuard(); return; }
+      if (ui.hukukView !== "hub") { ui.hukukView = "hub"; renderAll(); pushGuard(); return; }
+    }
+    const now = Date.now();
+    if (now - lastBackTs < 2200) {
+      return; // İkinci geri basışta doğal çıkışa izin ver
+    }
+    lastBackTs = now;
+    toast("Çıkmak için geri tuşuna tekrar basın");
+    pushGuard();
+  });
 
   // --- CANLI SAAT ---
   function startClock() {
@@ -786,6 +958,60 @@ Berlin Duvarı'nın Yıkılışı|Kasım 1989'da gerçekleşti.|Doğu ve Batı A
       if (d) d.textContent = n.toLocaleDateString("tr-TR", { day:"numeric", month:"short", weekday:"short" });
     };
     upd(); setInterval(upd, 1000);
+  }
+
+  // --- TAM SAYFA NOT & MEVZUAT OKUYUCU ---
+  function openReader(type, subId, itemId) {
+    const d = ensureSubjectData(subId);
+    const list = d[type] || [];
+    const idx = Math.max(0, list.findIndex(x => x.id === itemId));
+    if (!list.length) return;
+    ui.reader = { open:true, type, subId, idx };
+    renderReader();
+    document.getElementById("readerOverlay").classList.add("open");
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeReader() {
+    ui.reader.open = false;
+    document.getElementById("readerOverlay").classList.remove("open");
+    document.body.style.overflow = "";
+  }
+
+  function renderReader() {
+    if (!ui.reader.open) return;
+    const d = ensureSubjectData(ui.reader.subId);
+    const s = SUBJECTS.find(x => x.id === ui.reader.subId) || SUBJECTS[0];
+    const list = d[ui.reader.type] || [];
+    if (!list.length) { closeReader(); return; }
+    ui.reader.idx = Math.max(0, Math.min(ui.reader.idx, list.length - 1));
+    const item = list[ui.reader.idx];
+    const scale = state.settings.readerFs || 1.05;
+    document.getElementById("readerCounter").textContent = `${ui.reader.idx + 1} / ${list.length}`;
+    document.getElementById("btnReaderPrev").disabled = ui.reader.idx <= 0;
+    document.getElementById("btnReaderNext").disabled = ui.reader.idx >= list.length - 1;
+
+    if (ui.reader.type === "legislation") {
+      document.getElementById("readerInner").innerHTML = `
+        <div class="flex wrap gap-1 mb-2">
+          <span class="badge b-acc">${s.icon} ${esc(s.name)}</span>
+          ${item.law ? `<span class="badge b-warn">⚖️ ${esc(item.law)}</span>` : ""}
+          ${item.art ? `<span class="badge b-ok">${esc(item.art)}</span>` : ""}
+        </div>
+        <div class="reader-title">${esc(item.title || item.art || "Mevzuat Maddesi")}</div>
+        <div class="reader-content" style="font-size:${scale}rem">${esc(item.text || "")}</div>
+        ${item.note ? `<div class="card2 mt-3" style="font-size:${Math.max(0.88, scale-0.08)}rem"><b>📌 Sınav / Değişiklik Notu:</b><div class="mt-1" style="white-space:pre-wrap">${esc(item.note)}</div></div>` : ""}`;
+    } else {
+      document.getElementById("readerInner").innerHTML = `
+        <div class="flex wrap gap-1 mb-2">
+          <span class="badge b-acc">${s.icon} ${esc(s.name)}</span>
+          <span class="badge">📝 Ders Notu</span>
+        </div>
+        <div class="reader-title">${esc(item.title || "Not")}</div>
+        <div class="reader-content" style="font-size:${scale}rem">${esc(item.body || "")}</div>`;
+    }
+    const rb = document.querySelector(".reader-body");
+    if (rb) rb.scrollTop = 0;
   }
 
   // --- MODAL & DRAWER ---
@@ -808,8 +1034,9 @@ Berlin Duvarı'nın Yıkılışı|Kasım 1989'da gerçekleşti.|Doğu ve Batı A
     document.getElementById("btnConfirmDel").onclick = async () => { closeModal(); await onConfirm(); };
   }
 
-  function openEditItemModal(arr, id) {
-    const d = ensureSubjectData(ui.subId);
+  function openEditItemModal(arr, id, subIdOverride = null) {
+    const sid = subIdOverride || ui.subId;
+    const d = ensureSubjectData(sid);
     const item = (d[arr] || []).find(x => x.id === id);
     if (!item) return;
     if (arr === "notes") {
@@ -826,7 +1053,34 @@ Berlin Duvarı'nın Yıkılışı|Kasım 1989'da gerçekleşti.|Doğu ve Batı A
       document.getElementById("btnSaveEd").onclick = () => {
         item.title = document.getElementById("edTitle").value.trim() || "Not";
         item.body = document.getElementById("edBody").value;
-        saveState(); closeModal(); toast("✅ Not güncellendi!"); renderAll();
+        saveState(); closeModal(); toast("✅ Not güncellendi!"); renderAll(); if (ui.reader.open) renderReader();
+      };
+    } else if (arr === "legislation") {
+      openModal(`
+        <div class="flex between mb-2"><div class="bold">✏️ Mevzuat Maddesini Düzenle</div><button class="icon-btn" id="btnCloseM">✕</button></div>
+        <div class="grid-2">
+          <input class="inp" id="edLegLaw" placeholder="Kanun Adı (örn. 1982 Anayasası)" value="${esc(item.law||"")}" />
+          <input class="inp" id="edLegArt" placeholder="Madde No (örn. m. 13)" value="${esc(item.art||"")}" />
+        </div>
+        <input class="inp mt-1" id="edLegTitle" placeholder="Madde Başlığı..." value="${esc(item.title||"")}" />
+        <textarea class="ta mt-1" id="edLegText" style="min-height:170px" placeholder="Madde metni...">${esc(item.text||"")}</textarea>
+        <textarea class="ta mt-1" id="edLegNote" style="min-height:70px" placeholder="Kritik sınav / değişiklik notu...">${esc(item.note||"")}</textarea>
+        <div class="flex between gap-2 mt-2">
+          <button class="btn" id="btnCancelEd">Vazgeç</button>
+          <button class="btn btn-primary" id="btnSaveEd">💾 Kaydet</button>
+        </div>`);
+      document.getElementById("btnCloseM").onclick = closeModal;
+      document.getElementById("btnCancelEd").onclick = closeModal;
+      document.getElementById("btnSaveEd").onclick = () => {
+        const txt = document.getElementById("edLegText").value.trim();
+        const ti = document.getElementById("edLegTitle").value.trim();
+        if (!txt && !ti) return toast("Başlık veya madde metni boş olamaz!");
+        item.law = document.getElementById("edLegLaw").value.trim();
+        item.art = document.getElementById("edLegArt").value.trim();
+        item.title = ti || item.art || "Madde";
+        item.text = txt;
+        item.note = document.getElementById("edLegNote").value.trim();
+        saveState(); closeModal(); toast("✅ Mevzuat güncellendi!"); renderAll(); if (ui.reader.open) renderReader();
       };
     } else if (arr === "wrongs") {
       openModal(`
@@ -1360,9 +1614,306 @@ Berlin Duvarı'nın Yıkılışı|Kasım 1989'da gerçekleşti.|Doğu ve Batı A
     }
   }
 
+
+  // --- ORTAK YARDIMCI BİLEŞENLER ---
+  function renderBackBar(label, targetAttr, titleHtml = "", rightHtml = "") {
+    return `
+      <div class="nav-back-bar">
+        <div class="flex gap-2 wrap">
+          <button class="nav-back-btn" ${targetAttr}>← ${label}</button>
+          ${titleHtml ? `<div class="nav-back-title">${titleHtml}</div>` : ""}
+        </div>
+        ${rightHtml ? `<div class="flex gap-1 wrap">${rightHtml}</div>` : ""}
+      </div>`;
+  }
+
+  function renderHukukNavStrip(activeKey) {
+    const items = [
+      ["hub","🏠 Ana Ekran"],
+      ["grid","📚 Dersler"],
+      ["deadlines","⏱️ Süreler"],
+      ["hukukGames","🎮 Oyunlar"],
+      ["exams","📊 Denemeler"],
+      ["gallery","📸 Galeri"],
+      ["pomodoro","🔥 Pomodoro"]
+    ];
+    return `<div class="sub-nav-strip">${items.map(([k,l]) => `<button class="snav-btn ${activeKey===k?"active":""}" data-hview="${k}">${l}</button>`).join("")}</div>`;
+  }
+
+  // --- KLASİK BİLGİ KARTI DESTESİ (DERS İÇİ & OYUNLAR ORTAK MOTOR) ---
+  function getFlashcardPool(fixedSubId = null) {
+    const subF = fixedSubId || ui.fc.subFilter;
+    const raw = [];
+    SUBJECTS.forEach(s => {
+      if (subF !== "Tümü" && s.id !== subF) return;
+      ensureSubjectData(s.id).cards.forEach(c => raw.push({ card:c, subId:s.id, subName:s.name, subIcon:s.icon }));
+    });
+    const filtered = raw.filter(item => {
+      if (ui.fc.statusFilter === "unknown") return !item.card.known;
+      if (ui.fc.statusFilter === "known") return !!item.card.known;
+      return true;
+    });
+    const key = (fixedSubId || ui.fc.subFilter) + "|" + ui.fc.statusFilter + "|" + filtered.length + "|" + (ui.fc.shuffled ? "1" : "0");
+    if (ui.fc.orderKey !== key) {
+      ui.fc.orderKey = key;
+      ui.fc.order = filtered.map(x => x.subId + ":" + x.card.id);
+      if (ui.fc.shuffled) ui.fc.order.sort(() => Math.random() - 0.5);
+      ui.fc.idx = 0;
+      ui.fc.flipped = false;
+    }
+    const map = new Map(filtered.map(x => [x.subId + ":" + x.card.id, x]));
+    const ordered = ui.fc.order.map(k => map.get(k)).filter(Boolean);
+    filtered.forEach(x => { if (!ordered.includes(x)) ordered.push(x); });
+    return { totalAll: raw.length, knownCnt: raw.filter(x => x.card.known).length, list: ordered };
+  }
+
+  function renderFlashcardDeck(fixedSubId = null) {
+    const { totalAll, knownCnt, list } = getFlashcardPool(fixedSubId);
+    const filterBar = `
+      <div class="flex between wrap gap-1 mb-2">
+        <div class="flex gap-1 wrap">
+          ${!fixedSubId ? `<select class="sel" id="fcSubSel" style="width:auto;min-width:150px;padding:.38rem .6rem">
+            <option value="Tümü" ${ui.fc.subFilter==="Tümü"?"selected":""}>Tüm Dersler</option>
+            ${SUBJECTS.map(s => {
+              const cnt = ensureSubjectData(s.id).cards.length;
+              return cnt ? `<option value="${s.id}" ${ui.fc.subFilter===s.id?"selected":""}>${s.icon} ${esc(s.name)} (${cnt})</option>` : "";
+            }).join("")}
+          </select>` : ""}
+          <button class="btn btn-xs ${ui.fc.statusFilter==="all"?"btn-primary":""}" data-fc-filter="all">Tümü (${totalAll})</button>
+          <button class="btn btn-xs ${ui.fc.statusFilter==="unknown"?"btn-amber":""}" data-fc-filter="unknown">Tekrar (${totalAll - knownCnt})</button>
+          <button class="btn btn-xs ${ui.fc.statusFilter==="known"?"btn-ok":""}" data-fc-filter="known">Bildiklerim (${knownCnt})</button>
+        </div>
+        <button class="btn btn-xs ${ui.fc.shuffled?"btn-amber":""}" data-fc-act="shuffle">🔀 ${ui.fc.shuffled?"Karışık":"Sıralı"}</button>
+      </div>`;
+
+    if (!totalAll) {
+      return `${filterBar}<div class="card muted sm" style="text-align:center;padding:1.5rem">Henüz bilgi kartı yok. ${fixedSubId ? "Yukarıdaki <b>📋 Kart Ekle / Yönet</b> sekmesinden veya <b>📦 Ders Paketi Yükle</b> ile kart ekleyebilirsin." : "Derslerin içinden kart veya ders paketi yükleyebilirsin."}</div>`;
+    }
+    if (!list.length) {
+      return `${filterBar}<div class="card" style="text-align:center;padding:1.5rem">
+        <div class="bold" style="color:var(--ok)">🎉 Bu filtredeki tüm kartları tamamladın!</div>
+        <button class="btn btn-primary mt-2" data-fc-filter="all">Tüm Kartları Göster</button>
+      </div>`;
+    }
+
+    const idx = ((ui.fc.idx % list.length) + list.length) % list.length;
+    ui.fc.idx = idx;
+    const item = list[idx];
+    const c = item.card;
+    const pct = Math.round(((idx + 1) / list.length) * 100);
+    const animCls = state.settings.cardAnim ? "fc-anim" : "";
+
+    return `
+      ${filterBar}
+      <div class="flex between xs muted mb-1">
+        <span>Kart ${idx + 1} / ${list.length}</span>
+        <span>Öğrenilen: ${knownCnt} / ${totalAll}</span>
+      </div>
+      <div class="prog mb-2"><div style="width:${pct}%"></div></div>
+
+      <button type="button" class="fc-card ${ui.fc.flipped ? "is-back" : ""} ${animCls}" data-fc-act="flip">
+        <div class="flex between wrap gap-1" style="width:100%">
+          <span class="badge ${ui.fc.flipped ? "b-ok" : "b-acc"}">${ui.fc.flipped ? "✅ CEVAP (ARKA YÜZ)" : "❓ SORU (ÖN YÜZ)"}</span>
+          <span class="badge">${item.subIcon} ${esc(item.subName)} ${c.known ? "• ✅" : ""}</span>
+        </div>
+        <div class="fc-text">${esc(ui.fc.flipped ? c.b : c.f)}</div>
+        <div class="xs muted">${ui.fc.flipped ? "👆 Soruya dönmek için karta dokun" : "👆 Cevabı görmek için karta dokun"}</div>
+      </button>
+
+      <div class="grid-3 mt-2">
+        <button class="btn" data-fc-act="prev">◀ Önceki</button>
+        <button class="btn btn-primary" data-fc-act="flip">🔄 ${ui.fc.flipped ? "Soruyu Gör" : "Cevabı Gör"}</button>
+        <button class="btn" data-fc-act="next">Sonraki ▶</button>
+      </div>
+      <div class="grid-2 mt-2">
+        <button class="btn ${c.known ? "btn-ok" : ""}" data-fc-act="markKnown">✅ Biliyorum (İlerle)</button>
+        <button class="btn ${!c.known ? "btn-amber" : ""}" data-fc-act="markRepeat">🔁 Tekrar Et (İlerle)</button>
+      </div>`;
+  }
+
+  // --- HUKUK KARİYERİ OYUN MOTORU ---
+  function buildCareerPool(subFilter) {
+    const qs = [];
+    SUBJECTS.forEach(s => {
+      if (subFilter !== "Tümü" && s.id !== subFilter) return;
+      ensureSubjectData(s.id).questions.forEach(q => {
+        if (q.q && Array.isArray(q.opts) && q.opts.length >= 2) {
+          qs.push({ id:q.id, subId:s.id, subName:s.name, subIcon:s.icon, q:q.q, opts:[...q.opts], ans:Number(q.ans)||0, exp:q.exp||"" });
+        }
+      });
+    });
+    if (qs.length > 0) return qs;
+    // Soru paketi henüz yüklenmemişse Karıştırılan Süreler'den otomatik 5 şıklı soru havuzu oluştur
+    if (state.deadlines.length >= 4) {
+      return state.deadlines.map(dl => {
+        const wrongs = [...new Set(state.deadlines.filter(x => x.duration !== dl.duration).map(x => x.duration))].sort(() => Math.random() - 0.5).slice(0, 4);
+        const opts = [dl.duration, ...wrongs].sort(() => Math.random() - 0.5);
+        return {
+          id:"cdl_"+dl.id, subId:"anayasa", subName:dl.branch, subIcon:"⏱️",
+          q:`[${dl.branch}] ${dl.title} — Bu işlem için kanuni süre nedir?`,
+          opts, ans:opts.indexOf(dl.duration), exp:dl.note || ""
+        };
+      });
+    }
+    return [];
+  }
+
+  function prepareQuestionObj(rawQ) {
+    let opts = [...rawQ.opts];
+    let ans = Number(rawQ.ans) || 0;
+    if (state.settings.shuffleOpts) {
+      const pairs = opts.map((t, i) => ({ t, ok: i === ans })).sort(() => Math.random() - 0.5);
+      opts = pairs.map(p => p.t);
+      ans = pairs.findIndex(p => p.ok);
+    }
+    return { ...rawQ, opts, ans };
+  }
+
+  function pickNextCareerQuestion() {
+    const cr = ui.careerRun;
+    const pool = buildCareerPool(cr.subFilter);
+    if (!pool.length) { cr.cur = null; return; }
+    let avail = pool.filter(q => !cr.usedIds.includes(q.id));
+    if (!avail.length) { cr.usedIds = []; avail = pool; }
+    const raw = avail[Math.floor(Math.random() * avail.length)];
+    cr.usedIds.push(raw.id);
+    cr.cur = prepareQuestionObj(raw);
+    cr.eliminated = [];
+    cr.picked = null;
+  }
+
+  function startCareerGame(subFilter = ui.careerRun.subFilter) {
+    ui.careerRun = {
+      active:true, subFilter, lives:3, correct:0, streak:0,
+      j50:true, jSkip:true, usedIds:[], cur:null, eliminated:[], picked:null, over:false
+    };
+    state.career.gamesPlayed = (state.career.gamesPlayed || 0) + 1;
+    saveState();
+    pickNextCareerQuestion();
+  }
+
+  function renderCareerGame() {
+    const cr = ui.careerRun;
+    const totalQs = SUBJECTS.reduce((a,s) => a + ensureSubjectData(s.id).questions.length, 0);
+    const bestR = CAREER_RANKS[state.career.bestRankIdx || 0] || CAREER_RANKS[0];
+
+    if (!cr.active) {
+      return `
+        <div class="rank-banner mb-2">
+          <div class="flex between wrap gap-2">
+            <div>
+              <div class="xs muted">🏆 Hukuk Kariyeri Modu</div>
+              <div class="bold" style="font-size:1.1rem">Hukuk 1. Sınıf'tan AYM Başkanlığına!</div>
+              <div class="xs muted mt-1">Doğru bildikçe rütbe atla. 3 can, 50/50 ve Pas jokerin var.</div>
+            </div>
+            <div style="text-align:right">
+              <div class="xs muted">En Yüksek Rütben</div>
+              <div class="badge b-warn">${bestR.icon} ${esc(bestR.name)}</div>
+              <div class="xs muted mt-1">Rekor: ${state.career.bestCorrect || 0} doğru</div>
+            </div>
+          </div>
+          <div class="flex gap-2 wrap mt-3">
+            <select class="sel" id="careerSubSel" style="flex:1;min-width:170px">
+              <option value="Tümü" ${cr.subFilter==="Tümü"?"selected":""}>Tüm Dersler Karma (${totalQs} soru)</option>
+              ${SUBJECTS.map(s => {
+                const cnt = ensureSubjectData(s.id).questions.length;
+                return cnt ? `<option value="${s.id}" ${cr.subFilter===s.id?"selected":""}>${s.icon} ${esc(s.name)} (${cnt} soru)</option>` : "";
+              }).join("")}
+            </select>
+            <button class="btn btn-primary" id="btnStartCareer">🚀 Kariyere Başla</button>
+          </div>
+          ${totalQs === 0 ? `<div class="xs muted mt-2">💡 İpucu: Ders paketi yüklemediğin için şimdilik Karıştırılan Süreler havuzundan 5 şıklı sorular üretilecek.</div>` : ""}
+        </div>
+        <div class="card">
+          <div class="bold sm mb-2">📈 Kariyer Basamakları</div>
+          <div style="display:flex;flex-direction:column;gap:.28rem">
+            ${CAREER_RANKS.map((r, i) => `
+              <div class="rank-step ${i === (state.career.bestRankIdx||0) ? "cur" : (i < (state.career.bestRankIdx||0) ? "done" : "")}">
+                <span>${r.icon} ${esc(r.name)}</span>
+                <span class="xs muted">${r.min} doğru</span>
+              </div>`).join("")}
+          </div>
+        </div>`;
+    }
+
+    const rIdx = getCareerRankIndex(cr.correct);
+    const curRank = CAREER_RANKS[rIdx];
+    const nextRank = CAREER_RANKS[rIdx + 1];
+    const rankProg = nextRank ? Math.min(100, Math.round(((cr.correct - curRank.min) / (nextRank.min - curRank.min)) * 100)) : 100;
+
+    if (cr.over) {
+      return `
+        <div class="card" style="text-align:center;padding:1.5rem">
+          <div style="font-size:2.8rem">${curRank.icon}</div>
+          <div class="bold mt-1" style="font-size:1.2rem">Kariyer Turu Tamamlandı!</div>
+          <div class="badge b-warn mt-2" style="font-size:.88rem;padding:.35rem .8rem">Ulaşılan Rütbe: ${esc(curRank.name)}</div>
+          <div class="grid-2 mt-3">
+            <div class="card2"><div class="xs muted">Bu Tur Doğru</div><div class="bold" style="font-size:1.25rem;color:var(--ok)">${cr.correct}</div></div>
+            <div class="card2"><div class="xs muted">Tüm Zamanlar Rekoru</div><div class="bold" style="font-size:1.25rem;color:var(--accent2)">${state.career.bestCorrect}</div></div>
+          </div>
+          <div class="flex gap-2 mt-3" style="justify-content:center">
+            <button class="btn btn-primary" id="btnStartCareer">🔄 Tekrar Oyna</button>
+            <button class="btn" id="btnCareerMenu">📋 Rütbe Tablosu</button>
+          </div>
+        </div>`;
+    }
+
+    if (!cr.cur) pickNextCareerQuestion();
+    const q = cr.cur;
+    if (!q) return `<div class="card muted sm">Soru havuzu bulunamadı.</div>`;
+    const hearts = "❤️".repeat(Math.max(0, cr.lives)) + "🖤".repeat(Math.max(0, 3 - cr.lives));
+
+    return `
+      <div class="rank-banner mb-2">
+        <div class="flex between wrap gap-1">
+          <div class="bold">${curRank.icon} ${esc(curRank.name)}</div>
+          <div class="flex gap-1">
+            <span class="badge">${hearts}</span>
+            <span class="badge b-ok">✅ ${cr.correct}</span>
+            <span class="badge b-acc">🔥 ${cr.streak}</span>
+          </div>
+        </div>
+        <div class="flex between xs muted mt-1 mb-1">
+          <span>${nextRank ? `Sonraki: ${nextRank.icon} ${nextRank.name} (${nextRank.min - cr.correct} doğru kaldı)` : "👑 Zirvedesin!"}</span>
+          <span>%${rankProg}</span>
+        </div>
+        <div class="prog"><div style="width:${rankProg}%"></div></div>
+      </div>
+
+      <div class="card">
+        <div class="flex between wrap gap-1 mb-2">
+          <span class="badge b-acc">${q.subIcon} ${esc(q.subName)}</span>
+          <div class="flex gap-1">
+            <button class="btn btn-xs ${cr.j50 && cr.picked===null ? "btn-amber" : ""}" id="btnCareer50" ${(!cr.j50 || cr.picked!==null) ? "disabled style='opacity:.45'" : ""}>✂️ 50/50</button>
+            <button class="btn btn-xs ${cr.jSkip && cr.picked===null ? "btn-primary" : ""}" id="btnCareerSkip" ${(!cr.jSkip || cr.picked!==null) ? "disabled style='opacity:.45'" : ""}>⏭️ Pas</button>
+            <button class="btn btn-xs btn-err" id="btnCareerMenu">Bitir</button>
+          </div>
+        </div>
+        <div class="bold" style="white-space:pre-wrap;line-height:1.5">${esc(q.q)}</div>
+        <div class="mt-2" style="display:flex;flex-direction:column;gap:.45rem">
+          ${q.opts.map((o, oi) => {
+            const elim = cr.eliminated.includes(oi);
+            let cls = "";
+            if (cr.picked !== null) cls = oi === q.ans ? "btn-ok" : (oi === cr.picked ? "btn-err" : "");
+            return `<button class="btn ${cls}" style="justify-content:flex-start;text-align:left;height:auto;padding:.58rem .75rem;line-height:1.38;${elim ? "opacity:.25;text-decoration:line-through;pointer-events:none" : ""}" data-career-opt="${oi}"><b>${String.fromCharCode(65+oi)})</b>&nbsp;${esc(o)}</button>`;
+          }).join("")}
+        </div>
+        ${cr.picked !== null ? `
+          <div class="card2 mt-2 sm">
+            <div class="bold">${cr.picked === q.ans ? "✅ Doğru! +1 Puan" : "❌ Yanlış! Doğru şık: " + String.fromCharCode(65 + q.ans)}</div>
+            ${q.exp ? `<div class="xs muted mt-1">${esc(q.exp)}</div>` : ""}
+            <div class="flex between wrap gap-1 mt-2">
+              ${cr.picked !== q.ans ? `<button class="btn btn-xs btn-amber" id="btnCareerSendWrong">❌ Yanlışlara Ekle</button>` : `<span></span>`}
+              <button class="btn btn-primary" id="btnCareerNext">${cr.lives <= 0 ? "📊 Sonucu Gör" : "Sonraki Soru ▶"}</button>
+            </div>
+          </div>` : ""}
+      </div>`;
+  }
+
   // --- RENDER FONKSİYONLARI ---
   function renderHukuk() {
     if (ui.hukukView === "subject" && ui.subId) return renderSubjectDetail();
+    if (ui.hukukView === "grid") return renderSubjectGrid();
     if (ui.hukukView === "deadlines") return renderDeadlines();
     if (ui.hukukView === "gallery") return renderGallery();
     if (ui.hukukView === "hukukGames") return renderHukukGames();
@@ -1371,10 +1922,16 @@ Berlin Duvarı'nın Yıkılışı|Kasım 1989'da gerçekleşti.|Doğu ve Batı A
     if (ui.hukukView === "settings") return renderSettings();
     if (ui.hukukView === "backup") return renderBackup();
 
+    // HUKUK (HMGS) HUB — Tarih & 3D Atlas gibi belirgin sekmeli/kartlı ana ekran
     const examMs = new Date(state.settings.examDate || "2027-04-25").getTime() - Date.now();
     const daysLeft = Math.max(0, Math.ceil(examMs / 86400000));
     const doneCnt = SUBJECTS.filter(s => ensureSubjectData(s.id).status === 2).length;
     const pct = Math.round((doneCnt / SUBJECTS.length) * 100);
+    const totNotes = SUBJECTS.reduce((a,s) => a + ensureSubjectData(s.id).notes.length, 0);
+    const totLeg = SUBJECTS.reduce((a,s) => a + ensureSubjectData(s.id).legislation.length, 0);
+    const totCards = SUBJECTS.reduce((a,s) => a + ensureSubjectData(s.id).cards.length, 0);
+    const totQs = SUBJECTS.reduce((a,s) => a + ensureSubjectData(s.id).questions.length, 0);
+    const bestR = CAREER_RANKS[state.career.bestRankIdx || 0] || CAREER_RANKS[0];
 
     let searchHtml = "";
     if (ui.search.trim()) {
@@ -1384,6 +1941,7 @@ Berlin Duvarı'nın Yıkılışı|Kasım 1989'da gerçekleşti.|Doğu ve Batı A
         if (normTr(s.name).includes(q)) hits.push({ t:"Ders", title:s.icon+" "+s.name, sub:"Derse git", act:`openSub:${s.id}` });
         const d = ensureSubjectData(s.id);
         d.notes.forEach(n => { if (normTr(n.title+" "+n.body).includes(q)) hits.push({ t:"Not", title:n.title||s.name, sub:n.body.slice(0,70), act:`openSub:${s.id}:notes` }); });
+        d.legislation.forEach(l => { if (normTr((l.law||"")+" "+(l.art||"")+" "+(l.title||"")+" "+(l.text||"")).includes(q)) hits.push({ t:"Mevzuat", title:`${l.law||""} ${l.art||""} ${l.title||""}`.trim(), sub:(l.text||"").slice(0,70), act:`openSub:${s.id}:legislation` }); });
         d.wrongs.forEach(w => { if (normTr(w.q+" "+w.a).includes(q)) hits.push({ t:"Yanlış", title:w.q.slice(0,60), sub:s.name, act:`openSub:${s.id}:wrongs` }); });
         d.cards.forEach(c => { if (normTr(c.f+" "+c.b).includes(q)) hits.push({ t:"Kart", title:c.f.slice(0,60), sub:s.name, act:`openSub:${s.id}:cards` }); });
         d.questions.forEach(qs => { if (normTr(qs.q+" "+(qs.exp||"")).includes(q)) hits.push({ t:"Soru", title:qs.q.slice(0,60), sub:s.name, act:`openSub:${s.id}:questions` }); });
@@ -1396,38 +1954,77 @@ Berlin Duvarı'nın Yıkılışı|Kasım 1989'da gerçekleşti.|Doğu ve Batı A
       }</div>`;
     }
 
+    return `
+      <div class="card flex between wrap gap-2">
+        <div>
+          <div class="xs muted">HMGS Geri Sayım (${esc(state.settings.examDate)})</div>
+          <div class="bold" style="font-size:1.18rem;color:var(--accent2)">⏳ ${daysLeft} Gün Kaldı</div>
+        </div>
+        <div style="flex:1;min-width:160px;max-width:280px">
+          <div class="flex between xs mb-1"><span>Ders İlerlemesi</span><span class="bold">${doneCnt}/${SUBJECTS.length} (%${pct})</span></div>
+          <div class="prog"><div style="width:${pct}%"></div></div>
+        </div>
+      </div>
+
+      <div class="mt-2">
+        <input class="inp" id="uniSearch" value="${esc(ui.search)}" placeholder="🔍 Evrensel Arama (ders, mevzuat, not, yanlış, süre, tarih...)" />
+      </div>
+      ${searchHtml}
+
+      <div class="grid-2 mt-2">
+        <div class="card hub-card" data-hview="grid">
+          <div class="hub-ico">📚</div>
+          <div class="bold">HMGS Dersleri (16)</div>
+          <div class="xs muted">📝 ${totNotes} Not • ⚖️ ${totLeg} Mevzuat • 🃏 ${totCards} Kart • ❓ ${totQs} Soru</div>
+        </div>
+        <div class="card hub-card" data-hview="hukukGames">
+          <div class="hub-ico">🏆</div>
+          <div class="bold">Hukuk Oyunları &amp; Kariyer</div>
+          <div class="xs muted">${bestR.icon} ${esc(bestR.name)} • Bilgi Kartları, Süre &amp; Soru Testi</div>
+        </div>
+        <div class="card hub-card" data-hview="deadlines">
+          <div class="hub-ico">⏱️</div>
+          <div class="bold">Karıştırılan Süreler</div>
+          <div class="xs muted">${state.deadlines.length} kanuni süre • 🙈 Ezber Modu destekli</div>
+        </div>
+        <div class="card hub-card" data-hview="exams">
+          <div class="hub-ico">📊</div>
+          <div class="bold">Deneme Takibi</div>
+          <div class="xs muted">${state.exams.length} deneme • Hedef: ${state.settings.targetScore || 70}+ puan</div>
+        </div>
+        <div class="card hub-card" data-hview="gallery">
+          <div class="hub-ico">📸</div>
+          <div class="bold">Soru Galerisi</div>
+          <div class="xs muted">${state.photos.length} kayıtlı soru fotoğrafı</div>
+        </div>
+        <div class="card hub-card" data-hview="pomodoro">
+          <div class="hub-ico">🔥</div>
+          <div class="bold">Pomodoro Sayacı</div>
+          <div class="xs muted">${state.settings.pomoWork}/${state.settings.pomoBreak} dk odaklanma &amp; mola</div>
+        </div>
+        <div class="card hub-card" id="btnOpenGlobalSubPkg">
+          <div class="hub-ico">📦</div>
+          <div class="bold">Ders Paketi Yükle</div>
+          <div class="xs muted">JSON ile toplu not, mevzuat, kart ve soru ekle</div>
+        </div>
+        <div class="card hub-card" data-hview="settings">
+          <div class="hub-ico">⚙️</div>
+          <div class="bold">Ayarlar &amp; Yedek</div>
+          <div class="xs muted">Tema, e-okuyucu modu, test tercihleri, JSON yedek</div>
+        </div>
+      </div>`;
+  }
+
+  function renderSubjectGrid() {
     const stMeta = [
       { txt:"Başlanmadı", cls:"" },
       { txt:"Çalışılıyor", cls:"b-warn" },
       { txt:"Bitti", cls:"b-ok" }
     ];
-
     return `
-      <div class="card flex between wrap gap-2">
-        <div>
-          <div class="xs muted">HMGS Geri Sayım (${esc(state.settings.examDate)})</div>
-          <div class="bold" style="font-size:1.15rem;color:var(--accent2)">⏳ ${daysLeft} Gün Kaldı</div>
-        </div>
-        <div style="flex:1;min-width:160px;max-width:260px">
-          <div class="flex between xs mb-2"><span>Ders İlerlemesi</span><span class="bold">${doneCnt}/${SUBJECTS.length} (%${pct})</span></div>
-          <div class="prog"><div style="width:${pct}%"></div></div>
-        </div>
-      </div>
-
-      <div class="pills mt-2">
-        <button class="pill active" data-hview="grid">📚 Dersler</button>
-        <button class="pill" data-hview="deadlines">⏱️ Süreler</button>
-        <button class="pill" data-hview="gallery">📸 Galeri</button>
-        <button class="pill" data-hview="hukukGames">🎮 Oyunlar</button>
-        <button class="pill" id="btnOpenGlobalSubPkg">📦 Ders Paketi</button>
-      </div>
-
-      <div class="mt-2">
-        <input class="inp" id="uniSearch" value="${esc(ui.search)}" placeholder="🔍 Evrensel Arama (ders, not, yanlış, süre, tarih...)" />
-      </div>
-      ${searchHtml}
-
-      <div class="grid-3 mt-2" id="subjectGrid">
+      ${renderBackBar("Hukuk Ana Ekran", 'data-hview="hub"', "📚 Tüm Dersler (16)", '<button class="btn btn-xs btn-amber" id="btnOpenGlobalSubPkg">📦 Paket Yükle</button>')}
+      ${renderHukukNavStrip("grid")}
+      <div class="grid-3 mt-1" id="subjectGrid">
         ${SUBJECTS.map(s => {
           const d = ensureSubjectData(s.id);
           const sm = stMeta[d.status] || stMeta[0];
@@ -1440,10 +2037,10 @@ Berlin Duvarı'nın Yıkılışı|Kasım 1989'da gerçekleşti.|Doğu ve Batı A
                 <div class="bold sm" style="padding-right:1.6rem">${s.icon} ${esc(s.name)}</div>
               </div>
               <div class="mt-2">
-                <div class="xs muted">📝 ${d.notes.length} • 🃏 ${d.cards.length} • ❓ ${d.questions.length} • ❌ ${d.wrongs.length}</div>
+                <div class="xs muted">📝 ${d.notes.length} • ⚖️ ${d.legislation.length} • 🃏 ${d.cards.length} • ❓ ${d.questions.length}</div>
                 <div class="flex between mt-1">
                   <button class="badge ${sm.cls}" data-act="cycleStatus" data-sub="${s.id}">${sm.txt}</button>
-                  <span class="xs muted">Aç ›</span>
+                  <span class="xs bold" style="color:var(--accent)">Aç ›</span>
                 </div>
               </div>
             </div>`;
@@ -1455,20 +2052,92 @@ Berlin Duvarı'nın Yıkılışı|Kasım 1989'da gerçekleşti.|Doğu ve Batı A
     const s = SUBJECTS.find(x => x.id === ui.subId) || SUBJECTS[0];
     const d = ensureSubjectData(s.id);
     const stLabels = ["Başlanmadı","Çalışılıyor","Bitti"];
-    const tabs = [["notes","📝 Notlar"],["cards","🃏 Kartlar"],["questions","❓ Sorular ("+d.questions.length+")"],["wrongs","❌ Yanlışlar"],["deadlines","⏱️ Süreler"],["pdfs","📄 PDF / Kaynak"],["topics","✅ Konular"]];
+    const tabs = [
+      ["notes", "📝 Notlar ("+d.notes.length+")"],
+      ["legislation", "⚖️ Mevzuat ("+d.legislation.length+")"],
+      ["cards", "🃏 Kartlar ("+d.cards.length+")"],
+      ["questions", "❓ Sorular ("+d.questions.length+")"],
+      ["wrongs", "❌ Yanlışlar ("+d.wrongs.length+")"],
+      ["deadlines", "⏱️ Süreler"],
+      ["topics", "✅ Konular"],
+      ["pdfs", "📄 PDF"]
+    ];
     let body = "";
 
     if (ui.subTab === "notes") {
+      const nq = normTr(ui.noteSearch || "");
+      const filteredNotes = nq ? d.notes.filter(n => normTr((n.title||"")+" "+(n.body||"")).includes(nq)) : d.notes;
       body = `
-        <div class="card2">
-          <input class="inp" id="nTitle" placeholder="Not başlığı..." />
+        <details class="card2 mb-2">
+          <summary class="bold sm" style="cursor:pointer;list-style:none">➕ Yeni Ders Notu Ekle</summary>
+          <input class="inp mt-2" id="nTitle" placeholder="Not başlığı..." />
           <textarea class="ta mt-1" id="nBody" placeholder="Özet veya kritik madde notu..."></textarea>
           <button class="btn btn-primary mt-1" id="btnAddNote">+ Not Ekle</button>
+        </details>
+        ${d.notes.length > 2 ? `<input class="inp mb-2" id="noteSearchInp" value="${esc(ui.noteSearch)}" placeholder="🔍 Bu dersin notlarında ara..." />` : ""}
+        <div>${filteredNotes.length ? filteredNotes.map(n => `
+          <div class="card note-card mt-1" data-open-reader="notes:${s.id}:${n.id}">
+            <div class="flex between gap-1">
+              <div class="bold sm">📝 ${esc(n.title||"Not")}</div>
+              <div class="flex gap-1" style="flex-shrink:0">
+                <button class="btn btn-xs btn-primary" data-open-reader="notes:${s.id}:${n.id}" title="Tam Ekran Oku">📖 Oku</button>
+                <button class="btn btn-xs" data-edit-item="notes:${n.id}">✏️</button>
+                <button class="btn btn-xs btn-err" data-del-item="notes:${n.id}">Sil</button>
+              </div>
+            </div>
+            <div class="sm muted note-snippet mt-1">${esc(n.body)}</div>
+          </div>`).join("") : `<div class="muted sm mt-2">Not bulunamadı.</div>`}</div>`;
+    } else if (ui.subTab === "legislation") {
+      const lq = normTr(ui.legSearch || "");
+      const filteredLeg = lq ? d.legislation.filter(l => normTr((l.law||"")+" "+(l.art||"")+" "+(l.title||"")+" "+(l.text||"")+" "+(l.note||"")).includes(lq)) : d.legislation;
+      body = `
+        <details class="card2 mb-2">
+          <summary class="bold sm" style="cursor:pointer;list-style:none">➕ Yeni Mevzuat Maddesi Ekle</summary>
+          <div class="grid-2 mt-2">
+            <input class="inp" id="legLaw" placeholder="Kanun Adı (örn. 1982 Anayasası / TBK)" />
+            <input class="inp" id="legArt" placeholder="Madde No (örn. m. 13)" />
+          </div>
+          <input class="inp mt-1" id="legTitle" placeholder="Madde başlığı..." />
+          <textarea class="ta mt-1" id="legText" style="min-height:110px" placeholder="Kanun / madde metni..."></textarea>
+          <input class="inp mt-1" id="legNote" placeholder="Sınav / değişiklik notu (opsiyonel)..." />
+          <button class="btn btn-primary mt-1" id="btnAddLeg">+ Mevzuat Ekle</button>
+        </details>
+        ${d.legislation.length > 0 ? `<input class="inp mb-2" id="legSearchInp" value="${esc(ui.legSearch)}" placeholder="🔍 Madde no, kanun veya metin ara..." />` : ""}
+        <div>${filteredLeg.length ? filteredLeg.map(l => `
+          <div class="card note-card mt-1" data-open-reader="legislation:${s.id}:${l.id}">
+            <div class="flex between gap-1 wrap">
+              <div class="flex gap-1 wrap">
+                ${l.law ? `<span class="badge b-warn">⚖️ ${esc(l.law)}</span>` : ""}
+                ${l.art ? `<span class="badge b-ok">${esc(l.art)}</span>` : ""}
+              </div>
+              <div class="flex gap-1" style="flex-shrink:0">
+                <button class="btn btn-xs btn-primary" data-open-reader="legislation:${s.id}:${l.id}">📖 Oku</button>
+                <button class="btn btn-xs" data-edit-item="legislation:${l.id}">✏️</button>
+                <button class="btn btn-xs btn-err" data-del-item="legislation:${l.id}">Sil</button>
+              </div>
+            </div>
+            <div class="bold sm mt-1">${esc(l.title || l.art || "Mevzuat Maddesi")}</div>
+            <div class="sm muted note-snippet mt-1">${esc(l.text || "")}</div>
+            ${l.note ? `<div class="xs mt-1" style="color:var(--accent2)">📌 ${esc(l.note)}</div>` : ""}
+          </div>`).join("") : `<div class="card muted sm mt-1">Bu derse henüz mevzuat maddesi eklenmedi. Yukarıdan tek tek ekleyebilir veya <b>📦 Ders Paketi Yükle</b> ile toplu <code>"legislation"</code> paketi yükleyebilirsin.</div>`}</div>`;
+    } else if (ui.subTab === "cards") {
+      body = `
+        <div class="flex gap-2 mb-2">
+          <button class="btn ${ui.subCardMode==="study"?"btn-primary":""}" style="flex:1" data-scmode="study">🃏 Kart Çalış (Klasik)</button>
+          <button class="btn ${ui.subCardMode==="manage"?"btn-primary":""}" style="flex:1" data-scmode="manage">📋 Ekle / Düzenle (${d.cards.length})</button>
         </div>
-        <div class="mt-2">${d.notes.length ? d.notes.map(n => `
-          <div class="card mt-1"><div class="flex between"><div class="bold sm">${esc(n.title||"Not")}</div>
-          <div class="flex gap-1" style="flex-shrink:0"><button class="btn btn-xs" data-edit-item="notes:${n.id}">✏️</button><button class="btn btn-xs btn-err" data-del-item="notes:${n.id}">Sil</button></div></div>
-          <div class="sm mt-1" style="white-space:pre-wrap">${esc(n.body)}</div></div>`).join("") : `<div class="muted sm mt-2">Henüz not eklenmedi.</div>`}</div>`;
+        ${ui.subCardMode === "study" ? renderFlashcardDeck(s.id) : `
+          <div class="card2 mb-2">
+            <input class="inp" id="cFront" placeholder="Ön yüz (Soru / Kavram)..." />
+            <textarea class="ta mt-1" id="cBack" style="min-height:66px" placeholder="Arka yüz (Cevap)..."></textarea>
+            <button class="btn btn-primary mt-1" id="btnAddCard">+ Bilgi Kartı Ekle</button>
+          </div>
+          <div>${d.cards.length ? d.cards.map(c => `
+            <div class="card mt-1">
+              <div class="flex between gap-1"><div class="bold sm">🃏 ${esc(c.f)} ${c.known ? '<span class="badge b-ok">✅</span>' : ""}</div>
+              <div class="flex gap-1" style="flex-shrink:0"><button class="btn btn-xs" data-edit-item="cards:${c.id}">✏️</button><button class="btn btn-xs btn-err" data-del-item="cards:${c.id}">Sil</button></div></div>
+              <div class="sm muted mt-1">${esc(c.b)}</div>
+            </div>`).join("") : `<div class="muted sm mt-2">Kart eklenmedi.</div>`}</div>`}`;
     } else if (ui.subTab === "wrongs") {
       body = `
         <div class="card2">
@@ -1480,21 +2149,11 @@ Berlin Duvarı'nın Yıkılışı|Kasım 1989'da gerçekleşti.|Doğu ve Batı A
           <div class="card mt-1"><div class="flex between"><div class="bold sm">❌ ${esc(w.q)}</div>
           <div class="flex gap-1" style="flex-shrink:0"><button class="btn btn-xs" data-edit-item="wrongs:${w.id}">✏️</button><button class="btn btn-xs btn-err" data-del-item="wrongs:${w.id}">Sil</button></div></div>
           <div class="sm mt-1" style="color:var(--ok)">✅ ${esc(w.a)}</div></div>`).join("") : `<div class="muted sm mt-2">Yanlış kaydı yok.</div>`}</div>`;
-    } else if (ui.subTab === "cards") {
-      body = `
-        <div class="card2">
-          <input class="inp" id="cFront" placeholder="Ön yüz (Soru / Kavram)..." />
-          <input class="inp mt-1" id="cBack" placeholder="Arka yüz (Cevap)..." />
-          <button class="btn btn-primary mt-1" id="btnAddCard">+ Bilgi Kartı Ekle</button>
-        </div>
-        <div class="mt-2">${d.cards.length ? d.cards.map(c => `
-          <div class="card mt-1"><div class="flex between"><div class="bold sm">🃏 ${esc(c.f)}</div>
-          <div class="flex gap-1" style="flex-shrink:0"><button class="btn btn-xs" data-edit-item="cards:${c.id}">✏️</button><button class="btn btn-xs btn-err" data-del-item="cards:${c.id}">Sil</button></div></div>
-          <div class="sm muted mt-1">${esc(c.b)}</div></div>`).join("") : `<div class="muted sm mt-2">Kart eklenmedi.</div>`}</div>`;
     } else if (ui.subTab === "questions") {
       body = `
-        <div class="card2">
-          <textarea class="ta" id="qText" style="min-height:68px" placeholder="Soru metni..."></textarea>
+        <details class="card2 mb-2">
+          <summary class="bold sm" style="cursor:pointer;list-style:none">➕ Yeni Soru Ekle (5 Şık)</summary>
+          <textarea class="ta mt-2" id="qText" style="min-height:68px" placeholder="Soru metni..."></textarea>
           <div class="mt-1" style="display:flex;flex-direction:column;gap:.4rem">
             <input class="inp" id="qOpt0" placeholder="A şıkkı" />
             <input class="inp" id="qOpt1" placeholder="B şıkkı" />
@@ -1506,9 +2165,9 @@ Berlin Duvarı'nın Yıkılışı|Kasım 1989'da gerçekleşti.|Doğu ve Batı A
             <select class="sel" id="qAns"><option value="0">Doğru: A</option><option value="1">Doğru: B</option><option value="2">Doğru: C</option><option value="3">Doğru: D</option><option value="4">Doğru: E</option></select>
             <input class="inp" id="qExp" placeholder="Kısa çözüm / madde açıklaması..." />
           </div>
-          <button class="btn btn-primary mt-1" id="btnAddQuestion">+ Soru Ekle (5 Şık)</button>
-        </div>
-        <div class="mt-2">${d.questions.length ? d.questions.map((q, qi) => {
+          <button class="btn btn-primary mt-1" id="btnAddQuestion">+ Soru Ekle</button>
+        </details>
+        <div class="mt-1">${d.questions.length ? d.questions.map((q, qi) => {
           const picked = ui.subQAns[q.id];
           const opts = Array.isArray(q.opts) ? q.opts : [];
           return `<div class="card mt-1">
@@ -1517,7 +2176,7 @@ Berlin Duvarı'nın Yıkılışı|Kasım 1989'da gerçekleşti.|Doğu ve Batı A
             <div class="mt-2" style="display:flex;flex-direction:column;gap:.4rem">${opts.map((o, oi) => {
               let cls = "";
               if (picked != null) cls = oi === Number(q.ans) ? "btn-ok" : (oi === picked ? "btn-err" : "");
-              return `<button class="btn btn-xs ${cls}" style="width:100%;justify-content:flex-start;text-align:left;height:auto;padding:.5rem .65rem;line-height:1.35" data-subq-pick="${q.id}:${oi}"><b>${String.fromCharCode(65+oi)})</b>&nbsp;${esc(o)}</button>`;
+              return `<button class="btn btn-xs ${cls}" style="width:100%;justify-content:flex-start;text-align:left;height:auto;padding:.52rem .68rem;line-height:1.38" data-subq-pick="${q.id}:${oi}"><b>${String.fromCharCode(65+oi)})</b>&nbsp;${esc(o)}</button>`;
             }).join("")}</div>
             ${picked != null ? `<div class="card2 mt-2 xs">${picked === Number(q.ans) ? "✅ Doğru!" : "❌ Yanlış! Doğru şık: <b>" + String.fromCharCode(65+Number(q.ans)) + "</b>"} ${q.exp ? "<div class='mt-1 muted'>" + esc(q.exp) + "</div>" : ""}</div>` : ""}
           </div>`;
@@ -1526,7 +2185,7 @@ Berlin Duvarı'nın Yıkılışı|Kasım 1989'da gerçekleşti.|Doğu ve Batı A
       const list = state.deadlines.filter(dl => normTr(s.name).includes(normTr(dl.branch)) || normTr(dl.branch).includes(normTr(s.id)));
       body = `<div class="mt-1">${list.length ? list.map(dl => `
         <div class="card mt-1 flex between"><div><div class="bold sm">${esc(dl.title)}</div><div class="xs muted">${esc(dl.note)}</div></div>
-        <span class="badge b-warn">${esc(dl.duration)}</span></div>`).join("") : `<div class="muted sm">Bu derse ait kayıtlı süre yok. Sol menüden tüm sürelere bakabilirsin.</div>`}</div>`;
+        <span class="badge b-warn">${esc(dl.duration)}</span></div>`).join("") : `<div class="muted sm">Bu derse ait kayıtlı süre yok. Tüm süreler için Karıştırılan Süreler ekranına bakabilirsin.</div>`}</div>`;
     } else if (ui.subTab === "pdfs") {
       body = `
         <div class="card2 flex between wrap gap-2">
@@ -1552,18 +2211,15 @@ Berlin Duvarı'nın Yıkılışı|Kasım 1989'da gerçekleşti.|Doğu ve Batı A
     }
 
     return `
+      ${renderBackBar("Tüm Derslere Dön", 'id="btnBackGrid"', `${s.icon} ${esc(s.name)}`, `
+        <button class="btn btn-xs btn-amber" id="btnOpenSubPkg">📦 Paket Yükle</button>
+        <button class="btn btn-xs" data-act="cover" data-sub="${s.id}">📷 Kapak</button>
+        ${d.hasCover ? `<button class="btn btn-xs btn-err" id="btnDelCover">🗑️</button>` : ""}
+      `)}
       <div class="card">
+        ${d.hasCover ? `<img class="sub-cover mb-2" style="height:120px" data-cover="${s.id}" src="${coverCache[s.id]||""}" alt="" />` : ""}
         <div class="flex between wrap gap-2">
-          <button class="btn btn-xs" id="btnBackGrid">← Dersler</button>
-          <div class="flex gap-1">
-            <button class="btn btn-xs btn-amber" id="btnOpenSubPkg">📦 Ders Paketi Yükle</button>
-            <button class="btn btn-xs" data-act="cover" data-sub="${s.id}">📷 Kapak Değiştir</button>
-            ${d.hasCover ? `<button class="btn btn-xs btn-err" id="btnDelCover">🗑️ Kapağı Kaldır</button>` : ""}
-          </div>
-        </div>
-        ${d.hasCover ? `<img class="sub-cover mt-2" style="height:120px" data-cover="${s.id}" src="${coverCache[s.id]||""}" alt="" />` : ""}
-        <div class="flex between wrap gap-2 mt-2">
-          <div class="bold" style="font-size:1.1rem">${s.icon} ${esc(s.name)}</div>
+          <div class="xs muted">Ders Durumu:</div>
           <div class="flex gap-1">${stLabels.map((lb,i) => `<button class="btn btn-xs ${d.status===i?"btn-primary":""}" data-set-st="${i}">${lb}</button>`).join("")}</div>
         </div>
       </div>
@@ -1573,10 +2229,8 @@ Berlin Duvarı'nın Yıkılışı|Kasım 1989'da gerçekleşti.|Doğu ve Batı A
 
   function renderDeadlines() {
     return `
-      <div class="flex between wrap gap-2 mb-2">
-        <div class="flex gap-2"><button class="btn btn-xs" data-hview="grid">← Dersler</button><span class="bold">⏱️ Karıştırılan Süreler (${state.deadlines.length})</span></div>
-        <button class="btn btn-xs ${ui.ezber?"btn-amber":""}" id="btnEzber">${ui.ezber?"👁️ Ezber Modu Açık":"🙈 Ezber Modu"}</button>
-      </div>
+      ${renderBackBar("Hukuk Ana Ekran", 'data-hview="hub"', `⏱️ Karıştırılan Süreler (${state.deadlines.length})`, `<button class="btn btn-xs ${ui.ezber?"btn-amber":""}" id="btnEzber">${ui.ezber?"👁️ Ezber Açık":"🙈 Ezber Modu"}</button>`)}
+      ${renderHukukNavStrip("deadlines")}
       <div class="card2 mb-2">
         <div class="grid-2">
           <input class="inp" id="dlBranch" placeholder="Ders (örn. HMK)" />
@@ -1599,10 +2253,8 @@ Berlin Duvarı'nın Yıkılışı|Kasım 1989'da gerçekleşti.|Doğu ve Batı A
   function renderGallery() {
     const list = ui.galFilter === "Tümü" ? state.photos : state.photos.filter(p => p.sub === ui.galFilter);
     return `
-      <div class="flex between wrap gap-2 mb-2">
-        <div class="flex gap-2"><button class="btn btn-xs" data-hview="grid">← Dersler</button><span class="bold">📸 Soru Galerisi (${state.photos.length})</span></div>
-        <button class="btn btn-primary btn-xs" id="btnAddPhoto">+ Fotoğraf Ekle</button>
-      </div>
+      ${renderBackBar("Hukuk Ana Ekran", 'data-hview="hub"', `📸 Soru Galerisi (${state.photos.length})`, `<button class="btn btn-primary btn-xs" id="btnAddPhoto">+ Fotoğraf Ekle</button>`)}
+      ${renderHukukNavStrip("gallery")}
       <div class="flex gap-1 mb-2">
         <select class="sel" id="galSubSel">
           <option value="Tümü">Tüm Dersler</option>
@@ -1629,32 +2281,19 @@ Berlin Duvarı'nın Yıkılışı|Kasım 1989'da gerçekleşti.|Doğu ve Batı A
   }
 
   function renderHukukGames() {
-    const allCards = [];
-    SUBJECTS.forEach(s => ensureSubjectData(s.id).cards.forEach(c => allCards.push({ ...c, sub:s.name })));
     let body = "";
-    if (ui.hGameTab === "cards") {
-      if (!allCards.length) body = `<div class="card muted sm">Önce derslerin içindeki <b>🃏 Kartlar</b> sekmesinden bilgi kartı ekle.</div>`;
-      else {
-        const c = allCards[ui.hCardIdx % allCards.length];
-        body = `
-          <div class="card" style="text-align:center;padding:1.4rem;cursor:pointer" id="btnFlipCard">
-            <div class="badge b-acc mb-2">${esc(c.sub)} • ${(ui.hCardIdx % allCards.length)+1}/${allCards.length}</div>
-            <div class="bold" style="font-size:1.05rem">${esc(ui.hCardFlip ? c.b : c.f)}</div>
-            <div class="xs muted mt-2">${ui.hCardFlip ? "Arka Yüz (Cevap)" : "Cevabı görmek için dokun"}</div>
-          </div>
-          <div class="flex between mt-2">
-            <button class="btn" id="btnPrevCard">◀ Önceki</button>
-            <button class="btn btn-primary" id="btnNextCard">Sonraki ▶</button>
-          </div>`;
-      }
+    if (ui.hGameTab === "career") {
+      body = renderCareerGame();
+    } else if (ui.hGameTab === "cards") {
+      body = renderFlashcardDeck(null);
     } else if (ui.hGameTab === "quiz") {
       const allQs = [];
       SUBJECTS.forEach(s => ensureSubjectData(s.id).questions.forEach(q => allQs.push({ ...q, subId:s.id, subName:s.name })));
       if (!allQs.length) body = `<div class="card muted sm">Henüz kayıtlı soru yok. Derslerin içinden <b>📦 Ders Paketi Yükle</b> ile toplu soru ekleyebilirsin.</div>`;
       else {
         if (!ui.hQuizQ) {
-          const q = allQs[Math.floor(Math.random() * allQs.length)];
-          ui.hQuizQ = { q, ans:null };
+          const raw = allQs[Math.floor(Math.random() * allQs.length)];
+          ui.hQuizQ = { q: prepareQuestionObj(raw), ans:null };
         }
         const { q, ans } = ui.hQuizQ;
         const opts = Array.isArray(q.opts) ? q.opts : [];
@@ -1665,7 +2304,7 @@ Berlin Duvarı'nın Yıkılışı|Kasım 1989'da gerçekleşti.|Doğu ve Batı A
             <div class="mt-2" style="display:flex;flex-direction:column;gap:.45rem">${opts.map((o, oi) => {
               let cls = "";
               if (ans !== null) cls = oi === Number(q.ans) ? "btn-ok" : (oi === ans ? "btn-err" : "");
-              return `<button class="btn ${cls}" style="justify-content:flex-start;text-align:left;height:auto;padding:.5rem .65rem" data-hq-opt="${oi}">${String.fromCharCode(65+oi)}) ${esc(o)}</button>`;
+              return `<button class="btn ${cls}" style="justify-content:flex-start;text-align:left;height:auto;padding:.55rem .7rem" data-hq-opt="${oi}"><b>${String.fromCharCode(65+oi)})</b>&nbsp;${esc(o)}</button>`;
             }).join("")}</div>
             ${ans !== null ? `<div class="card2 mt-2 sm">
               <div class="bold">${ans === Number(q.ans) ? "✅ Doğru!" : "❌ Yanlış! Doğru cevap: " + String.fromCharCode(65+Number(q.ans))}</div>
@@ -1701,18 +2340,21 @@ Berlin Duvarı'nın Yıkılışı|Kasım 1989'da gerçekleşti.|Doğu ve Batı A
       }
     }
     return `
-      <div class="flex between mb-2"><div class="flex gap-2"><button class="btn btn-xs" data-hview="grid">← Dersler</button><span class="bold">🎮 Hukuk Oyunları</span></div></div>
+      ${renderBackBar("Hukuk Ana Ekran", 'data-hview="hub"', "🎮 Hukuk Oyunları")}
+      ${renderHukukNavStrip("hukukGames")}
       <div class="pills mb-2">
+        <button class="pill ${ui.hGameTab==="career"?"active":""}" data-hgtab="career">🏆 Hukuk Kariyeri</button>
         <button class="pill ${ui.hGameTab==="cards"?"active":""}" data-hgtab="cards">🃏 Bilgi Kartları</button>
-        <button class="pill ${ui.hGameTab==="dl"?"active":""}" data-hgtab="dl">⏱️ Süre Testi</button>
         <button class="pill ${ui.hGameTab==="quiz"?"active":""}" data-hgtab="quiz">❓ Soru Testi</button>
+        <button class="pill ${ui.hGameTab==="dl"?"active":""}" data-hgtab="dl">⏱️ Süre Testi</button>
       </div>${body}`;
   }
 
   function renderPomodoro() {
     const m = String(Math.floor(ui.pomo.left / 60)).padStart(2,"0"), s = String(ui.pomo.left % 60).padStart(2,"0");
     return `
-      <div class="flex gap-2 mb-2"><button class="btn btn-xs" data-hview="grid">← Dersler</button><span class="bold">⏱️ Pomodoro Sayacı</span></div>
+      ${renderBackBar("Hukuk Ana Ekran", 'data-hview="hub"', "🔥 Pomodoro Sayacı")}
+      ${renderHukukNavStrip("pomodoro")}
       <div class="card" style="text-align:center;padding:1.5rem">
         <div class="badge ${ui.pomo.isBreak?"b-ok":"b-warn"}">${ui.pomo.isBreak?"☕ Mola Zamanı":"🔥 Odaklanma"}</div>
         <div id="pomoDisp" style="font-size:3.2rem;font-weight:800;margin:.7rem 0;font-variant-numeric:tabular-nums">${m}:${s}</div>
@@ -1727,12 +2369,14 @@ Berlin Duvarı'nın Yıkılışı|Kasım 1989'da gerçekleşti.|Doğu ve Batı A
   }
 
   function renderExams() {
+    const target = Number(state.settings.targetScore) || 70;
     const avg = state.exams.length ? (state.exams.reduce((a,b) => a + Number(b.score||0), 0) / state.exams.length).toFixed(1) : "0.0";
     return `
-      <div class="flex gap-2 mb-2"><button class="btn btn-xs" data-hview="grid">← Dersler</button><span class="bold">📊 Deneme Takibi</span></div>
+      ${renderBackBar("Hukuk Ana Ekran", 'data-hview="hub"', "📊 Deneme Takibi")}
+      ${renderHukukNavStrip("exams")}
       <div class="card mb-2 flex between">
         <div><div class="xs muted">Genel Ortalama</div><div class="bold" style="font-size:1.3rem;color:var(--accent)">${avg} Puan</div></div>
-        <div class="badge ${Number(avg)>=70?"b-ok":"b-warn"}">${Number(avg)>=70?"✅ 70+ Baraj Üstü":"🎯 Hedef: 70+"}</div>
+        <div class="badge ${Number(avg)>=target?"b-ok":"b-warn"}">${Number(avg)>=target?"✅ "+target+"+ Baraj Üstü":"🎯 Hedef: "+target+"+"}</div>
       </div>
       <div class="card2 mb-2">
         <div class="grid-2">
@@ -1749,7 +2393,7 @@ Berlin Duvarı'nın Yıkılışı|Kasım 1989'da gerçekleşti.|Doğu ve Batı A
         return `<div class="card mt-1 flex between">
           <div><div class="bold sm">${esc(e.title)}</div><div class="xs muted">${esc(e.date)}</div></div>
           <div class="flex gap-1">
-            <span class="badge ${sc>=70?"b-ok":"b-warn"}">${sc} ${sc>=70?"✅ 70+ Geçti":""}</span>
+            <span class="badge ${sc>=target?"b-ok":"b-warn"}">${sc} ${sc>=target?"✅ Geçti":""}</span>
             <span class="xs muted">${sc>=Number(avg)?"▲ Ort. Üstü":"▼ Ort. Altı"}</span>
             <button class="btn btn-xs btn-err" data-del-exam="${e.id}">✕</button>
           </div>
@@ -1761,40 +2405,96 @@ Berlin Duvarı'nın Yıkılışı|Kasım 1989'da gerçekleşti.|Doğu ve Batı A
     const lsBytes = new Blob([localStorage.getItem(STORAGE_KEY) || ""]).size;
     const lsKB = (lsBytes / 1024).toFixed(1);
     const pct = Math.min(100, Math.round((lsBytes / (4.5 * 1024 * 1024)) * 100));
+    const st = state.settings;
     return `
-      <div class="flex gap-2 mb-2"><button class="btn btn-xs" data-hview="grid">← Dersler</button><span class="bold">⚙️ Gelişmiş Ayarlar</span></div>
-      <div class="card">
-        <div class="bold sm mb-2">🎨 Ekran Teması</div>
+      ${renderBackBar("Hukuk Ana Ekran", 'data-hview="hub"', "⚙️ Gelişmiş Ayarlar", '<button class="btn btn-xs btn-amber" data-hview="backup">💾 Yedekleme</button>')}
+      <div class="card mb-2">
+        <div class="bold sm mb-2">🎨 Görünüm &amp; Okuma Konforu</div>
         <div class="grid-2">
           ${[["dark","🌙 Karanlık"],["light","☀️ Aydınlık"],["sepia","📖 Göz Koruyucu"],["gray","🌫️ Gri"]].map(([k,l]) =>
-            `<button class="btn ${state.settings.theme===k?"btn-primary":""}" data-set-theme="${k}">${l}</button>`).join("")}
+            `<button class="btn ${st.theme===k?"btn-primary":""}" data-set-theme="${k}">${l}</button>`).join("")}
         </div>
-        <div class="bold sm mt-3 mb-2">👁️ Yazı Boyutu</div>
+        <div class="setting-row mt-2">
+          <div><div class="bold sm">🖤 Gri Tonlama (E-Okuyucu Modu)</div><div class="xs muted">Uzun okumalarda göz yorgunluğunu azaltır</div></div>
+          <button class="btn btn-xs ${st.grayscale?"btn-ok":""}" id="btnTogGray">${st.grayscale?"Açık":"Kapalı"}</button>
+        </div>
+        <div class="bold sm mt-2 mb-1">👁️ Genel Yazı Boyutu</div>
+        <div class="grid-2">
+          ${[["sm","Küçük"],["md","Normal"],["lg","Büyük"],["xl","Çok Büyük"]].map(([k,l]) =>
+            `<button class="btn btn-xs ${st.fs===k?"btn-primary":""}" data-set-fs="${k}">${l}</button>`).join("")}
+        </div>
+        <div class="bold sm mt-2 mb-1">📏 Satır Aralığı</div>
         <div class="grid-3">
-          ${[["sm","Küçük"],["md","Normal"],["lg","Büyük"]].map(([k,l]) =>
-            `<button class="btn ${state.settings.fs===k?"btn-primary":""}" data-set-fs="${k}">${l}</button>`).join("")}
+          ${[["tight","Sıkı"],["normal","Rahat"],["wide","Geniş"]].map(([k,l]) =>
+            `<button class="btn btn-xs ${st.lh===k?"btn-primary":""}" data-set-lh="${k}">${l}</button>`).join("")}
         </div>
-        <div class="bold sm mt-3 mb-2">🔊 Ses Efektleri</div>
-        <div class="flex gap-2">
-          <button class="btn ${state.settings.sound?"btn-ok":""}" id="btnTogSound">${state.settings.sound?"🔊 Ses Açık":"🔇 Ses Kapalı"}</button>
-          <button class="btn" id="btnTestSound">🔔 Test Et</button>
+      </div>
+
+      <div class="card mb-2">
+        <div class="bold sm mb-1">🧠 Soru, Kart &amp; Ses Tercihleri</div>
+        <div class="setting-row">
+          <div><div class="bold sm">🔀 Şıkları Otomatik Karıştır</div><div class="xs muted">Kariyer ve Soru Testi modlarında şık sırasını değiştirir</div></div>
+          <button class="btn btn-xs ${st.shuffleOpts?"btn-ok":""}" id="btnTogShuffle">${st.shuffleOpts?"Açık":"Kapalı"}</button>
         </div>
-        <div class="bold sm mt-3 mb-2">📅 HMGS Sınav Tarihi</div>
-        <div class="flex gap-1">
-          <input class="inp" type="date" id="setExamDate" value="${esc(state.settings.examDate)}" />
-          <button class="btn btn-xs" id="btnRstDate">↺ 25 Nis 27</button>
+        <div class="setting-row">
+          <div><div class="bold sm">❌ Yanlışı Otomatik Deftere Ekle</div><div class="xs muted">Yanlış bilinen soruyu ilgili dersin Yanlışlar kısmına kaydeder</div></div>
+          <button class="btn btn-xs ${st.autoAddWrong?"btn-ok":""}" id="btnTogAutoWrong">${st.autoAddWrong?"Açık":"Kapalı"}</button>
         </div>
-        <div class="bold sm mt-3 mb-2">💾 Cihaz Hafızası</div>
-        <div class="flex between xs mb-2"><span>localStorage: ${lsKB} KB</span><span id="idbCount">IndexedDB: ...</span></div>
-        <div class="prog"><div style="width:${pct}%"></div></div>
+        <div class="setting-row">
+          <div><div class="bold sm">🃏 Bilgi Kartı Geçiş Animasyonu</div><div class="xs muted">Kart çevirirken yumuşak animasyon uygular</div></div>
+          <button class="btn btn-xs ${st.cardAnim?"btn-ok":""}" id="btnTogCardAnim">${st.cardAnim?"Açık":"Kapalı"}</button>
+        </div>
+        <div class="setting-row">
+          <div><div class="bold sm">🔊 Ses Efektleri</div><div class="xs muted">Doğru cevap ve Pomodoro bitiş sesi</div></div>
+          <div class="flex gap-1">
+            <button class="btn btn-xs ${st.sound?"btn-ok":""}" id="btnTogSound">${st.sound?"Açık":"Kapalı"}</button>
+            <button class="btn btn-xs" id="btnTestSound">🔔</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card mb-2">
+        <div class="bold sm mb-2">📅 HMGS Hedef &amp; Pomodoro Süreleri</div>
+        <div class="grid-2">
+          <div>
+            <div class="xs muted mb-1">Sınav Tarihi</div>
+            <input class="inp" type="date" id="setExamDate" value="${esc(st.examDate)}" />
+          </div>
+          <div>
+            <div class="xs muted mb-1">Hedef Deneme Puanı</div>
+            <input class="inp" type="number" min="50" max="100" id="setTargetScore" value="${esc(st.targetScore || 70)}" />
+          </div>
+        </div>
+        <div class="grid-2 mt-2">
+          <div>
+            <div class="xs muted mb-1">Pomodoro Çalışma (dk)</div>
+            <input class="inp" type="number" min="5" max="120" id="setPomoW" value="${esc(st.pomoWork || 25)}" />
+          </div>
+          <div>
+            <div class="xs muted mb-1">Pomodoro Mola (dk)</div>
+            <input class="inp" type="number" min="1" max="60" id="setPomoB" value="${esc(st.pomoBreak || 5)}" />
+          </div>
+        </div>
+        <div class="mt-2"><button class="btn btn-xs" id="btnRstDate">↺ Varsayılan Tarih (25 Nis 27)</button></div>
+      </div>
+
+      <div class="card">
+        <div class="bold sm mb-2">💾 Hafıza &amp; Sıfırlama Araçları</div>
+        <div class="flex between xs mb-1"><span>localStorage: ${lsKB} KB</span><span id="idbCount">IndexedDB: ...</span></div>
+        <div class="prog mb-3"><div style="width:${pct}%"></div></div>
+        <div class="flex gap-2 wrap">
+          <button class="btn btn-xs" id="btnResetQuizAns">↺ Çözülen Soru İşaretlerini Temizle</button>
+          <button class="btn btn-xs" id="btnResetCardKnown">↺ Bilgi Kartı İşaretlerini Sıfırla</button>
+          <button class="btn btn-xs btn-err" id="btnResetCareer">🗑️ Kariyer Rekorunu Sıfırla</button>
+        </div>
       </div>`;
   }
 
   function renderBackup() {
     return `
-      <div class="flex gap-2 mb-2"><button class="btn btn-xs" data-hview="grid">← Dersler</button><span class="bold">💾 Yedekleme &amp; Geri Yükleme</span></div>
+      ${renderBackBar("Hukuk Ana Ekran", 'data-hview="hub"', "💾 Yedekleme & Geri Yükleme")}
       <div class="card">
-        <div class="sm muted mb-2">Notların, yanlışların, kartların, denemelerin, sürelerin ve tarih olayların tek bir hafif JSON dosyası olarak yedeklenir.</div>
+        <div class="sm muted mb-2">Notların, mevzuat maddelerin, yanlışların, kartların, soruların, kariyer rekorun, denemelerin, sürelerin ve tarih olayların tek bir hafif JSON dosyası olarak yedeklenir.</div>
         <div class="flex gap-2 wrap">
           <button class="btn btn-primary" id="btnDlBackup">⬇️ Hafif JSON İndir</button>
           <button class="btn btn-amber" id="btnImpBackup">⬆️ JSON Yedeği Yükle</button>
@@ -1816,7 +2516,7 @@ Berlin Duvarı'nın Yıkılışı|Kasım 1989'da gerçekleşti.|Doğu ve Batı A
         </div>`;
     }
 
-    const backBar = (title) => `<div class="flex between mb-2"><button class="btn btn-xs" data-tsub="hub">← Tarih &amp; Atlas</button><span class="bold sm">${title}</span></div>`;
+    const backBar = (title) => renderBackBar("Tarih & Atlas", 'data-tsub="hub"', title);
 
     if (ui.tarihSub === "atlas" || ui.tarihSub === "mapgame") {
       const isGame = ui.tarihSub === "mapgame";
@@ -1877,12 +2577,21 @@ Berlin Duvarı'nın Yıkılışı|Kasım 1989'da gerçekleşti.|Doğu ve Batı A
               <button class="btn btn-xs" id="btnLblMode">🏷️ ${globe.labelMode==="smart"?"Akıllı":globe.labelMode==="all"?"Tümü":globe.labelMode==="capitals"?"Başkentler":"Gizli"}</button>
               <button class="btn btn-xs ${globe.showPins?"btn-amber":""}" id="btnTogPins">📍 Pinler</button>
             </div>
-            <button class="btn btn-xs" id="btnGlobeFs">${globe.fs?"✕ Küçült":"⛶ Tam Ekran"}</button>
+            <button class="btn btn-xs btn-primary" id="btnGlobeFs">${globe.fs?"✕ Küçült":"⛶ Tam Ekran"}</button>
           </div>
           ${globe.showPins ? `<div class="pills mb-2">
             ${["Tümü","Osmanlı & Cumhuriyet","Ortadoğu","Afrika","Dünya"].map(r => `<button class="pill ${globe.pinReg===r?"active":""}" data-pinreg="${r}">${r}</button>`).join("")}
           </div>` : ""}`}
         <div class="globe-wrap ${globe.fs?"fs":""}">
+          ${globe.fs ? `
+            <div class="globe-fs-bar">
+              <button class="globe-fs-exit" id="btnExitGlobeFs">← Tam Ekrandan Çık</button>
+              <div class="flex gap-1">
+                <button class="globe-fs-pill" id="btnMapStyleFs">${globe.style==="political"?"🎨":"🌑"}</button>
+                <button class="globe-fs-pill" id="btnLblModeFs">🏷️</button>
+                <button class="globe-fs-pill" id="btnTogPinsFs">${globe.showPins?"📍":"○"}</button>
+              </div>
+            </div>` : ""}
           <canvas id="globeCanvas"></canvas>
           <div class="globe-zoom">
             <button id="btnZIn">+</button>
@@ -2112,17 +2821,18 @@ Berlin Duvarı'nın Yıkılışı|Kasım 1989'da gerçekleşti.|Doğu ve Batı A
     };
   }
 
+
   function openSubjectPkgModal(defaultSubId = null) {
     const targetSub = defaultSubId || ui.subId || SUBJECTS[0].id;
     openModal(`
       <div class="flex between mb-2"><div class="bold">📦 Hukuk Ders Paketi Yükle (Toplu)</div><button class="icon-btn" id="btnCloseM">✕</button></div>
-      <div class="xs muted mb-2">Tek bir JSON dosyasıyla derse toplu <b>Özet Not, Bilgi Kartı, Süre, Soru, Yanlış ve Konu</b> ekleyebilirsin. Mevcut kayıtların silinmez.</div>
+      <div class="xs muted mb-2">Tek bir JSON dosyasıyla derse toplu <b>Özet Not, Mevzuat, Bilgi Kartı, Süre, Soru, Yanlış ve Konu</b> ekleyebilirsin. Mevcut kayıtların silinmez.</div>
       <div class="mb-2">
         <div class="xs muted mb-1">Varsayılan Hedef Ders (JSON'da belirtilmemişse):</div>
         <select class="sel" id="subPkgTarget">${SUBJECTS.map(s => `<option value="${s.id}" ${s.id===targetSub?"selected":""}>${s.icon} ${esc(s.name)}</option>`).join("")}</select>
       </div>
       <div class="flex gap-1 mb-2"><button class="btn btn-xs btn-primary" id="btnPickSubPkgFile">📂 .json Dosyası Seç</button></div>
-      <textarea class="ta" id="subPkgText" style="min-height:130px" placeholder='{"subjectId":"cmk","notes":[{"title":"...","body":"..."}],"cards":[{"f":"Soru","b":"Cevap"}],"deadlines":[{"title":"...","duration":"2 hafta","note":"..."}],"questions":[{"q":"...","opts":["A","B","C","D"],"ans":0,"exp":"..."}],"topics":["Konu 1"]}'></textarea>
+      <textarea class="ta" id="subPkgText" style="min-height:130px" placeholder='{"subjectId":"anayasa","notes":[...],"legislation":[{"law":"1982 Anayasası","art":"m. 13","title":"...","text":"...","note":"..."}],"cards":[...],"deadlines":[...],"questions":[...],"topics":[...]}'></textarea>
       <div id="subPkgPrev" class="xs muted mt-2">Önizleme için JSON dosyası seç veya yapıştır.</div>
       <div class="flex between mt-2">
         <button class="btn btn-xs" id="btnCheckSubPkg">🔍 Önizle</button>
@@ -2139,19 +2849,21 @@ Berlin Duvarı'nın Yıkılışı|Kasım 1989'da gerçekleşti.|Doğu ve Batı A
     const preview = () => {
       try {
         const packs = extractPacks(document.getElementById("subPkgText").value);
-        let cN=0, cC=0, cD=0, cQ=0, cW=0, cT=0;
+        let cN=0, cL=0, cC=0, cD=0, cQ=0, cW=0, cT=0;
         packs.forEach(p => {
           if (Array.isArray(p.notes)) cN += p.notes.length;
+          const legArr = p.legislation || p.laws || p.mevzuat;
+          if (Array.isArray(legArr)) cL += legArr.length;
           if (Array.isArray(p.cards)) cC += p.cards.length;
           if (Array.isArray(p.deadlines)) cD += p.deadlines.length;
           if (Array.isArray(p.questions)) cQ += p.questions.length;
           if (Array.isArray(p.wrongs)) cW += p.wrongs.length;
           if (Array.isArray(p.topics)) cT += p.topics.length;
         });
-        if (cN+cC+cD+cQ+cW+cT === 0) throw new Error("Eklenecek not, kart, süre, soru veya konu bulunamadı.");
+        if (cN+cL+cC+cD+cQ+cW+cT === 0) throw new Error("Eklenecek not, mevzuat, kart, süre, soru veya konu bulunamadı.");
         parsedPacks = packs;
         document.getElementById("subPkgPrev").innerHTML =
-          `<div class="flex wrap gap-1">${cN?`<span class="badge b-acc">📝 ${cN} Not</span>`:""}${cC?`<span class="badge b-ok">🃏 ${cC} Kart</span>`:""}${cD?`<span class="badge b-warn">⏱️ ${cD} Süre</span>`:""}${cQ?`<span class="badge b-ok">❓ ${cQ} Soru</span>`:""}${cW?`<span class="badge b-err">❌ ${cW} Yanlış</span>`:""}${cT?`<span class="badge">✅ ${cT} Konu</span>`:""}</div>`;
+          `<div class="flex wrap gap-1">${cN?`<span class="badge b-acc">📝 ${cN} Not</span>`:""}${cL?`<span class="badge b-warn">⚖️ ${cL} Mevzuat</span>`:""}${cC?`<span class="badge b-ok">🃏 ${cC} Kart</span>`:""}${cD?`<span class="badge b-warn">⏱️ ${cD} Süre</span>`:""}${cQ?`<span class="badge b-ok">❓ ${cQ} Soru</span>`:""}${cW?`<span class="badge b-err">❌ ${cW} Yanlış</span>`:""}${cT?`<span class="badge">✅ ${cT} Konu</span>`:""}</div>`;
         document.getElementById("btnApplySubPkg").disabled = false;
       } catch (err) {
         parsedPacks = null;
@@ -2184,11 +2896,20 @@ Berlin Duvarı'nın Yıkılışı|Kasım 1989'da gerçekleşti.|Doğu ve Batı A
           const ex = d.notes.find(x => (n.id && x.id === n.id) || normTr(x.title) === normTr(title));
           if (ex) { ex.title = title; ex.body = body; } else d.notes.unshift({ id: n.id || uid(), title, body });
         });
+        const legArr = p.legislation || p.laws || p.mevzuat || [];
+        legArr.forEach(l => {
+          const law = l.law || l.kanun || "", art = l.art || l.article || l.madde || "";
+          const title = l.title || art || "Madde", text = l.text || l.body || "", note = l.note || "";
+          if (!text && !title) return;
+          const ex = d.legislation.find(x => (l.id && x.id === l.id) || (normTr(x.law)===normTr(law) && normTr(x.art)===normTr(art) && normTr(x.title)===normTr(title)));
+          if (ex) { ex.law = law; ex.art = art; ex.title = title; ex.text = text; ex.note = note; }
+          else d.legislation.push({ id: l.id || uid(), law, art, title, text, note });
+        });
         (p.cards || []).forEach(c => {
           const f = c.f || c.front || c.q || "", b = c.b || c.back || c.a || "";
           if (!f || !b) return;
           const ex = d.cards.find(x => (c.id && x.id === c.id) || normTr(x.f) === normTr(f));
-          if (ex) { ex.f = f; ex.b = b; } else d.cards.unshift({ id: c.id || uid(), f, b });
+          if (ex) { ex.f = f; ex.b = b; } else d.cards.unshift({ id: c.id || uid(), f, b, known: !!c.known });
         });
         (p.wrongs || []).forEach(w => {
           const q = w.q || w.question || "", a = w.a || w.answer || "";
@@ -2219,10 +2940,10 @@ Berlin Duvarı'nın Yıkılışı|Kasım 1989'da gerçekleşti.|Doğu ve Batı A
           else state.deadlines.unshift({ id: dl.id || uid(), branch, title, duration, note });
         });
       });
+      ui.fc.orderKey = "";
       saveState(); closeModal(); toast("✅ Hukuk ders paketi yüklendi!"); renderAll();
     };
   }
-
   function openAddEventModal(prefill = {}) {
     openModal(`
       <div class="flex between mb-2"><div class="bold">+ Kronolojiye Olay Ekle</div><button class="icon-btn" id="btnCloseM">✕</button></div>
@@ -2247,6 +2968,7 @@ Berlin Duvarı'nın Yıkılışı|Kasım 1989'da gerçekleşti.|Doğu ve Batı A
     };
   }
 
+
   // --- ANA RENDER & EVENT DELEGATION ---
   function renderAll() {
     try {
@@ -2266,9 +2988,19 @@ Berlin Duvarı'nın Yıkılışı|Kasım 1989'da gerçekleşti.|Doğu ve Batı A
     } catch (e) { showDiag(e.message || "Render hatası"); }
   }
 
+  function autoAddWrongIfEnabled(qObj) {
+    if (!state.settings.autoAddWrong || !qObj || !qObj.subId) return;
+    const d = ensureSubjectData(qObj.subId);
+    if (!d.wrongs.some(w => normTr(w.q) === normTr(qObj.q))) {
+      const ansTxt = (qObj.opts[Number(qObj.ans)] || "") + (qObj.exp ? " — " + qObj.exp : "");
+      d.wrongs.unshift({ id:uid(), q:qObj.q, a:ansTxt });
+      saveState();
+    }
+  }
+
   // Global Event Delegation
   document.getElementById("appRoot").addEventListener("click", async e => {
-    const t = e.target.closest("button, [data-sub], [data-tsub], [data-search-act], [data-photo-id]");
+    const t = e.target.closest("button, [data-sub], [data-tsub], [data-hview], [data-search-act], [data-photo-id], [data-open-reader], [data-fc-act], [data-fc-filter], #btnOpenGlobalSubPkg");
     if (!t) return;
 
     // Ders kartı alt aksiyonları
@@ -2278,21 +3010,89 @@ Berlin Duvarı'nın Yıkılışı|Kasım 1989'da gerçekleşti.|Doğu ve Batı A
     if (t.dataset.act === "cycleStatus") {
       e.stopPropagation(); const d = ensureSubjectData(t.dataset.sub); d.status = (d.status + 1) % 3; saveState(); renderAll(); return;
     }
-    if (t.dataset.sub && !t.dataset.act) {
-      ui.subId = t.dataset.sub; ui.hukukView = "subject"; ui.subTab = "notes"; renderAll(); return;
+    if (t.dataset.editItem) {
+      e.stopPropagation(); const [arr, id] = t.dataset.editItem.split(":"); openEditItemModal(arr, id); return;
     }
-    if (t.dataset.hview) { ui.hukukView = t.dataset.hview; renderAll(); return; }
-    if (t.dataset.tsub) { ui.tarihSub = t.dataset.tsub; globe.fs = false; renderAll(); return; }
-    if (t.dataset.subtab) { ui.subTab = t.dataset.subtab; renderAll(); return; }
+    if (t.dataset.delItem) {
+      e.stopPropagation();
+      const [arr, id] = t.dataset.delItem.split(":");
+      const d = ensureSubjectData(ui.subId);
+      const it = (d[arr] || []).find(x => x.id === id);
+      const lbl = (it && (it.title || it.art || it.q || it.f || it.name)) ? String(it.title || it.art || it.q || it.f || it.name).slice(0, 50) : "Seçili kayıt";
+      confirmDelete(lbl, () => { d[arr] = d[arr].filter(x => x.id !== id); ui.fc.orderKey = ""; saveState(); toast("🗑️ Kayıt silindi."); renderAll(); });
+      return;
+    }
+    if (t.dataset.openReader) {
+      e.stopPropagation();
+      const [rtype, rsub, rid] = t.dataset.openReader.split(":");
+      openReader(rtype, rsub, rid); return;
+    }
+    if (t.dataset.sub && !t.dataset.act) {
+      ui.subId = t.dataset.sub; ui.hukukView = "subject"; ui.subTab = "notes"; ui.noteSearch = ""; ui.legSearch = ""; ui.fc.orderKey = ""; renderAll(); window.scrollTo({ top:0 }); return;
+    }
+    if (t.dataset.hview) { ui.hukukView = t.dataset.hview; renderAll(); window.scrollTo({ top:0 }); return; }
+    if (t.dataset.tsub) { ui.tarihSub = t.dataset.tsub; globe.fs = false; renderAll(); window.scrollTo({ top:0 }); return; }
+    if (t.dataset.subtab) { ui.subTab = t.dataset.subtab; ui.fc.orderKey = ""; renderAll(); return; }
+    if (t.dataset.scmode) { ui.subCardMode = t.dataset.scmode; ui.fc.orderKey = ""; renderAll(); return; }
     if (t.dataset.setSt != null) { ensureSubjectData(ui.subId).status = Number(t.dataset.setSt); saveState(); renderAll(); return; }
     if (t.dataset.setTheme) { state.settings.theme = t.dataset.setTheme; saveState(); renderAll(); return; }
     if (t.dataset.setFs) { state.settings.fs = t.dataset.setFs; saveState(); renderAll(); return; }
+    if (t.dataset.setLh) { state.settings.lh = t.dataset.setLh; saveState(); renderAll(); return; }
     if (t.dataset.ccat) { ui.chronoCat = t.dataset.ccat; renderAll(); return; }
     if (t.dataset.sreg) { ui.sumReg = t.dataset.sreg; renderAll(); return; }
     if (t.dataset.pinreg) { globe.pinReg = t.dataset.pinreg; drawGlobe(); renderAll(); return; }
     if (t.dataset.gtab) { ui.gameTab = t.dataset.gtab; renderAll(); return; }
-    if (t.dataset.hgtab) { ui.hGameTab = t.dataset.hgtab; renderAll(); return; }
+    if (t.dataset.hgtab) { ui.hGameTab = t.dataset.hgtab; ui.fc.orderKey = ""; renderAll(); return; }
     if (t.dataset.togRich) { ui.chronoOpenId = ui.chronoOpenId === t.dataset.togRich ? null : t.dataset.togRich; renderAll(); return; }
+
+    // Bilgi Kartları Aksiyonları (Ders içi & Oyunlar ortak)
+    if (t.dataset.fcFilter) { ui.fc.statusFilter = t.dataset.fcFilter; ui.fc.orderKey = ""; renderAll(); return; }
+    if (t.dataset.fcAct) {
+      const act = t.dataset.fcAct;
+      const fixedSub = (ui.mainTab === "hukuk" && ui.hukukView === "subject") ? ui.subId : null;
+      const pool = getFlashcardPool(fixedSub).list;
+      if (act === "flip") { ui.fc.flipped = !ui.fc.flipped; renderAll(); return; }
+      if (act === "prev") { if (pool.length) { ui.fc.idx = (ui.fc.idx - 1 + pool.length) % pool.length; ui.fc.flipped = false; } renderAll(); return; }
+      if (act === "next") { if (pool.length) { ui.fc.idx = (ui.fc.idx + 1) % pool.length; ui.fc.flipped = false; } renderAll(); return; }
+      if (act === "shuffle") { ui.fc.shuffled = !ui.fc.shuffled; ui.fc.orderKey = ""; renderAll(); return; }
+      if (act === "markKnown" || act === "markRepeat") {
+        if (pool.length) {
+          const item = pool[ui.fc.idx % pool.length];
+          item.card.known = (act === "markKnown");
+          saveState();
+          if (act === "markKnown") beep(960, 0.14);
+          ui.fc.flipped = false;
+          if (ui.fc.statusFilter === "all") ui.fc.idx = (ui.fc.idx + 1) % pool.length;
+          else ui.fc.orderKey = "";
+          renderAll();
+        }
+        return;
+      }
+    }
+
+    // Hukuk Kariyeri Aksiyonları
+    if (t.dataset.careerOpt != null && ui.careerRun.active && !ui.careerRun.over && ui.careerRun.picked === null) {
+      const cr = ui.careerRun;
+      const oi = Number(t.dataset.careerOpt);
+      cr.picked = oi;
+      if (oi === cr.cur.ans) {
+        const oldRank = getCareerRankIndex(cr.correct);
+        cr.correct++; cr.streak++;
+        state.career.totalCorrect = (state.career.totalCorrect || 0) + 1;
+        const newRank = getCareerRankIndex(cr.correct);
+        if (cr.correct > (state.career.bestCorrect || 0)) state.career.bestCorrect = cr.correct;
+        if (newRank > (state.career.bestRankIdx || 0)) state.career.bestRankIdx = newRank;
+        saveState();
+        if (newRank > oldRank) { beep(1046, 0.35); toast(`🎉 Rütbe Atladın: ${CAREER_RANKS[newRank].icon} ${CAREER_RANKS[newRank].name}!`); }
+        else beep(880, 0.16);
+      } else {
+        cr.lives = Math.max(0, cr.lives - 1);
+        cr.streak = 0;
+        beep(300, 0.25);
+        autoAddWrongIfEnabled(cr.cur);
+      }
+      renderAll(); return;
+    }
 
     if (t.dataset.searchAct) {
       const [a,b,c] = t.dataset.searchAct.split(":");
@@ -2302,22 +3102,10 @@ Berlin Duvarı'nın Yıkılışı|Kasım 1989'da gerçekleşti.|Doğu ve Batı A
       renderAll(); return;
     }
 
-    if (t.dataset.editItem) {
-      const [arr, id] = t.dataset.editItem.split(":");
-      openEditItemModal(arr, id); return;
-    }
     if (t.dataset.editDl) { openEditDeadlineModal(t.dataset.editDl); return; }
     if (t.dataset.editEv) { openEditEventModal(t.dataset.editEv); return; }
     if (t.dataset.editBook) { openEditBookModal(t.dataset.editBook); return; }
 
-    if (t.dataset.delItem) {
-      const [arr, id] = t.dataset.delItem.split(":");
-      const d = ensureSubjectData(ui.subId);
-      const it = (d[arr] || []).find(x => x.id === id);
-      const lbl = (it && (it.title || it.q || it.f || it.name)) ? String(it.title || it.q || it.f || it.name).slice(0, 50) : "Seçili kayıt";
-      confirmDelete(lbl, () => { d[arr] = d[arr].filter(x => x.id !== id); saveState(); toast("🗑️ Kayıt silindi."); renderAll(); });
-      return;
-    }
     if (t.dataset.delDl) {
       const dl = state.deadlines.find(x => x.id === t.dataset.delDl);
       confirmDelete(dl ? dl.title.slice(0,50) : "Süre kaydı", () => { state.deadlines = state.deadlines.filter(x => x.id !== t.dataset.delDl); saveState(); toast("🗑️ Süre silindi."); renderAll(); });
@@ -2384,13 +3172,19 @@ Berlin Duvarı'nın Yıkılışı|Kasım 1989'da gerçekleşti.|Doğu ve Batı A
       ui.hDlQ.ans = t.dataset.dlOpt; if (ui.hDlQ.ans === ui.hDlQ.q.duration) beep(); renderAll(); return;
     }
     if (t.dataset.hqOpt != null && ui.hQuizQ && ui.hQuizQ.ans === null) {
-      ui.hQuizQ.ans = Number(t.dataset.hqOpt); if (ui.hQuizQ.ans === Number(ui.hQuizQ.q.ans)) beep(); renderAll(); return;
+      ui.hQuizQ.ans = Number(t.dataset.hqOpt);
+      if (ui.hQuizQ.ans === Number(ui.hQuizQ.q.ans)) beep();
+      else autoAddWrongIfEnabled(ui.hQuizQ.q);
+      renderAll(); return;
     }
     if (t.dataset.subqPick) {
       const [qid, oi] = t.dataset.subqPick.split(":");
       ui.subQAns[qid] = Number(oi);
       const qObj = ensureSubjectData(ui.subId).questions.find(x => x.id === qid);
-      if (qObj && Number(oi) === Number(qObj.ans)) beep();
+      if (qObj) {
+        if (Number(oi) === Number(qObj.ans)) beep();
+        else autoAddWrongIfEnabled({ ...qObj, subId: ui.subId });
+      }
       renderAll(); return;
     }
     if (t.dataset.cgPick != null && !ui.chronoGame.answered) {
@@ -2409,12 +3203,20 @@ Berlin Duvarı'nın Yıkılışı|Kasım 1989'da gerçekleşti.|Doğu ve Batı A
 
     // ID bazlı butonlar
     const id = t.id;
-    if (id === "btnBackGrid") { ui.hukukView = "grid"; renderAll(); }
+    if (id === "btnBackGrid") { ui.hukukView = "grid"; renderAll(); window.scrollTo({ top:0 }); }
     else if (id === "btnDelCover") { confirmDelete("Ders kapak fotoğrafı", async () => { await IDB.del("covers", ui.subId); delete coverCache[ui.subId]; ensureSubjectData(ui.subId).hasCover = false; saveState(); toast("🗑️ Kapak kaldırıldı."); renderAll(); }); }
     else if (id === "btnAddNote") {
       const ti = document.getElementById("nTitle").value.trim(), bd = document.getElementById("nBody").value.trim();
       if (!ti && !bd) return;
-      ensureSubjectData(ui.subId).notes.unshift({ id:uid(), title:ti, body:bd }); saveState(); renderAll();
+      ensureSubjectData(ui.subId).notes.unshift({ id:uid(), title:ti || "Not", body:bd }); saveState(); toast("✅ Not eklendi!"); renderAll();
+    }
+    else if (id === "btnAddLeg") {
+      const law = document.getElementById("legLaw").value.trim(), art = document.getElementById("legArt").value.trim();
+      const title = document.getElementById("legTitle").value.trim(), text = document.getElementById("legText").value.trim();
+      const note = document.getElementById("legNote").value.trim();
+      if (!text && !title) return toast("Başlık veya madde metni gir!");
+      ensureSubjectData(ui.subId).legislation.push({ id:uid(), law, art, title:title || art || "Madde", text, note });
+      saveState(); toast("⚖️ Mevzuat maddesi eklendi!"); renderAll();
     }
     else if (id === "btnAddWrong") {
       const q = document.getElementById("wQ").value.trim(), a = document.getElementById("wA").value.trim();
@@ -2424,7 +3226,7 @@ Berlin Duvarı'nın Yıkılışı|Kasım 1989'da gerçekleşti.|Doğu ve Batı A
     else if (id === "btnAddCard") {
       const f = document.getElementById("cFront").value.trim(), b = document.getElementById("cBack").value.trim();
       if (!f || !b) return;
-      ensureSubjectData(ui.subId).cards.unshift({ id:uid(), f, b }); saveState(); renderAll();
+      ensureSubjectData(ui.subId).cards.unshift({ id:uid(), f, b, known:false }); ui.fc.orderKey = ""; saveState(); toast("🃏 Kart eklendi!"); renderAll();
     }
     else if (id === "btnAddTopic") {
       const n = document.getElementById("tName").value.trim(); if (!n) return;
@@ -2450,6 +3252,30 @@ Berlin Duvarı'nın Yıkılışı|Kasım 1989'da gerçekleşti.|Doğu ve Batı A
         d.wrongs.unshift({ id:uid(), q:q.q, a:ansTxt }); saveState(); toast("❌ Yanlışlar defterine eklendi!");
       } else toast("Zaten yanlışlar defterinde kayıtlı.");
     }
+    else if (id === "btnStartCareer") { startCareerGame(ui.careerRun.subFilter); renderAll(); }
+    else if (id === "btnCareerMenu") { ui.careerRun.active = false; renderAll(); }
+    else if (id === "btnCareer50" && ui.careerRun.j50 && ui.careerRun.picked === null && ui.careerRun.cur) {
+      const cr = ui.careerRun;
+      const wrongIdxs = cr.cur.opts.map((_,i) => i).filter(i => i !== cr.cur.ans).sort(() => Math.random() - 0.5);
+      cr.eliminated = wrongIdxs.slice(0, Math.min(2, wrongIdxs.length - 1));
+      cr.j50 = false; toast("✂️ 2 yanlış şık elendi!"); renderAll();
+    }
+    else if (id === "btnCareerSkip" && ui.careerRun.jSkip && ui.careerRun.picked === null) {
+      ui.careerRun.jSkip = false; pickNextCareerQuestion(); toast("⏭️ Soru pas geçildi!"); renderAll();
+    }
+    else if (id === "btnCareerNext") {
+      if (ui.careerRun.lives <= 0) { ui.careerRun.over = true; }
+      else { pickNextCareerQuestion(); }
+      renderAll();
+    }
+    else if (id === "btnCareerSendWrong" && ui.careerRun.cur) {
+      const q = ui.careerRun.cur;
+      const d = ensureSubjectData(q.subId);
+      const ansTxt = (q.opts[Number(q.ans)] || "") + (q.exp ? " — " + q.exp : "");
+      if (!d.wrongs.some(w => normTr(w.q) === normTr(q.q))) {
+        d.wrongs.unshift({ id:uid(), q:q.q, a:ansTxt }); saveState(); toast("❌ Yanlışlar defterine eklendi!");
+      } else toast("Zaten yanlışlar defterinde kayıtlı.");
+    }
     else if (id === "btnPickPdf") { document.getElementById("pdfInput").click(); }
     else if (id === "btnEzber") { ui.ezber = !ui.ezber; renderAll(); }
     else if (id === "btnAddDl") {
@@ -2458,9 +3284,6 @@ Berlin Duvarı'nın Yıkılışı|Kasım 1989'da gerçekleşti.|Doğu ve Batı A
       state.deadlines.unshift({ id:uid(), branch:br||"Genel", title:ti, duration:du, note:"" }); saveState(); renderAll();
     }
     else if (id === "btnAddPhoto") { document.getElementById("photoInput").click(); }
-    else if (id === "btnFlipCard") { ui.hCardFlip = !ui.hCardFlip; renderAll(); }
-    else if (id === "btnPrevCard") { ui.hCardIdx = Math.max(0, ui.hCardIdx - 1); ui.hCardFlip = false; renderAll(); }
-    else if (id === "btnNextCard") { ui.hCardIdx++; ui.hCardFlip = false; renderAll(); }
     else if (id === "btnNextDlQ") { ui.hDlQ = null; renderAll(); }
     else if (id === "btnPomoTog") {
       if (ui.pomo.running) { clearInterval(ui.pomo.timer); ui.pomo.running = false; }
@@ -2486,8 +3309,23 @@ Berlin Duvarı'nın Yıkılışı|Kasım 1989'da gerçekleşti.|Doğu ve Batı A
       state.exams.unshift({ id:uid(), title:ti, score:Number(sc), date:dt }); saveState(); renderAll();
     }
     else if (id === "btnTogSound") { state.settings.sound = !state.settings.sound; saveState(); renderAll(); }
+    else if (id === "btnTogGray") { state.settings.grayscale = !state.settings.grayscale; saveState(); renderAll(); }
+    else if (id === "btnTogShuffle") { state.settings.shuffleOpts = !state.settings.shuffleOpts; saveState(); renderAll(); }
+    else if (id === "btnTogAutoWrong") { state.settings.autoAddWrong = !state.settings.autoAddWrong; saveState(); renderAll(); }
+    else if (id === "btnTogCardAnim") { state.settings.cardAnim = !state.settings.cardAnim; saveState(); renderAll(); }
     else if (id === "btnTestSound") { beep(); }
     else if (id === "btnRstDate") { state.settings.examDate = "2027-04-25"; saveState(); renderAll(); }
+    else if (id === "btnResetQuizAns") { ui.subQAns = {}; toast("↺ Çözülen soru işaretleri temizlendi!"); }
+    else if (id === "btnResetCardKnown") {
+      SUBJECTS.forEach(s => ensureSubjectData(s.id).cards.forEach(c => { c.known = false; }));
+      ui.fc.orderKey = ""; saveState(); toast("↺ Tüm bilgi kartları tekrar edilmeye sıfırlandı!");
+    }
+    else if (id === "btnResetCareer") {
+      confirmDelete("Hukuk Kariyeri rekorları", () => {
+        state.career = { bestRankIdx:0, bestCorrect:0, totalCorrect:0, gamesPlayed:0 };
+        saveState(); toast("🗑️ Kariyer rekorları sıfırlandı."); renderAll();
+      });
+    }
     else if (id === "btnDlBackup") {
       const blob = new Blob([JSON.stringify(state, null, 2)], { type:"application/json" });
       const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "hmgs-yedek-" + new Date().toISOString().slice(0,10) + ".json"; a.click();
@@ -2502,17 +3340,23 @@ Berlin Duvarı'nın Yıkılışı|Kasım 1989'da gerçekleşti.|Doğu ve Batı A
           try {
             const p = JSON.parse(fr.result);
             if (!p.subjects) throw new Error("Geçersiz yedek dosyası.");
-            state = Object.assign(makeDefaultState(), p); SUBJECTS.forEach(s => ensureSubjectData(s.id)); state.timeline = dedupeTimeline(state.timeline); saveState(); toast("✅ Yedek yüklendi!"); renderAll();
+            state = Object.assign(makeDefaultState(), p);
+            state.settings = Object.assign(makeDefaultState().settings, p.settings || {});
+            state.career = Object.assign(makeDefaultState().career, p.career || {});
+            SUBJECTS.forEach(s => ensureSubjectData(s.id));
+            state.timeline = dedupeTimeline(state.timeline);
+            saveState(); toast("✅ Yedek yüklendi!"); renderAll();
           } catch (err) { toast("❌ " + err.message); }
         };
         fr.readAsText(f); inp.value = "";
       };
       inp.click();
     }
-    else if (id === "btnMapStyle") { globe.style = globe.style === "political" ? "dark" : "political"; renderAll(); }
-    else if (id === "btnLblMode") { const m=["smart","all","capitals","none"]; globe.labelMode = m[(m.indexOf(globe.labelMode)+1)%m.length]; renderAll(); }
-    else if (id === "btnTogPins") { globe.showPins = !globe.showPins; renderAll(); }
+    else if (id === "btnMapStyle" || id === "btnMapStyleFs") { globe.style = globe.style === "political" ? "dark" : "political"; renderAll(); }
+    else if (id === "btnLblMode" || id === "btnLblModeFs") { const m=["smart","all","capitals","none"]; globe.labelMode = m[(m.indexOf(globe.labelMode)+1)%m.length]; renderAll(); }
+    else if (id === "btnTogPins" || id === "btnTogPinsFs") { globe.showPins = !globe.showPins; renderAll(); }
     else if (id === "btnGlobeFs") { globe.fs = !globe.fs; renderAll(); }
+    else if (id === "btnExitGlobeFs") { globe.fs = false; renderAll(); }
     else if (id === "btnZIn") { globe.scale = Math.min(14, globe.scale * 1.35); drawGlobe(); }
     else if (id === "btnZOut") { globe.scale = Math.max(0.85, globe.scale / 1.35); drawGlobe(); }
     else if (id === "btnZRst") { globe.rot = [-35,-32]; globe.scale = 1.25; drawGlobe(); }
@@ -2548,16 +3392,48 @@ Berlin Duvarı'nın Yıkılışı|Kasım 1989'da gerçekleşti.|Doğu ve Batı A
 
   // Input / Change Delegations
   document.getElementById("appRoot").addEventListener("input", e => {
-    if (e.target.id === "uniSearch") { ui.search = e.target.value; renderAll(); const el = document.getElementById("uniSearch"); if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); } }
-    else if (e.target.id === "chronoSearchInp") { ui.chronoSearch = e.target.value; renderAll(); const el = document.getElementById("chronoSearchInp"); if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); } }
+    const id = e.target.id;
+    if (id === "uniSearch" || id === "chronoSearchInp" || id === "noteSearchInp" || id === "legSearchInp") {
+      if (id === "uniSearch") ui.search = e.target.value;
+      else if (id === "chronoSearchInp") ui.chronoSearch = e.target.value;
+      else if (id === "noteSearchInp") ui.noteSearch = e.target.value;
+      else if (id === "legSearchInp") ui.legSearch = e.target.value;
+      renderAll();
+      const el = document.getElementById(id);
+      if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); }
+    }
   });
   document.getElementById("appRoot").addEventListener("change", e => {
     if (e.target.dataset.togTopic) {
       const t = ensureSubjectData(ui.subId).topics.find(x => x.id === e.target.dataset.togTopic);
       if (t) { t.done = e.target.checked; saveState(); renderAll(); }
     } else if (e.target.id === "galSubSel") { ui.galFilter = e.target.value; renderAll(); }
+    else if (e.target.id === "fcSubSel") { ui.fc.subFilter = e.target.value; ui.fc.orderKey = ""; renderAll(); }
+    else if (e.target.id === "careerSubSel") { ui.careerRun.subFilter = e.target.value; }
     else if (e.target.id === "setExamDate") { state.settings.examDate = e.target.value; saveState(); toast("Sınav tarihi güncellendi!"); }
+    else if (e.target.id === "setTargetScore") { state.settings.targetScore = Math.max(50, Math.min(100, Number(e.target.value)||70)); saveState(); toast("Hedef puan güncellendi!"); }
+    else if (e.target.id === "setPomoW") {
+      state.settings.pomoWork = Math.max(5, Math.min(120, Number(e.target.value)||25));
+      if (!ui.pomo.running && !ui.pomo.isBreak) ui.pomo.left = state.settings.pomoWork * 60;
+      saveState(); toast("Çalışma süresi güncellendi!");
+    }
+    else if (e.target.id === "setPomoB") {
+      state.settings.pomoBreak = Math.max(1, Math.min(60, Number(e.target.value)||5));
+      saveState(); toast("Mola süresi güncellendi!");
+    }
   });
+
+  // Tam Sayfa Okuyucu Kontrolleri
+  document.getElementById("btnReaderClose").onclick = closeReader;
+  document.getElementById("btnReaderPrev").onclick = () => { if (ui.reader.idx > 0) { ui.reader.idx--; renderReader(); } };
+  document.getElementById("btnReaderNext").onclick = () => { ui.reader.idx++; renderReader(); };
+  document.getElementById("btnReaderInc").onclick = () => { state.settings.readerFs = Math.min(1.65, Number(((state.settings.readerFs||1.05) + 0.1).toFixed(2))); saveState(); renderReader(); };
+  document.getElementById("btnReaderDec").onclick = () => { state.settings.readerFs = Math.max(0.85, Number(((state.settings.readerFs||1.05) - 0.1).toFixed(2))); saveState(); renderReader(); };
+  document.getElementById("btnReaderEdit").onclick = () => {
+    const d = ensureSubjectData(ui.reader.subId);
+    const it = (d[ui.reader.type] || [])[ui.reader.idx];
+    if (it) openEditItemModal(ui.reader.type, it.id, ui.reader.subId);
+  };
 
   // Dosya inputları
   document.getElementById("coverInput").addEventListener("change", async e => {
@@ -2591,6 +3467,7 @@ Berlin Duvarı'nın Yıkılışı|Kasım 1989'da gerçekleşti.|Doğu ve Batı A
 
   // Üst bar & Drawer bağlantıları
   document.getElementById("btnMenu").onclick = () => toggleDrawer(true);
+  document.getElementById("btnBrandHome").onclick = goHome;
   document.getElementById("btnDrawerClose").onclick = () => toggleDrawer(false);
   document.getElementById("drawerMask").onclick = () => toggleDrawer(false);
   document.getElementById("modalMask").onclick = e => { if (e.target.id === "modalMask") closeModal(); };
@@ -2599,21 +3476,24 @@ Berlin Duvarı'nın Yıkılışı|Kasım 1989'da gerçekleşti.|Doğu ve Batı A
     state.settings.theme = order[(order.indexOf(state.settings.theme)+1)%order.length];
     saveState(); applyTheme();
   };
-  document.getElementById("tabHukuk").onclick = () => { ui.mainTab = "hukuk"; renderAll(); };
+  document.getElementById("tabHukuk").onclick = () => {
+    if (ui.mainTab === "hukuk" && ui.hukukView !== "hub") ui.hukukView = "hub";
+    ui.mainTab = "hukuk"; globe.fs = false; renderAll();
+  };
   document.getElementById("tabTarih").onclick = () => {
     if (ui.mainTab === "tarih" && ui.tarihSub !== "hub") ui.tarihSub = "hub";
     ui.mainTab = "tarih"; globe.fs = false; renderAll();
   };
   document.querySelectorAll(".drawer-item").forEach(btn => {
     btn.onclick = () => {
-      toggleDrawer(false); ui.mainTab = "hukuk"; ui.hukukView = btn.dataset.tool; renderAll();
+      toggleDrawer(false); ui.mainTab = "hukuk"; ui.hukukView = btn.dataset.tool; globe.fs = false; renderAll();
     };
   });
 
   window.addEventListener("resize", () => { if (ui.mainTab === "tarih" && (ui.tarihSub === "atlas" || ui.tarihSub === "mapgame")) drawGlobe(); });
 
   // BAŞLATMA
-  try { startClock(); renderAll(); } catch (e) { showDiag(e.message || "Başlatma hatası"); }
+  try { initHistoryGuard(); startClock(); renderAll(); } catch (e) { showDiag(e.message || "Başlatma hatası"); }
 })();
 </script>
 <script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js'));}</script>
