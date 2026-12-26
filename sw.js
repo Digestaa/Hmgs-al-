@@ -1,43 +1,66 @@
-const CACHE_NAME = 'hmgs-çalış-v35';
-const ASSETS = [
-  './',
-  './index.html',
-  './manifest.json',
-  './icon-192.png',
-  './icon-512.png'
+// hmgs çalış — Çevrimdışı Önbellek & Otomatik Güncelleme Service Worker (v4)
+const CACHE_NAME = "hmgs-calis-v4";
+const CORE_ASSETS = [
+  "./",
+  "./index.html",
+  "./atlas.html",
+  "./icon-192.png",
+  "./icon-512.png"
 ];
 
-self.addEventListener('install', (event) => {
+self.addEventListener("install", event => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS))
+    caches.open(CACHE_NAME)
+      .then(cache => Promise.allSettled(CORE_ASSETS.map(url => cache.add(url))))
   );
-  self.skipWaiting();
 });
 
-self.addEventListener('activate', (event) => {
+self.addEventListener("activate", event => {
   event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
-    )
+    caches.keys()
+      .then(keys => Promise.all(keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k))))
+      .then(() => self.clients.claim())
   );
-  self.clients.claim();
 });
 
-self.addEventListener('fetch', (event) => {
-  if (event.request.method !== 'GET') return;
-  const url = new URL(event.request.url);
-  if (url.origin !== self.location.origin) return;
+self.addEventListener("message", event => {
+  if (event.data && event.data.type === "SKIP_WAITING") {
+    self.skipWaiting();
+  }
+});
 
-  // Network-first: online iken guncel dosyayi alir, cevrimdisi iken onbellekten acar
+self.addEventListener("fetch", event => {
+  if (event.request.method !== "GET") return;
+  const req = event.request;
+  const isNav = req.mode === "navigate" || (req.headers.get("accept") || "").includes("text/html");
+
+  if (isNav) {
+    // Network-First for HTML: always fetches newest GitHub Pages version when online, instant cache fallback when offline
+    event.respondWith(
+      fetch(req)
+        .then(res => {
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then(c => c.put(req, copy));
+          }
+          return res;
+        })
+        .catch(() => caches.match(req).then(r => r || caches.match("./index.html")))
+    );
+    return;
+  }
+
+  // Cache-First with background refresh for static assets
   event.respondWith(
-    fetch(event.request)
-      .then((res) => {
-        if (res && res.status === 200) {
-          const clone = res.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+    caches.match(req).then(cached => {
+      const netFetch = fetch(req).then(res => {
+        if (res && res.ok) {
+          const copy = res.clone();
+          caches.open(CACHE_NAME).then(c => c.put(req, copy));
         }
         return res;
-      })
-      .catch(() => caches.match(event.request).then((cached) => cached || caches.match('./index.html')))
+      }).catch(() => cached);
+      return cached || netFetch;
+    })
   );
 });

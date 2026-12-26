@@ -210,10 +210,81 @@ button,.hub-card{touch-action:manipulation;transition:transform .12s ease,border
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));gap:10px}.tile{padding:15px;text-align:left;background:var(--card);border:1px solid var(--border);border-radius:15px;min-height:100px}.tile:before{display:block;content:'';border-radius:4px;background:var(--accent);width:26px;height:4px;margin-bottom:12px}.tile:nth-child(even):before{background:#e4af65}.tile small{display:block;margin-top:4px;color:var(--muted)}h3{font-size:1.04rem;margin:17px 0 10px}
 .focus{text-align:center}.focusTabs{margin:4px 0}.focusTabs button:nth-child(2){font-weight:800}#ring{width:min(65vw,246px);aspect-ratio:1;border-radius:50%;margin:18px auto;display:grid;place-items:center;background:conic-gradient(var(--accent) var(--p),var(--border) 0)}#ring div{width:93%;height:93%;border-radius:50%;background:var(--card);display:grid;align-content:center;gap:4px;color:var(--muted);font-size:.85rem}#digits{font-size:clamp(32px,12vw,54px);line-height:1.2;color:var(--text);letter-spacing:-1px}.focus label{font-size:.84rem}#appRoot{padding-bottom:20px}.prog>div{background:var(--accent)}.eyeline+div{gap:10px}.welcome h2{margin:6px 0;font-size:1.3rem}.welcome .prog{background:#ffffff35}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+  /* Paket 1: HMGS Simülatör, Radar, Tuzak Avcısı, Cloze */
+  .optic-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(34px, 1fr)); gap:.3rem; }
+  .optic-cell { height:32px; border-radius:8px; font-size:.76rem; font-weight:800; border:1px solid var(--border); background:var(--card2); color:var(--muted); display:flex; align-items:center; justify-content:center; position:relative; }
+  .optic-cell.ans { background:rgba(56,189,248,.22); border-color:var(--accent); color:var(--text); }
+  .optic-cell.cur { box-shadow:0 0 0 2px var(--accent2); border-color:var(--accent2); }
+  .optic-cell.flag::after { content:"🚩"; position:absolute; top:-5px; right:-4px; font-size:.62rem; }
+  .etag-btn { padding:.22rem .5rem; border-radius:999px; font-size:.7rem; font-weight:700; border:1px solid var(--border); background:var(--bg); color:var(--muted); }
+  .etag-btn.on { background:rgba(245,158,11,.22); border-color:var(--accent2); color:var(--accent2); }
+  .trap-hl { background:rgba(239,68,68,.24); color:var(--accent2); padding:0 .22rem; border-radius:4px; font-weight:800; }
+  .cloze-blank { display:inline-block; padding:.06rem .42rem; margin:0 .12rem; border-radius:6px; background:rgba(56,189,248,.2); border:1.5px dashed var(--accent); color:transparent; text-shadow:0 0 8px rgba(56,189,248,.7); cursor:pointer; user-select:none; font-weight:700; transition:.15s; }
+  .cloze-blank.rev { color:var(--ok); text-shadow:none; background:rgba(34,197,94,.16); border-style:solid; border-color:var(--ok); }
+  .cloze-blank.target { background:rgba(245,158,11,.25); border-color:var(--accent2); color:var(--accent2); text-shadow:none; }
+
+
+  /* Paket 2: Split-View, Reader Drawing Canvas, Podcast, Amber Filter & Reading Ruler */
+  .split-grid { display:grid; grid-template-columns:1fr 1fr; gap:.75rem; align-items:start; }
+  @media(max-width:760px) { .split-grid { grid-template-columns:1fr; } }
+  .split-pane { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:.8rem; max-height:74vh; overflow-y:auto; box-shadow:var(--shadow); }
+  .reader-inner { position:relative; }
+  #readerCanvas { position:absolute; top:0; left:0; width:100%; height:100%; z-index:5; pointer-events:none; }
+  #readerCanvas.drawing { pointer-events:auto; touch-action:none; cursor:crosshair; }
+  .draw-bar { display:none; align-items:center; gap:.35rem; flex-wrap:wrap; padding:.42rem .8rem; background:var(--card); border-bottom:1px solid var(--border); }
+  .draw-bar.open { display:flex; }
+  .c-swatch { width:24px; height:24px; border-radius:999px; border:2px solid var(--border); cursor:pointer; }
+  .c-swatch.on { border-color:#fff; box-shadow:0 0 0 2px var(--accent); transform:scale(1.1); }
+  #amberOverlay { position:fixed; inset:0; pointer-events:none; z-index:9990; background:rgba(255,147,41,0); transition:background .2s; }
+  #readingRuler { position:fixed; left:0; right:0; top:45vh; height:44px; pointer-events:none; z-index:9989; display:none;
+    background:rgba(250,204,21,.10); border-top:1.5px solid rgba(250,204,21,.55); border-bottom:1.5px solid rgba(250,204,21,.55);
+    box-shadow:0 0 0 9999px rgba(0,0,0,.22); }
+  #readingRuler.on { display:block; }
+
+
+  /* Paket 3: Mikro Hedefler, Mezun Etme, Eşleştirme & Doğru/Tuzak Refleks Oyunu */
+  .micro-card { background:linear-gradient(135deg, rgba(34,197,94,.10), rgba(56,189,248,.10)); border:1px solid rgba(56,189,248,.35); border-radius:14px; padding:.8rem; margin-top:.65rem; }
+  .match-grid { display:grid; grid-template-columns:1fr 1fr; gap:.55rem; }
+  .match-col { display:flex; flex-direction:column; gap:.45rem; }
+  .match-card { padding:.6rem .7rem; border-radius:11px; border:1.5px solid var(--border); background:var(--card2); font-size:.82rem; font-weight:600; text-align:left; cursor:pointer; transition:.15s; min-height:48px; display:flex; align-items:center; line-height:1.35; }
+  .match-card.sel { border-color:var(--accent); background:rgba(56,189,248,.22); box-shadow:0 0 0 2px rgba(56,189,248,.35); }
+  .match-card.ok { border-color:var(--ok); background:rgba(34,197,94,.18); color:var(--ok); opacity:.65; pointer-events:none; }
+  .match-card.err { border-color:var(--err); background:rgba(239,68,68,.24); animation:shake .25s; }
+  .match-card.drag-over { border-color:var(--accent2); background:rgba(245,158,11,.22); }
+  @keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-4px)} 75%{transform:translateX(4px)} }
+  .trap-bar { height:10px; border-radius:999px; background:var(--card2); overflow:hidden; border:1px solid var(--border); }
+  .trap-bar > div { height:100%; background:linear-gradient(90deg, var(--err), var(--accent2), var(--ok)); transition:width .95s linear; }
+
+
+  /* Paket 4: Akıllı Soru Ayrıştırıcı, 3D Hikâye Turu & Çevrimdışı Güncelleme Bandı */
+  #swUpdateBar { position:fixed; bottom:max(1rem, env(safe-area-inset-bottom)); left:50%; transform:translateX(-50%);
+    z-index:9995; display:none; align-items:center; gap:.55rem; flex-wrap:wrap;
+    background:linear-gradient(135deg, #0f172a, #1e293b); color:#f8fafc;
+    border:1.5px solid var(--accent); border-radius:14px; padding:.6rem .9rem;
+    box-shadow:0 12px 32px rgba(0,0,0,.55); max-width:94vw; }
+  #swUpdateBar.show { display:flex; }
+  .tour-globe-box { position:relative; width:100%; height:340px; border-radius:16px; overflow:hidden;
+    background:radial-gradient(circle at 35% 30%, #102544 0%, #070e1c 75%, #030711 100%);
+    border:1px solid var(--border); box-shadow:var(--shadow); }
+  #storyGlobeCanvas { width:100%; height:100%; display:block; touch-action:none; cursor:grab; }
+  #storyGlobeCanvas:active { cursor:grabbing; }
+  .tour-hud { position:absolute; top:.6rem; left:.6rem; right:.6rem; display:flex; justify-content:space-between; pointer-events:none; gap:.4rem; flex-wrap:wrap; }
+  .tour-hud > * { pointer-events:auto; }
+  .tour-pill { background:rgba(15,23,42,.82); color:#f8fafc; border:1px solid rgba(56,189,248,.45); border-radius:999px; padding:.25rem .65rem; font-size:.74rem; font-weight:700; backdrop-filter:blur(6px); }
+  .si-preview-item { border:1px solid var(--border); border-radius:11px; padding:.65rem; background:var(--card2); margin-bottom:.5rem; }
+
 </style>
 
 </head>
 <body>
+<div id="amberOverlay"></div>
+<div id="readingRuler"></div>
+<div id="swUpdateBar" role="status" aria-live="polite">
+  <span class="sm bold">✨ Yeni sürüm hazır!</span>
+  <button class="btn btn-xs btn-primary" id="btnSwApply">🔄 Şimdi Güncelle</button>
+  <button class="btn btn-xs" id="btnSwDismiss" title="Kapat">✕</button>
+</div>
 <div id="errBanner" class="err-banner"></div>
 <header class="app-header">
   <div class="top-row">
@@ -239,7 +310,10 @@ button,.hub-card{touch-action:manipulation;transition:transform .12s ease,border
   <div class="reader-top">
     <button class="nav-back-btn" id="btnReaderClose" style="min-height:40px;padding:.45rem .8rem">← Geri</button>
     <div class="xs muted bold" id="readerCounter"></div>
-    <div class="flex gap-1">
+    <div class="flex gap-1 wrap">
+      <button class="btn btn-xs" id="btnReaderDrawTog" title="Kalem / Fosforlu Çizim">🖍️</button>
+      <button class="btn btn-xs" id="btnReaderAmber" title="Gece Amber Filtresi">🟠</button>
+      <button class="btn btn-xs" id="btnReaderRuler" title="Okuma Cetveli">📏</button>
       <button class="btn btn-xs" id="btnReaderDec" title="Yazıyı Küçült">A−</button>
       <button class="btn btn-xs" id="btnReaderInc" title="Yazıyı Büyüt">A+</button>
       <button class="btn btn-xs btn-amber" id="btnReaderEdit" title="Düzenle">✏️</button>
@@ -255,10 +329,26 @@ button,.hub-card{touch-action:manipulation;transition:transform .12s ease,border
       <option value="1" selected>1.0x</option>
       <option value="1.25">1.25x</option>
       <option value="1.5">1.5x</option>
+      <option value="1.75">1.75x</option>
     </select>
   </div>
-  <div class="reader-body">
-    <div class="reader-inner" id="readerInner"></div>
+  <div class="draw-bar" id="readerDrawBar">
+    <button class="btn btn-xs" data-dtool="pen">🖊️ Kalem</button>
+    <button class="btn btn-xs btn-primary" data-dtool="hl">🖍️ Fosforlu</button>
+    <button class="btn btn-xs" data-dtool="eraser">🧹 Silgi</button>
+    <span class="c-swatch on" data-dcol="#facc15" style="background:#facc15" title="Sarı"></span>
+    <span class="c-swatch" data-dcol="#4ade80" style="background:#4ade80" title="Yeşil"></span>
+    <span class="c-swatch" data-dcol="#38bdf8" style="background:#38bdf8" title="Mavi"></span>
+    <span class="c-swatch" data-dcol="#f43f5e" style="background:#f43f5e" title="Kırmızı/Pembe"></span>
+    <button class="btn btn-xs" id="btnDrawUndo" title="Geri Al">↩️</button>
+    <button class="btn btn-xs btn-err" id="btnDrawClear" title="Sayfayı Temizle">🗑️</button>
+    <span class="xs muted" style="margin-left:auto">Otomatik kaydedilir</span>
+  </div>
+  <div class="reader-body" id="readerBody">
+    <div class="reader-inner" id="readerInnerWrap">
+      <div id="readerInner"></div>
+      <canvas id="readerCanvas"></canvas>
+    </div>
   </div>
   <div class="reader-foot">
     <button class="btn" id="btnReaderPrev">◀ Önceki</button>
@@ -277,6 +367,13 @@ button,.hub-card{touch-action:manipulation;transition:transform .12s ease,border
   <button class="drawer-item" data-tool="pocket">⚡ 5 Dk Cep Tekrarı</button>
   <button class="drawer-item" data-tool="grid">📚 Tüm Dersler</button>
   <button class="drawer-item" data-tool="pomodoro">⏱️ Pomodoro Sayacı</button>
+  <button class="drawer-item" data-tool="hmgsSim">📝 HMGS Deneme Simülatörü</button>
+  <button class="drawer-item" data-tool="radar">🎯 Zayıf Halka Radarı</button>
+  <button class="drawer-item" data-tool="traps">⚠️ Tuzak &amp; İstisna Avcısı</button>
+  <button class="drawer-item" data-tool="cloze">🧩 Mevzuat Boşluk Doldurma</button>
+  <button class="drawer-item" data-tool="split">📐 Bölünmüş Ekran (Split-View)</button>
+  <button class="drawer-item" data-tool="podcast">🎧 Podcast / Sesli Tekrar</button>
+  <button class="drawer-item" data-tool="smartImport">🧠 Akıllı Soru Ayrıştırıcı</button>
   <button class="drawer-item" data-tool="exams">📊 Deneme Takibi</button>
   <button class="drawer-item" data-tool="deadlines">⏱️ Karıştırılan Süreler</button>
   <button class="drawer-item" data-tool="gallery">📸 Soru Galerisi</button>
@@ -1097,7 +1194,18 @@ Berlin Duvarı'nın Yıkılışı|Kasım 1989'da gerçekleşti.|Doğu ve Batı A
     clueGame: { cat:"Tümü", q:null, step:1, answered:false, ok:false, score:0, streak:0, lastXp:0 },
     sprintGame: { active:false, left:60, score:0, streak:0, correct:0, total:0, xp:0, cur:null, timer:null, over:false, lastFeedback:"" },
     hWrongRun: { active:false, q:null, opts:[], picked:null, ok:false },
-    pocket: { active:false, items:[], idx:0, flipped:false, picked:null, correct:0, done:0, left:300, totalSec:300, timer:null, over:false }
+    pocket: { active:false, items:[], idx:0, flipped:false, picked:null, correct:0, done:0, left:300, totalSec:300, timer:null, over:false },
+    hmgsSim: { active:false, mode:"120", padDl:true, qs:[], ans:{}, flags:{}, idx:0, left:9000, totalSec:9000, timer:null, over:false, savedExam:false, savedWrongs:false, showOptic:false },
+    radar: { rescueActive:false, rescueQs:[], rescueIdx:0, rescuePicked:null, rescueCorrect:0, rescueOver:false },
+    traps: { subFilter:"Tümü", kwFilter:"Tümü", search:"" },
+    cloze: { subId:"anayasa", mode:"reveal", idx:0, revealed:{}, quizPicked:null, quizScore:0, quizTotal:0, source:"leg" },
+    split: { subId:"anayasa", leftType:"leg", rightType:"questions", leftIdx:0, leftSearch:"", rightQIdx:0, rightQPicked:null, rightCIdx:0, rightCFlipped:false },
+    podcast: { subId:"Tümü", source:"notes", playing:false, paused:false, idx:0, rate:1, sleepMin:0, sleepEnd:0, sleepTimer:null },
+    wrongShowGrad: false,
+    matchGame: { mode:"court", active:false, pairs:[], left:[], right:[], selLeft:null, matched:{}, wrongPair:null, score:0, mistakes:0, done:false },
+    trapGame: { active:false, deck:[], idx:0, left:15, timer:null, picked:null, score:0, streak:0, lives:3, over:false },
+    smartImport: { subId:"anayasa", raw:"", parsed:[], warnings:[] },
+    storyTour: { routeId:"ottoman", idx:0, playing:false, timer:null }
   };
   ui.pomo.left = (state.settings.pomoWork || 25) * 60;
   const coverCache = {};
@@ -1107,6 +1215,13 @@ Berlin Duvarı'nın Yıkılışı|Kasım 1989'da gerçekleşti.|Doğu ve Batı A
     document.documentElement.setAttribute("data-fs", state.settings.fs || "md");
     document.documentElement.setAttribute("data-lh", state.settings.lh || "normal");
     document.documentElement.setAttribute("data-gray", state.settings.grayscale ? "1" : "0");
+    const ambEl = document.getElementById("amberOverlay");
+    if (ambEl) {
+      const op = state.settings.amberOn ? (state.settings.amberLevel || 0.22) : 0;
+      ambEl.style.background = `rgba(255,140,20,${op})`;
+    }
+    const rulEl = document.getElementById("readingRuler");
+    if (rulEl) rulEl.classList.toggle("on", !!state.settings.rulerOn);
     const ico = { dark:"🌙", light:"☀️", sepia:"📖", gray:"🌫️" }[state.settings.theme] || "🌙";
     const bt = document.getElementById("btnTheme");
     if (bt) bt.textContent = ico;
@@ -1296,6 +1411,11 @@ Berlin Duvarı'nın Yıkılışı|Kasım 1989'da gerçekleşti.|Doğu ve Batı A
     if (mc) mc.textContent = q.trim() ? `${totalMatches} eşleşme` : "";
     const rb = document.querySelector(".reader-body");
     if (rb && !q.trim()) rb.scrollTop = 0;
+    const bAmb = document.getElementById("btnReaderAmber");
+    if (bAmb) bAmb.classList.toggle("btn-amber", !!state.settings.amberOn);
+    const bRul = document.getElementById("btnReaderRuler");
+    if (bRul) bRul.classList.toggle("btn-ok", !!state.settings.rulerOn);
+    setTimeout(() => { if (typeof syncReaderCanvas === "function") syncReaderCanvas(); }, 40);
   }
 
   // --- MODAL & DRAWER ---
@@ -2313,6 +2433,13 @@ const globe={fs:false};
   function renderHukuk() {if(ui.hukukView==="lobby")return lobby();if(ui.hukukView==="rush")return rushView();if(ui.hukukView==="scan"&&scan)return photoView();if(ui.hukukView==="arcade")return gameView(); if(ui.hukukView==="run")return runView();
     if (ui.hukukView === "subject" && ui.subId) return renderSubjectDetail();
     if (ui.hukukView === "pocket") return renderPocketMode();
+    if (ui.hukukView === "hmgsSim") return renderHmgsSim();
+    if (ui.hukukView === "radar") return renderWeakRadar();
+    if (ui.hukukView === "traps") return renderTrapHunter();
+    if (ui.hukukView === "cloze") return renderClozeView();
+    if (ui.hukukView === "split") return renderSplitView();
+    if (ui.hukukView === "podcast") return renderPodcastView();
+    if (ui.hukukView === "smartImport") return renderSmartImportView();
     if (ui.hukukView === "grid") return renderSubjectGrid();
     if (ui.hukukView === "deadlines") return renderDeadlines();
     if (ui.hukukView === "compare") return renderCompare();
@@ -2367,7 +2494,7 @@ const globe={fs:false};
           <div class="prog"><div style="width:${pct}%"></div></div>
         </div>
       </div><div class="launch"><button data-hview="pocket">⚡ 5 Dk Cep Tekrarı</button><button data-hview="grid">Derslerim</button><button data-plus="jumpview:atlas">Dünya Atlası</button><button data-plus="jumpview:lobby">Oyunlar</button></div></section>
-      ${dashboard()}<div class="flex gap-1 wrap mt-2">${action('pic','📷 Fotoğraftan soru','btn-primary')}<button class="btn ${needsBackupReminder()?"btn-amber":""}" data-hview="backup">${needsBackupReminder()?"⚠️ Yedekle (7+ gün)":"💾 Yedekle"}</button></div><div class="mt-2">
+      ${dashboard()}${renderMicroGoalsCard()}<div class="flex gap-1 wrap mt-2">${action('pic','📷 Fotoğraftan soru','btn-primary')}<button class="btn ${needsBackupReminder()?"btn-amber":""}" data-hview="backup">${needsBackupReminder()?"⚠️ Yedekle (7+ gün)":"💾 Yedekle"}</button></div><div class="mt-2">
         <input class="inp" id="uniSearch" value="${esc(ui.search)}" placeholder="Ders, mevzuat, soru veya tarih ara" />
       </div>
       ${searchHtml}
@@ -2398,6 +2525,41 @@ const globe={fs:false};
           <div class="bold">Yazdırılabilir / PDF Föyü</div>
           <div class="xs muted">Yanlışlar, yıldızlılar, süreler, kıyas &amp; ders föyleri</div>
         </div>
+        <div class="card hub-card" data-hview="hmgsSim">
+          <div class="hub-ico">📝</div>
+          <div class="bold">HMGS Deneme Simülatörü</div>
+          <div class="xs muted">120 soru / 150 dk • Optik form &amp; 70 baraj karnesi</div>
+        </div>
+        <div class="card hub-card" data-hview="radar">
+          <div class="hub-ico">🎯</div>
+          <div class="bold">Zayıf Halka Radarı</div>
+          <div class="xs muted">Hata türü analizi &amp; En Zayıf 3 Ders kurtarma testi</div>
+        </div>
+        <div class="card hub-card" data-hview="traps">
+          <div class="hub-ico">⚠️</div>
+          <div class="bold">Tuzak &amp; İstisna Avcısı</div>
+          <div class="xs muted">Not &amp; mevzuattan otomatik istisna, süre ve tuzak taraması</div>
+        </div>
+        <div class="card hub-card" data-hview="cloze">
+          <div class="hub-ico">🧩</div>
+          <div class="bold">Mevzuat Boşluk Doldurma</div>
+          <div class="xs muted">Kanun maddelerindeki süre &amp; kilit kavramları gizle-çöz</div>
+        </div>
+        <div class="card hub-card" data-hview="split">
+          <div class="hub-ico">📐</div>
+          <div class="bold">Bölünmüş Ekran (Split-View)</div>
+          <div class="xs muted">Sol: Not/Mevzuat • Sağ: Soru/Kart aynı anda çalış</div>
+        </div>
+        <div class="card hub-card" data-hview="podcast">
+          <div class="hub-ico">🎧</div>
+          <div class="bold">Podcast / Sesli Tekrar</div>
+          <div class="xs muted">Türkçe sesli oynatma • Hız ayarı &amp; uyku zamanlayıcısı</div>
+        </div>
+        <div class="card hub-card" data-hview="smartImport">
+          <div class="hub-ico">🧠</div>
+          <div class="bold">Akıllı Soru Ayrıştırıcı</div>
+          <div class="xs muted">Ham metinden A-B-C-D-E testlerini otomatik ayrıştır &amp; aktar</div>
+        </div>
         <div class="card hub-card" data-hview="exams">
           <div class="hub-ico">📊</div>
           <div class="bold">Deneme Takibi</div>
@@ -2426,6 +2588,1925 @@ const globe={fs:false};
       </div>`;
   }
 
+
+
+
+
+
+  // =========================================================================
+  // PAKET 4: AKILLI SORU AYRIŞTIRICI, 3D ATLAS HİKÂYE TURU & SW YÖNETİMİ
+  // =========================================================================
+
+  // --- AKILLI METİNDEN A-B-C-D-E SORU AYRIŞTIRICI ---
+  function parseRawQuestions(rawText) {
+    const warnings = [];
+    let text = String(rawText || "").replace(/\r\n/g, "\n").replace(/\r/g, "\n").trim();
+    if (!text) return { parsed:[], warnings:["Metin kutusu boş."] };
+
+    // Extract optional global answer key at the end: e.g. "Cevap Anahtarı: 1-C, 2-A, 3) D"
+    const keyMap = {};
+    const keyMatch = text.match(/(?:cevap\s*anahtar[ıi]|yan[ıi]t\s*anahtar[ıi])\s*[:\-]?\s*([\s\S]+)$/i);
+    if (keyMatch) {
+      const keyStr = keyMatch[1];
+      let km;
+      const reK = /(\d+)\s*[.\-):]?\s*([A-Ea-e])\b/g;
+      while ((km = reK.exec(keyStr)) !== null) {
+        keyMap[Number(km[1])] = km[2].toUpperCase().charCodeAt(0) - 65;
+      }
+      text = text.slice(0, keyMatch.index).trim();
+    }
+
+    // Split blocks by question number at start of line OR double newline before a new question
+    const lines = text.split("\n");
+    const blocks = [];
+    let cur = [];
+    const isNewQ = (ln, hasCurOpts) => {
+      if (/^(?:soru\s*)?\d+\s*[.)\-:]\s+\S/i.test(ln)) return true;
+      if (hasCurOpts && ln.trim() && !/^[A-Ea-e]\s*[.)\-:]/.test(ln) && !/^(?:doğru\s*)?(?:cevap|yanıt|açıklama|çözüm|not)\s*[:\-]/i.test(ln)) return true;
+      return false;
+    };
+    let curHasOpts = false;
+    for (const rawLn of lines) {
+      const ln = rawLn.trim();
+      if (!ln) {
+        if (curHasOpts && cur.length) { blocks.push(cur.join("\n")); cur = []; curHasOpts = false; }
+        continue;
+      }
+      if (cur.length && isNewQ(ln, curHasOpts)) {
+        blocks.push(cur.join("\n")); cur = [ln]; curHasOpts = false;
+      } else {
+        cur.push(ln);
+        if (/^[A-Ea-e]\s*[.)\-:]\s+/.test(ln) || /\bA\s*[.)]\s+.+\bB\s*[.)]\s+/.test(ln)) curHasOpts = true;
+      }
+    }
+    if (cur.length) blocks.push(cur.join("\n"));
+
+    const parsed = [];
+    blocks.forEach((blk, bIdx) => {
+      let qNum = bIdx + 1;
+      const numM = blk.match(/^(?:soru\s*)?(\d+)\s*[.)\-:]\s*/i);
+      if (numM) { qNum = Number(numM[1]); blk = blk.slice(numM[0].length).trim(); }
+
+      let exp = "";
+      const expM = blk.match(/(?:^|\n)\s*(?:açıklama|çözüm|not)\s*[:\-]\s*([\s\S]+)$/i);
+      if (expM) { exp = expM[1].trim(); blk = blk.slice(0, expM.index).trim(); }
+
+      let ans = null;
+      const ansM = blk.match(/(?:^|\n|\s)(?:doğru\s*)?(?:cevap|yanıt)\s*[:\-]?\s*([A-Ea-e])\b/i);
+      if (ansM) {
+        ans = ansM[1].toUpperCase().charCodeAt(0) - 65;
+        blk = blk.slice(0, ansM.index).trim();
+      } else {
+        const tailM = blk.match(/\(\s*([A-Ea-e])\s*\)\s*$/);
+        if (tailM) {
+          ans = tailM[1].toUpperCase().charCodeAt(0) - 65;
+          blk = blk.slice(0, tailM.index).trim();
+        }
+      }
+
+      // Locate options A) .. E)
+      const optRegex = /(?:^|\n|\s)([A-Ea-e])\s*[.)]\s+/g;
+      const matches = [];
+      let m;
+      while ((m = optRegex.exec(blk)) !== null) {
+        const letter = m[1].toUpperCase();
+        const code = letter.charCodeAt(0) - 65;
+        // Accept sequential options starting from A
+        if (matches.length === 0 && code !== 0) continue;
+        if (matches.length > 0 && code !== matches[matches.length - 1].code + 1) continue;
+        matches.push({ code, start: m.index, textStart: m.index + m[0].length });
+      }
+
+      if (matches.length < 2) {
+        warnings.push(`Blok #${bIdx+1} şıkları (A, B, C...) algılanamadı, atlandı.`);
+        return;
+      }
+
+      const qStem = blk.slice(0, matches[0].start).trim();
+      const opts = matches.map((mt, i) => {
+        const end = i + 1 < matches.length ? matches[i + 1].start : blk.length;
+        return blk.slice(mt.textStart, end).replace(/\s+/g, " ").trim();
+      });
+
+      if (ans === null && keyMap[qNum] != null) ans = keyMap[qNum];
+      if (ans === null || ans >= opts.length) {
+        ans = 0;
+        warnings.push(`Soru #${parsed.length+1} için doğru cevap metinde bulunamadı (varsayılan A seçildi, aşağıdan düzeltebilirsin).`);
+      }
+
+      if (qStem && opts.length >= 2) {
+        parsed.push({ q: qStem, opts, ans, exp });
+      }
+    });
+
+    return { parsed, warnings };
+  }
+
+  const SMART_IMPORT_SAMPLE = `1. İYUK uyarınca idare mahkemelerinde genel dava açma süresi yazılı bildirimin yapıldığı günü izleyen günden itibaren kaç gündür?
+A) 15 gün
+B) 30 gün
+C) 45 gün
+D) 60 gün
+E) 90 gün
+Cevap: D
+Açıklama: İYUK m.7'ye göre idare mahkemelerinde genel dava açma süresi 60, vergi mahkemelerinde 30 gündür.
+
+2. TBK'ya göre aşağıdakilerden hangisi hak düşürücü süre ile zamanaşımı arasındaki farklardan biridir?
+A) Zamanaşımı hâkim tarafından re'sen dikkate alınır
+B) Hak düşürücü süre durabilir ve kesilebilir
+C) Zamanaşımı bir def'idir, hak düşürücü süre ise itiraz niteliğindedir
+D) Hak düşürücü süre yalnızca sözleşmeyle uzatılabilir
+E) Zamanaşımı hakkın özünü ortadan kaldırır
+Cevap: C
+Açıklama: Zamanaşımı borçlu tarafından ileri sürülmedikçe hâkimce re'sen gözetilemez; hak düşürücü süre ise re'sen gözetilir.`;
+
+  function renderSmartImportView() {
+    const si = ui.smartImport;
+    const header = `
+      <div class="nav-back-bar">
+        <button class="nav-back-btn" data-hview="hub">← Ana Ekran</button>
+        <div class="nav-back-title">🧠 Akıllı Metinden Soru Ayrıştırıcı</div>
+      </div>`;
+
+    return `${header}
+      <div class="card mb-2">
+        <div class="bold sm mb-1">1️⃣ Hedef Dersi Seç &amp; Ham Test Metnini Yapıştır</div>
+        <div class="xs muted mb-2">PDF, Word veya web'den kopyaladığın <b>A) B) C) D) E)</b> şıklı soruları ve <b>Cevap: X</b> / <b>Cevap Anahtarı</b> satırlarını otomatik ayrıştırır.</div>
+        <div class="flex wrap gap-1 mb-2">
+          <select class="sel" id="siSubSel" style="flex:1;min-width:180px">
+            ${SUBJECTS.map(s => `<option value="${s.id}" ${s.id===si.subId?"selected":""}>${s.icon} ${esc(s.name)}</option>`).join("")}
+          </select>
+          <button class="btn btn-xs" id="btnSiSample">📋 Örnek Doldur</button>
+          <button class="btn btn-xs btn-err" id="btnSiClear">🗑️ Temizle</button>
+        </div>
+        <textarea class="ta" id="siRawInp" style="min-height:170px;font-size:.82rem" placeholder="Soruları buraya yapıştır...">${esc(si.raw)}</textarea>
+        <div class="flex gap-1 wrap mt-2">
+          <button class="btn btn-primary" id="btnSiParse">🔍 Önizle &amp; Ayrıştır</button>
+          ${si.parsed.length ? `<button class="btn btn-ok" id="btnSiCommit">✅ Seçili Derse Aktar (${si.parsed.length} Soru)</button>` : ""}
+        </div>
+      </div>
+
+      ${si.warnings.length ? `<div class="card mb-2" style="border-color:rgba(245,158,11,.5)"><div class="bold xs" style="color:var(--accent2)">⚠️ Uyarılar</div>${si.warnings.map(w => `<div class="xs muted mt-1">• ${esc(w)}</div>`).join("")}</div>` : ""}
+
+      ${si.parsed.length ? `
+        <div class="card">
+          <div class="flex between wrap gap-1 mb-2">
+            <div class="bold sm">2️⃣ Ayrıştırılan Sorular (${si.parsed.length})</div>
+            <button class="btn btn-xs btn-ok" id="btnSiCommit2">✅ Hepsini Kaydet</button>
+          </div>
+          ${si.parsed.map((q, idx) => `
+            <div class="si-preview-item">
+              <div class="flex between gap-1 mb-1">
+                <span class="badge b-acc">Soru #${idx+1}</span>
+                <div class="flex gap-1">
+                  <select class="sel" data-si-ans="${idx}" style="width:auto;padding:.2rem .45rem;font-size:.75rem">
+                    ${q.opts.map((_, oi) => `<option value="${oi}" ${oi===q.ans?"selected":""}>Doğru: ${String.fromCharCode(65+oi)}</option>`).join("")}
+                  </select>
+                  <button class="btn btn-xs btn-err" data-si-del="${idx}">Sil</button>
+                </div>
+              </div>
+              <div class="bold sm">${esc(q.q)}</div>
+              <div class="xs muted mt-1">${q.opts.map((o, oi) => `<div style="${oi===q.ans?"color:var(--ok);font-weight:700":""}">${String.fromCharCode(65+oi)}) ${esc(o)}</div>`).join("")}</div>
+              ${q.exp ? `<div class="xs mt-1" style="color:var(--accent)">💡 ${esc(q.exp)}</div>` : ""}
+            </div>`).join("")}
+        </div>` : ""}`;
+  }
+
+  // --- 3D ATLAS HİKÂYE TURU (GUIDED 3D GLOBE STORY TOUR) ---
+  const STORY_ROUTES = {
+    ottoman: {
+      name: "🏰 Osmanlı'nın Yükselişi & Dönüm Noktaları",
+      desc: "Söğüt'ten Bursa ve İstanbul'a, Mohaç'tan Çanakkale ve Ankara'ya uzanan tarihsel rota.",
+      stops: [
+        { year:1299, title:"Söğüt — Beyliğin Doğuşu", place:"Söğüt, Bilecik", lat:40.01, lon:30.18, text:"Osman Gazi'nin uç beyliği olarak temellerini attığı Söğüt, üç kıtaya yayılacak imparatorluğun ilk çekirdeğidir." },
+        { year:1326, title:"Bursa — İlk Büyük Başkent", place:"Bursa", lat:40.19, lon:29.06, text:"Orhan Gazi tarafından fethedilen Bursa, ilk Osmanlı darphanesi, medresesi ve külliyeleriyle devletin kurumsallaştığı ilk büyük başkent oldu." },
+        { year:1363, title:"Edirne — Rumeli'ye Açılan Kapı", place:"Edirne", lat:41.67, lon:26.55, text:"I. Murad döneminde başkent yapılan Edirne, Balkan fetihlerinin stratejik üssü hâline geldi." },
+        { year:1453, title:"İstanbul'un Fethi — Yeni Çağ", place:"İstanbul", lat:41.01, lon:28.97, text:"Fatih Sultan Mehmed'in İstanbul'u fethiyle Bizans sona erdi, Osmanlı bir dünya imparatorluğuna dönüştü." },
+        { year:1526, title:"Mohaç Meydan Muharebesi", place:"Mohaç, Macaristan", lat:45.99, lon:18.68, text:"Kanuni Sultan Süleyman komutasındaki ordu, Macar ordusunu iki saat içinde yenilgiye uğratarak Orta Avrupa hâkimiyetini kurdu." },
+        { year:1683, title:"II. Viyana Kuşatması", place:"Viyana, Avusturya", lat:48.20, lon:16.37, text:"Kuşatmanın başarısızlığı ve ardından gelen Kutsal İttifak savaşları, Osmanlı'nın Avrupa'da savunmaya geçişinin dönüm noktası oldu." },
+        { year:1915, title:"Çanakkale Destanı", place:"Gelibolu, Çanakkale", lat:40.15, lon:26.40, text:"İtilaf Devletleri'nin Boğazları geçme girişimi durduruldu; Mustafa Kemal'in askeri dehası tarihe damga vurdu." },
+        { year:1923, title:"Ankara — Cumhuriyetin İlanı", place:"Ankara", lat:39.93, lon:32.85, text:"TBMM'nin açıldığı ve Kurtuluş Savaşı'nın yönetildiği Ankara, yeni Türkiye Cumhuriyeti'nin başkenti ilan edildi." }
+      ]
+    },
+    middleEast: {
+      name: "🕌 Modern Ortadoğu & Kuzey Afrika",
+      desc: "Kahire'den Şam'a, Bağdat'tan Kudüs ve Cezayir'e modern Ortadoğu tarihinin kilit merkezleri.",
+      stops: [
+        { year:1798, title:"Napolyon'un Mısır Seferi", place:"Kahire, Mısır", lat:30.04, lon:31.23, text:"Fransız işgali ve ardından Kavalalı Mehmed Ali Paşa'nın reformları, modern Ortadoğu'da devletleşmenin ilk büyük kırılmasını yarattı." },
+        { year:1830, title:"Cezayir'in Fransız İşgali", place:"Cezayir", lat:36.75, lon:3.05, text:"Kuzey Afrika'da sömürgeciliğin başlangıcı oldu; 1962'ye dek sürecek uzun bağımsızlık mücadelesinin fitilini ateşledi." },
+        { year:1869, title:"Süveyş Kanalı'nın Açılışı", place:"Süveyş, Mısır", lat:30.58, lon:32.27, text:"Akdeniz ile Kızıldeniz'i birleştiren kanal, Mısır'ı küresel ticaretin ve İngiliz emperyal stratejisinin kalbine yerleştirdi." },
+        { year:1916, title:"Sykes–Picot & Hicaz Kırılması", place:"Şam, Suriye", lat:33.51, lon:36.29, text:"I. Dünya Savaşı sırasında yapılan gizli paylaşımlar, Levant ve Mezopotamya'da manda rejimlerinin sınırlarını çizdi." },
+        { year:1920, title:"Irak Mandası & Bağdat", place:"Bağdat, Irak", lat:33.31, lon:44.36, text:"İngiliz mandası altında kurulan Irak Krallığı, 20. yüzyıl boyunca petrol siyaseti ve bölgesel dengelerin merkezinde kaldı." },
+        { year:1948, title:"Filistin & Kudüs Düğümü", place:"Kudüs", lat:31.77, lon:35.21, text:"İngiliz mandasının sona ermesiyle patlak veren 1948 Savaşı, Ortadoğu'nun en uzun soluklu jeopolitik çatışmasını başlattı." }
+      ]
+    },
+    lawHistory: {
+      name: "⚖️ Hukuk & Medeniyet Tarihi",
+      desc: "Hammurabi'den Roma'ya, Magna Carta'dan AİHM Strazburg'a hukukun tarihsel yolculuğu.",
+      stops: [
+        { year:-1750, title:"Hammurabi Kanunları", place:"Babil, Irak", lat:32.54, lon:44.42, text:"Tarihin en kapsamlı yazılı hukuk metinlerinden biri olan Hammurabi Kanunları, suç ve ceza ilişkisinde yazılı kuralları belirginleştirdi." },
+        { year:-450, title:"On İki Levha Kanunları", place:"Roma, İtalya", lat:41.90, lon:12.49, text:"Patriciler ile plebler arasındaki mücadele sonucu yazıya geçirilen On İki Levha, modern Kıta Avrupası özel hukukunun temel taşıdır." },
+        { year:534, title:"Corpus Juris Civilis", place:"İstanbul (Konstantinopolis)", lat:41.01, lon:28.97, text:"İmparator Justinianus'un derlettiği Roma hukuku külliyatı, yüzyıllar boyunca Avrupa hukuk fakültelerinin ana kaynağı oldu." },
+        { year:1215, title:"Magna Carta Libertatum", place:"Runnymede / Londra, İngiltere", lat:51.44, lon:-0.56, text:"Kralın yetkilerini hukukla sınırlandıran Büyük Şart, anayasacılık ve kanuni hâkim güvencesinin ilk büyük adımı sayılır." },
+        { year:1789, title:"İnsan ve Yurttaş Hakları Bildirgesi", place:"Paris, Fransa", lat:48.85, lon:2.35, text:"Fransız Devrimi ile ilan edilen bildirge, kuvvetler ayrılığı, suçta kanunilik ve temel haklar fikrini evrenselleştirdi." },
+        { year:1959, title:"Avrupa İnsan Hakları Mahkemesi", place:"Strazburg, Fransa", lat:48.59, lon:7.77, text:"AİHS çerçevesinde bireysel başvuru hakkını hayata geçiren AİHM, ulusüstü insan hakları yargısının simgesi hâline geldi." }
+      ]
+    }
+  };
+
+  function getTourStops(routeId) {
+    if (routeId === "userTimeline") {
+      return (state.timeline || [])
+        .filter(e => Number.isFinite(Number(e.lat)) && Number.isFinite(Number(e.lon)))
+        .slice().sort((a, b) => (a.year || 0) - (b.year || 0))
+        .map(e => ({ year: e.year || "", title: e.title || "Olay", place: e.region || e.cat || "", lat: Number(e.lat), lon: Number(e.lon), text: e.desc || "" }));
+    }
+    return (STORY_ROUTES[routeId] || STORY_ROUTES.ottoman).stops;
+  }
+
+  // Simplified continental landmass polygons [lon, lat] for fast offline 3D globe rendering
+  const MINI_WORLD_POLYS = [
+    [[-10,36],[0,38],[10,44],[20,40],[28,41],[30,46],[40,47],[42,58],[28,60],[20,64],[10,60],[5,52],[-5,48],[-9,42]], // Europe
+    [[-17,15],[-12,28],[0,35],[10,37],[25,31],[33,31],[43,12],[51,11],[40,-10],[32,-26],[20,-35],[15,-22],[10,-4],[0,5],[-10,6]], // Africa
+    [[26,41],[36,37],[45,30],[58,22],[68,24],[77,8],[90,22],[104,2],[115,22],[122,38],[135,45],[142,54],[125,65],[90,70],[60,68],[45,55],[40,42],[35,36]], // Asia
+    [[-165,65],[-135,60],[-124,42],[-115,30],[-105,20],[-85,10],[-80,25],[-70,42],[-55,50],[-75,62],[-105,68]], // N. America
+    [[-80,10],[-62,10],[-50,0],[-35,-8],[-42,-23],[-58,-38],[-68,-54],[-75,-42],[-72,-18],[-81,-4]], // S. America
+    [[114,-22],[128,-14],[142,-12],[153,-26],[147,-38],[130,-32],[115,-34]] // Australia
+  ];
+
+  const _sg = { lat:40, lon:29, tLat:40, tLon:29, zoom:1, raf:null, drag:false, lx:0, ly:0 };
+
+  function stopStoryAuto() {
+    if (ui.storyTour && ui.storyTour.timer) { clearInterval(ui.storyTour.timer); ui.storyTour.timer = null; }
+    if (ui.storyTour) ui.storyTour.playing = false;
+  }
+
+  function flyToTourStop(idx) {
+    const stops = getTourStops(ui.storyTour.routeId);
+    if (!stops.length) return;
+    ui.storyTour.idx = Math.max(0, Math.min(idx, stops.length - 1));
+    const st = stops[ui.storyTour.idx];
+    _sg.tLat = st.lat;
+    _sg.tLon = st.lon;
+  }
+
+  function initStoryGlobe() {
+    const cv = document.getElementById("storyGlobeCanvas");
+    if (!cv) return;
+    const stops = getTourStops(ui.storyTour.routeId);
+    if (stops.length) {
+      const cur = stops[Math.min(ui.storyTour.idx, stops.length - 1)];
+      _sg.tLat = cur.lat; _sg.tLon = cur.lon;
+    }
+
+    if (!cv.dataset.bound) {
+      cv.dataset.bound = "1";
+      cv.addEventListener("pointerdown", e => { _sg.drag = true; _sg.lx = e.clientX; _sg.ly = e.clientY; cv.setPointerCapture(e.pointerId); });
+      cv.addEventListener("pointermove", e => {
+        if (!_sg.drag) return;
+        const dx = e.clientX - _sg.lx, dy = e.clientY - _sg.ly;
+        _sg.lx = e.clientX; _sg.ly = e.clientY;
+        _sg.lon -= dx * 0.45 / _sg.zoom; _sg.tLon = _sg.lon;
+        _sg.lat = Math.max(-80, Math.min(80, _sg.lat + dy * 0.45 / _sg.zoom)); _sg.tLat = _sg.lat;
+      });
+      const up = () => { _sg.drag = false; };
+      cv.addEventListener("pointerup", up); cv.addEventListener("pointercancel", up);
+    }
+
+    if (_sg.raf) cancelAnimationFrame(_sg.raf);
+    const drawFrame = () => {
+      const c = document.getElementById("storyGlobeCanvas");
+      if (!c || ui.mainTab !== "tarih" || ui.tarihSub !== "storyTour") { _sg.raf = null; return; }
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      const cw = c.clientWidth || 320, ch = c.clientHeight || 320;
+      if (c.width !== Math.round(cw * dpr) || c.height !== Math.round(ch * dpr)) {
+        c.width = Math.round(cw * dpr); c.height = Math.round(ch * dpr);
+      }
+      const ctx = c.getContext("2d");
+      ctx.save(); ctx.scale(dpr, dpr);
+      ctx.clearRect(0, 0, cw, ch);
+
+      // Smooth camera flight
+      if (!_sg.drag) {
+        _sg.lat += (_sg.tLat - _sg.lat) * 0.085;
+        let dLon = _sg.tLon - _sg.lon;
+        if (dLon > 180) dLon -= 360;
+        if (dLon < -180) dLon += 360;
+        _sg.lon += dLon * 0.085;
+      }
+
+      const cx = cw / 2, cy = ch / 2;
+      const R = Math.min(cw, ch) * 0.42 * _sg.zoom;
+      const rad = Math.PI / 180;
+      const phi0 = _sg.lat * rad, lam0 = _sg.lon * rad;
+
+      const proj = (lat, lon) => {
+        const phi = lat * rad, lam = lon * rad;
+        const cosC = Math.sin(phi0) * Math.sin(phi) + Math.cos(phi0) * Math.cos(phi) * Math.cos(lam - lam0);
+        const x = cx + R * Math.cos(phi) * Math.sin(lam - lam0);
+        const y = cy - R * (Math.cos(phi0) * Math.sin(phi) - Math.sin(phi0) * Math.cos(phi) * Math.cos(lam - lam0));
+        return { x, y, vis: cosC >= 0 };
+      };
+
+      // Ocean sphere
+      const grad = ctx.createRadialGradient(cx - R * 0.3, cy - R * 0.3, R * 0.1, cx, cy, R);
+      grad.addColorStop(0, "#1d4ed8");
+      grad.addColorStop(0.55, "#0f2952");
+      grad.addColorStop(1, "#07142b");
+      ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2);
+      ctx.fillStyle = grad; ctx.fill();
+      ctx.strokeStyle = "rgba(56,189,248,.45)"; ctx.lineWidth = 1.5; ctx.stroke();
+
+      ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.clip();
+
+      // Graticule
+      ctx.strokeStyle = "rgba(148,163,184,.13)"; ctx.lineWidth = 0.8;
+      for (let lat = -60; lat <= 60; lat += 30) {
+        ctx.beginPath(); let first = true;
+        for (let lon = -180; lon <= 180; lon += 6) {
+          const p = proj(lat, lon);
+          if (p.vis) { if (first) { ctx.moveTo(p.x, p.y); first = false; } else ctx.lineTo(p.x, p.y); } else first = true;
+        }
+        ctx.stroke();
+      }
+      for (let lon = -180; lon < 180; lon += 30) {
+        ctx.beginPath(); let first = true;
+        for (let lat = -84; lat <= 84; lat += 6) {
+          const p = proj(lat, lon);
+          if (p.vis) { if (first) { ctx.moveTo(p.x, p.y); first = false; } else ctx.lineTo(p.x, p.y); } else first = true;
+        }
+        ctx.stroke();
+      }
+
+      // Continents
+      ctx.fillStyle = "rgba(34,197,94,.26)";
+      ctx.strokeStyle = "rgba(74,222,128,.55)";
+      ctx.lineWidth = 1.1;
+      MINI_WORLD_POLYS.forEach(poly => {
+        ctx.beginPath(); let started = false;
+        poly.forEach(([lo, la]) => {
+          const p = proj(la, lo);
+          if (!started) { ctx.moveTo(p.x, p.y); started = true; } else ctx.lineTo(p.x, p.y);
+        });
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+      });
+
+      // Tour path arcs
+      const tStops = getTourStops(ui.storyTour.routeId);
+      const curIdx = Math.min(ui.storyTour.idx, Math.max(0, tStops.length - 1));
+      if (tStops.length > 1) {
+        ctx.setLineDash([5, 4]);
+        for (let i = 0; i < tStops.length - 1; i++) {
+          const a = tStops[i], b = tStops[i + 1];
+          ctx.beginPath(); let first = true;
+          for (let s = 0; s <= 16; s++) {
+            const f = s / 16;
+            const p = proj(a.lat + (b.lat - a.lat) * f, a.lon + (b.lon - a.lon) * f);
+            if (p.vis) { if (first) { ctx.moveTo(p.x, p.y); first = false; } else ctx.lineTo(p.x, p.y); } else first = true;
+          }
+          ctx.strokeStyle = i < curIdx ? "rgba(250,204,21,.9)" : "rgba(56,189,248,.4)";
+          ctx.lineWidth = i < curIdx ? 2.2 : 1.3;
+          ctx.stroke();
+        }
+        ctx.setLineDash([]);
+      }
+
+      // Pins
+      const pulse = (Math.sin(Date.now() / 280) + 1) / 2;
+      tStops.forEach((st, i) => {
+        const p = proj(st.lat, st.lon);
+        if (!p.vis) return;
+        const isCur = i === curIdx;
+        if (isCur) {
+          ctx.beginPath(); ctx.arc(p.x, p.y, 7 + pulse * 8, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(245,158,11,${0.38 - pulse * 0.28})`; ctx.fill();
+        }
+        ctx.beginPath(); ctx.arc(p.x, p.y, isCur ? 6 : 4, 0, Math.PI * 2);
+        ctx.fillStyle = isCur ? "#f59e0b" : (i < curIdx ? "#4ade80" : "#38bdf8");
+        ctx.fill();
+        ctx.strokeStyle = "#fff"; ctx.lineWidth = isCur ? 2 : 1; ctx.stroke();
+
+        if (isCur || _sg.zoom >= 1.35) {
+          ctx.font = (isCur ? "700 12px " : "600 10px ") + "sans-serif";
+          ctx.fillStyle = "#fff";
+          ctx.fillText(String(st.place || st.title).slice(0, 22), p.x + 9, p.y + 4);
+        }
+      });
+
+      ctx.restore();
+      ctx.restore();
+      _sg.raf = requestAnimationFrame(drawFrame);
+    };
+    _sg.raf = requestAnimationFrame(drawFrame);
+  }
+
+  function renderStoryTourView() {
+    const st = ui.storyTour;
+    const stops = getTourStops(st.routeId);
+    if (st.idx >= stops.length) st.idx = 0;
+    const cur = stops[st.idx];
+    const userCnt = getTourStops("userTimeline").length;
+
+    return `
+      ${renderBackBar("Tarih & Atlas", 'id="btnTourBack"', "🌍 3D Atlas Hikâye Turu")}
+      <div class="card mb-2">
+        <div class="flex wrap gap-1">
+          <select class="sel" id="tourRouteSel" style="flex:1;min-width:200px">
+            ${Object.entries(STORY_ROUTES).map(([k, r]) => `<option value="${k}" ${st.routeId===k?"selected":""}>${esc(r.name)} (${r.stops.length} durak)</option>`).join("")}
+            <option value="userTimeline" ${st.routeId==="userTimeline"?"selected":""}>📍 Kendi Kronoloji Olaylarım (${userCnt} durak)</option>
+          </select>
+          <button class="btn btn-xs" id="btnTourZoomIn">＋</button>
+          <button class="btn btn-xs" id="btnTourZoomOut">−</button>
+          <button class="btn btn-xs btn-amber" data-tsub="timeAtlas">🗺️ Tam Zaman Atlası</button>
+        </div>
+      </div>
+
+      <div class="tour-globe-box mb-2">
+        <canvas id="storyGlobeCanvas"></canvas>
+        <div class="tour-hud">
+          <span class="tour-pill">${cur ? `📍 ${st.idx+1}/${stops.length} · ${esc(cur.place || "Durak")}` : "Durak yok"}</span>
+          <span class="tour-pill">👆 Döndürmek için sürükle</span>
+        </div>
+      </div>
+
+      ${cur ? `
+        <div class="rank-banner mb-2">
+          <div class="flex between wrap gap-1 mb-1">
+            <span class="badge b-warn">📅 ${esc(String(cur.year))}</span>
+            <span class="badge b-acc">${esc(cur.place)}</span>
+          </div>
+          <div class="bold" style="font-size:1.1rem">${esc(cur.title)}</div>
+          <div class="sm mt-1" style="line-height:1.6">${esc(cur.text)}</div>
+          <div class="flex wrap gap-1 mt-3 between">
+            <div class="flex gap-1">
+              <button class="btn btn-xs" id="btnTourPrev" ${st.idx===0?"disabled":""}>◀ Önceki</button>
+              <button class="btn btn-xs btn-primary" id="btnTourNext" ${st.idx+1>=stops.length?"disabled":""}>Sonraki ▶</button>
+            </div>
+            <div class="flex gap-1">
+              <button class="btn btn-xs ${st.playing?"btn-err":"btn-ok"}" id="btnTourAuto">${st.playing?"⏸️ Turu Durdur":"▶️ Otomatik Tur"}</button>
+              <button class="btn btn-xs" id="btnTourSpeak">🔊 Anlat</button>
+            </div>
+          </div>
+        </div>
+        <div class="pills">
+          ${stops.map((s, i) => `<button class="pill ${i===st.idx?"active":""}" data-tour-jump="${i}">${esc(String(s.year))} · ${esc(s.place||s.title).slice(0,14)}</button>`).join("")}
+        </div>
+      ` : `<div class="card muted sm">Bu rotada koordinatlı olay bulunamadı.</div>`}`;
+  }
+
+  // =========================================================================
+  // PAKET 3: GÜNLÜK MİKRO HEDEFLER & SERİ DONDURMA, EŞLEŞTİRME, TUZAK OYUNU
+  // =========================================================================
+  function getIsoWeekKey(d = new Date()) {
+    const dt = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+    const dayNum = dt.getUTCDay() || 7;
+    dt.setUTCDate(dt.getUTCDate() + 4 - dayNum);
+    const yearStart = new Date(Date.UTC(dt.getUTCFullYear(), 0, 1));
+    const weekNo = Math.ceil((((dt - yearStart) / 86400000) + 1) / 7);
+    return dt.getUTCFullYear() + "-W" + String(weekNo).padStart(2, "0");
+  }
+
+  function prevDayKey(dk) {
+    const dt = new Date(dk + "T12:00:00");
+    dt.setDate(dt.getDate() - 1);
+    return dt.toLocaleDateString("sv-SE");
+  }
+
+  function ensureMicroState() {
+    if (!state.micro) state.micro = { goals:{ q:20, c:10, p:1 }, days:{}, streak:0, lastActiveDay:"", frozenDays:[], freezeWeek:"" };
+    const m = state.micro;
+    if (!m.goals) m.goals = { q:20, c:10, p:1 };
+    if (!m.days) m.days = {};
+    if (!Array.isArray(m.frozenDays)) m.frozenDays = [];
+    const today = dayKey();
+    if (!m.days[today]) m.days[today] = { q:0, c:0, p:0 };
+    // Recalculate active streak cleanly
+    let s = 0;
+    let cursor = today;
+    const isActive = (dk) => {
+      const rec = m.days[dk];
+      const studied = (rec && (rec.q > 0 || rec.c > 0 || rec.p > 0)) || (state.daily && state.daily[dk] > 0);
+      return studied || m.frozenDays.includes(dk);
+    };
+    if (!isActive(cursor)) cursor = prevDayKey(cursor);
+    while (isActive(cursor) && s < 3650) {
+      s++;
+      cursor = prevDayKey(cursor);
+    }
+    m.streak = s;
+    return m;
+  }
+
+  function recordMicro(type, n = 1) {
+    const m = ensureMicroState();
+    const today = dayKey();
+    if (!m.days[today]) m.days[today] = { q:0, c:0, p:0 };
+    m.days[today][type] = (m.days[today][type] || 0) + n;
+    m.lastActiveDay = today;
+    ensureMicroState();
+  }
+
+  function freezeStreakToday() {
+    const m = ensureMicroState();
+    const wk = getIsoWeekKey();
+    const today = dayKey();
+    if (m.freezeWeek === wk) { toast("Bu haftaki seri dondurma hakkını zaten kullandın (Pazartesi yenilenir)."); return; }
+    if (!m.frozenDays.includes(today)) m.frozenDays.push(today);
+    m.freezeWeek = wk;
+    ensureMicroState();
+    saveState();
+    toast("❄️ Seri donduruldu! Bugün yoğun olsan bile serin korunacak.");
+    renderAll();
+  }
+
+  function renderMicroGoalsCard() {
+    const m = ensureMicroState();
+    const today = dayKey();
+    const td = m.days[today] || { q:0, c:0, p:0 };
+    const g = m.goals;
+    const pq = Math.min(100, Math.round((td.q / Math.max(1, g.q)) * 100));
+    const pc = Math.min(100, Math.round((td.c / Math.max(1, g.c)) * 100));
+    const pp = Math.min(100, Math.round((td.p / Math.max(1, g.p)) * 100));
+    const wk = getIsoWeekKey();
+    const canFreeze = m.freezeWeek !== wk;
+    const isFrozen = m.frozenDays.includes(today);
+    return `
+      <div class="micro-card">
+        <div class="flex between wrap gap-1 mb-2">
+          <div class="bold sm">🎯 Günlük Mikro Hedefler</div>
+          <div class="flex gap-1 wrap">
+            <span class="badge b-warn">🔥 ${m.streak} Gün Seri</span>
+            <button class="btn btn-xs ${isFrozen?"btn-primary":""}" id="btnFreezeStreak" ${(!canFreeze && !isFrozen)?"disabled":""} title="Haftada 1 kez seri koruma hakkı">${isFrozen ? "❄️ Bugün Korunuyor" : (canFreeze ? "❄️ Seri Dondur (1 Hak)" : "❄️ Hak Kullanıldı")}</button>
+          </div>
+        </div>
+        <div class="grid-3">
+          <div>
+            <div class="flex between xs mb-1"><span>❓ Soru</span><b>${td.q}/${g.q}</b></div>
+            <div class="prog"><div style="width:${pq}%"></div></div>
+          </div>
+          <div>
+            <div class="flex between xs mb-1"><span>🃏 Kart</span><b>${td.c}/${g.c}</b></div>
+            <div class="prog"><div style="width:${pc}%"></div></div>
+          </div>
+          <div>
+            <div class="flex between xs mb-1"><span>⚡ Cep Tekrarı</span><b>${td.p}/${g.p}</b></div>
+            <div class="prog"><div style="width:${pp}%"></div></div>
+          </div>
+        </div>
+      </div>`;
+  }
+
+  // --- EŞLEŞTİRME OYUNU (YETKİLİ / GÖREVLİ MAHKEME & KANUNİ SÜRELER) ---
+  const COURT_MATCH_POOL = [
+    ["Boşanma, velayet ve nafaka davaları", "Aile Mahkemesi"],
+    ["Kira ilişkisinden doğan tahliye ve tespit davaları", "Sulh Hukuk Mahkemesi"],
+    ["Kat Mülkiyeti Kanunu'ndan doğan uyuşmazlıklar", "Sulh Hukuk Mahkemesi"],
+    ["Ortaklığın giderilmesi (İzale-i şüyu) davası", "Sulh Hukuk Mahkemesi"],
+    ["Terekenin tespiti ve mirasçılık belgesi (Veraset)", "Sulh Hukuk Mahkemesi"],
+    ["İflas davası ve konkordato talebi", "Asliye Ticaret Mahkemesi"],
+    ["Mutlak ticari davalar (TTK m.4)", "Asliye Ticaret Mahkemesi"],
+    ["İşçi–işveren arası kıdem ve ihbar tazminatı", "İş Mahkemesi"],
+    ["Tüketici işleminin parasal sınır üstü davası", "Tüketici Mahkemesi"],
+    ["İdari işlemin iptali ve tam yargı davası", "İdare Mahkemesi"],
+    ["Vergi tarhiyatı ve vergi cezasına karşı dava", "Vergi Mahkemesi"],
+    ["Ağırlaştırılmış müebbet ve 10 yıldan fazla hapis", "Ağır Ceza Mahkemesi"],
+    ["Bakanlar Kurulu / Cumhurbaşkanı kararname iptali", "Anayasa Mahkemesi"],
+    ["Bireysel başvuru (Temel hak ihlali)", "Anayasa Mahkemesi"],
+    ["Adli ve idari yargı arası görev uyuşmazlığı", "Uyuşmazlık Mahkemesi"],
+    ["İcra memurunun işlemini şikâyet", "İcra Hukuk Mahkemesi"],
+    ["İtirazın kaldırılması talebi (İİK m.68)", "İcra Hukuk Mahkemesi"],
+    ["İtirazın iptali ve menfi tespit davası", "Genel Mahkeme (Asliye Hukuk/Ticaret)"],
+    ["Özel hukukta kural olarak genel görevli mahkeme", "Asliye Hukuk Mahkemesi"],
+    ["Marka, patent ve telif hakkı uyuşmazlıkları", "Fikri ve Sınai Haklar Mahkemesi"],
+    ["Cumhurbaşkanlığı kararnamesi dışındaki genel yönetmelik iptali", "Danıştay"],
+    ["Kambiyo senetlerine özgü takipte imzaya itiraz", "İcra Hukuk Mahkemesi"]
+  ];
+
+  function startMatchGame(mode) {
+    const mg = ui.matchGame;
+    mg.mode = mode || mg.mode || "court";
+    let pool = [];
+    if (mg.mode === "court" || mg.mode === "mix") {
+      pool.push(...COURT_MATCH_POOL.map(([l, r]) => ({ l, r, tag:"⚖️ Mahkeme" })));
+    }
+    if (mg.mode === "dl" || mg.mode === "mix") {
+      (state.deadlines || []).forEach(dl => {
+        if (dl.title && dl.duration) pool.push({ l:`${dl.branch}: ${dl.title}`, r:dl.duration, tag:"⏱️ Süre" });
+      });
+    }
+    // Ensure unique right-side values so matching is unambiguous!
+    const shuffled = pool.sort(() => Math.random() - 0.5);
+    const chosen = [];
+    const usedR = new Set();
+    for (const p of shuffled) {
+      if (chosen.length >= 6) break;
+      if (usedR.has(p.r)) continue;
+      usedR.add(p.r);
+      chosen.push({ id: chosen.length, l:p.l, r:p.r, tag:p.tag });
+    }
+    if (chosen.length < 3) { toast("Eşleştirme için yeterli benzersiz kayıt yok."); return; }
+    mg.active = true;
+    mg.pairs = chosen;
+    mg.left = [...chosen].sort(() => Math.random() - 0.5);
+    mg.right = [...chosen].sort(() => Math.random() - 0.5);
+    mg.selLeft = null;
+    mg.matched = {};
+    mg.wrongPair = null;
+    mg.score = 0;
+    mg.mistakes = 0;
+    mg.done = false;
+    renderAll();
+  }
+
+  function tryMatchPair(leftId, rightId) {
+    const mg = ui.matchGame;
+    if (!mg.active || mg.done || mg.matched[leftId]) return;
+    if (leftId === rightId) {
+      mg.matched[leftId] = true;
+      mg.selLeft = null;
+      mg.wrongPair = null;
+      mg.score += 10;
+      beep(880, 0.14);
+      logStudy();
+      recordMicro("c", 1);
+      if (Object.keys(mg.matched).length >= mg.pairs.length) {
+        mg.done = true;
+        beep(1046, 0.25);
+        saveState();
+      }
+      renderAll();
+    } else {
+      mg.mistakes++;
+      mg.wrongPair = `${leftId}:${rightId}`;
+      beep(260, 0.2);
+      renderAll();
+      setTimeout(() => {
+        if (ui.matchGame.wrongPair === `${leftId}:${rightId}`) {
+          ui.matchGame.wrongPair = null;
+          ui.matchGame.selLeft = null;
+          renderAll();
+        }
+      }, 450);
+    }
+  }
+
+  function renderMatchGame() {
+    const mg = ui.matchGame;
+    const modeBar = `
+      <div class="card mb-2">
+        <div class="bold sm mb-1">🔗 Yetkili Mahkeme &amp; Süre Eşleştirme</div>
+        <div class="xs muted mb-2">Soldaki hukuki işleme dokun (veya sürükle), sağdaki doğru mahkeme / süre ile eşleştir.</div>
+        <div class="grid-3 gap-1">
+          <button class="btn btn-xs ${mg.mode==="court"?"btn-primary":""}" data-match-mode="court">⚖️ Mahkeme</button>
+          <button class="btn btn-xs ${mg.mode==="dl"?"btn-primary":""}" data-match-mode="dl">⏱️ Süreler</button>
+          <button class="btn btn-xs ${mg.mode==="mix"?"btn-primary":""}" data-match-mode="mix">🔀 Karma</button>
+        </div>
+      </div>`;
+
+    if (!mg.active) {
+      return `${modeBar}<div class="card" style="text-align:center;padding:1.2rem">
+        <button class="btn btn-primary" id="btnStartMatch">🚀 Eşleştirme Turunu Başlat (6 Çift)</button>
+      </div>`;
+    }
+
+    if (mg.done) {
+      return `${modeBar}
+        <div class="card" style="text-align:center;padding:1.3rem">
+          <div style="font-size:2.4rem">🎉🔗</div>
+          <div class="bold mt-1" style="font-size:1.18rem">Tüm Çiftler Eşleştirildi!</div>
+          <div class="sm muted mt-1">Puan: <b>${mg.score}</b> • Hata: <b>${mg.mistakes}</b></div>
+          <button class="btn btn-primary mt-3" id="btnStartMatch">🔄 Yeni Tur Başlat</button>
+        </div>`;
+    }
+
+    const doneCnt = Object.keys(mg.matched).length;
+    return `${modeBar}
+      <div class="flex between wrap gap-1 mb-2">
+        <span class="badge b-ok">Eşleşen: ${doneCnt}/${mg.pairs.length}</span>
+        <div class="flex gap-1">
+          <span class="badge b-acc">Puan: ${mg.score}</span>
+          <span class="badge b-err">Hata: ${mg.mistakes}</span>
+          <button class="btn btn-xs" id="btnStartMatch">🔀 Yenile</button>
+        </div>
+      </div>
+      <div class="match-grid">
+        <div class="match-col">
+          ${mg.left.map(it => {
+            const isOk = !!mg.matched[it.id];
+            const isSel = mg.selLeft === it.id;
+            const isErr = mg.wrongPair && mg.wrongPair.startsWith(it.id + ":");
+            return `<button class="match-card ${isOk?"ok":""} ${isSel?"sel":""} ${isErr?"err":""}" draggable="${!isOk}" data-match-left="${it.id}">${esc(it.l)}</button>`;
+          }).join("")}
+        </div>
+        <div class="match-col">
+          ${mg.right.map(it => {
+            const isOk = !!mg.matched[it.id];
+            const isErr = mg.wrongPair && mg.wrongPair.endsWith(":" + it.id);
+            return `<button class="match-card ${isOk?"ok":""} ${isErr?"err":""}" data-match-right="${it.id}">${esc(it.r)}</button>`;
+          }).join("")}
+        </div>
+      </div>`;
+  }
+
+  // Drag & Drop support for Match Game
+  let _dragLeftId = null;
+  document.getElementById("appRoot").addEventListener("dragstart", e => {
+    const el = e.target.closest("[data-match-left]");
+    if (el) { _dragLeftId = Number(el.dataset.matchLeft); e.dataTransfer.setData("text/plain", String(_dragLeftId)); }
+  });
+  document.getElementById("appRoot").addEventListener("dragover", e => {
+    const el = e.target.closest("[data-match-right]");
+    if (el && _dragLeftId !== null) { e.preventDefault(); el.classList.add("drag-over"); }
+  });
+  document.getElementById("appRoot").addEventListener("dragleave", e => {
+    const el = e.target.closest("[data-match-right]");
+    if (el) el.classList.remove("drag-over");
+  });
+  document.getElementById("appRoot").addEventListener("drop", e => {
+    const el = e.target.closest("[data-match-right]");
+    if (el && _dragLeftId !== null) {
+      e.preventDefault();
+      el.classList.remove("drag-over");
+      const rid = Number(el.dataset.matchRight);
+      const lid = _dragLeftId;
+      _dragLeftId = null;
+      tryMatchPair(lid, rid);
+    }
+  });
+
+  // --- DOĞRU MU / TUZAK MI? (15 SANİYE REFLEKS OYUNU) ---
+  const TRAP_STATEMENTS = [
+    { sub:"HMK", s:"HMK'ya göre kesin sürelerin kaçırılması hâlinde hâkim haklı sebep varsa süreyi uzatabilir.", ok:false, exp:"TUZAK! Kesin süreler kural olarak uzatılamaz ve kısaltılamaz; ancak kanunda açıkça öngörülen hâllerde eski hâle getirme istenebilir." },
+    { sub:"İYUK", s:"İdari yargıda genel dava açma süresi, yazılı bildirimin yapıldığı günü izleyen günden itibaren 60 gündür.", ok:true, exp:"DOĞRU! İYUK m.7 uyarınca idare mahkemelerinde genel dava açma süresi 60 gündür." },
+    { sub:"İYUK", s:"Vergi mahkemelerinde ödeme emrine karşı dava açma süresi 30 gündür.", ok:false, exp:"TUZAK! Vergi mahkemelerinde genel dava açma süresi 30 gün olsa da ödeme emrine karşı süre 15 gündür (6183 s.K. m.58)." },
+    { sub:"CMK", s:"7499 sayılı Kanun değişikliğiyle CMK'da itiraz, istinaf ve temyiz süreleri 2 hafta olarak yeknesaklaştırılmıştır.", ok:true, exp:"DOĞRU! Eski 7 gün / 15 gün ayrımı kaldırılarak 2 hafta olarak düzenlenmiştir." },
+    { sub:"İcra-İflas", s:"Genel haciz yoluyla takipte ödeme emrine itiraz süresi tebliğden itibaren 5 gündür.", ok:false, exp:"TUZAK! Genel haciz yolunda itiraz süresi 7 gündür; 5 gün kambiyo senetlerine özgü haciz yolundadır." },
+    { sub:"Borçlar", s:"Zamanaşımı def'ini hâkim yargılamanın her aşamasında re'sen dikkate almak zorundadır.", ok:false, exp:"TUZAK! Zamanaşımı bir def'idir, borçlu ileri sürmedikçe hâkim re'sen gözetemez. (Hak düşürücü süre re'sen gözetilir.)" },
+    { sub:"Borçlar", s:"Kefalet sözleşmesinin geçerli olabilmesi için yazılı şekil ve kefilin sorumlu olacağı azami miktar ile tarihin el yazısıyla belirtilmesi şarttır.", ok:true, exp:"DOĞRU! TBK m.583 gereği nitelikli yazılı şekil şarttır." },
+    { sub:"Medeni", s:"Ayırt etme gücünden sürekli yoksun olan kişinin yaptığı hukuki işlemler nispi butlanla sakattır.", ok:false, exp:"TUZAK! Tam ehliyetsizin işlemleri nispi butlan değil, kesin hükümsüzdür (mutlak butlan)." },
+    { sub:"Medeni", s:"Gaiplik kararı verilebilmesi için ölüm tehlikesi içinde kaybolma hâlinde en az 1 yıl geçmiş olmalıdır.", ok:true, exp:"DOĞRU! Ölüm tehlikesinde 1 yıl, uzun süreden beri haber alınamama hâlinde 5 yıl gerekir." },
+    { sub:"Anayasa", s:"Cumhurbaşkanlığı kararnameleri ile temel haklar, kişi hakları ve ödevleri düzenlenebilir.", ok:false, exp:"TUZAK! Kişi hakları ve siyasi haklar olağan dönem CBK'sı ile düzenlenemez; yalnızca sosyal ve ekonomik haklar düzenlenebilir." },
+    { sub:"Anayasa", s:"Anayasa Mahkemesi'ne bireysel başvuruda bulunabilmek için olağan kanun yollarının tüketilmiş olması şarttır.", ok:true, exp:"DOĞRU! Bireysel başvuru ikincil (tali) nitelikte bir hak arama yoludur." },
+    { sub:"Ceza", s:"Ceza hukukunda sanığın lehine olsa bile kıyas yapılması kesinlikle yasaktır.", ok:true, exp:"DOĞRU! TCK m.2/3 uyarınca suç ve ceza içeren hükümlerin uygulanmasında kıyas yapılamaz." },
+    { sub:"Ceza", s:"Meşru savunmada sınırın mazur görülebilecek bir heyecan, korku veya telaştan ileri gelmesi hâlinde faile ceza indirimi uygulanır.", ok:false, exp:"TUZAK! TCK m.27/2 gereği ceza indirimi değil, faile HİÇ CEZA VERİLMEZ." },
+    { sub:"Ticaret", s:"Anonim şirketlerde esas sözleşme değişikliği için genel kurulda kural olarak sermayenin yarısının temsil edilmesi gerekir.", ok:true, exp:"DOĞRU! TTK m.421/1 uyarınca ilk toplantıda şirket sermayesinin en az yarısının temsil edilmesi aranır." },
+    { sub:"Ticaret", s:"Çeklerde vade kaydı konulmuşsa çek tamamen geçersiz sayılır.", ok:false, exp:"TUZAK! Çek görüldüğünde ödenir; üzerine yazılan vade kaydı çeki geçersiz kılmaz, sadece yazılmamış sayılır." },
+    { sub:"İş Hukuku", s:"Belirli süreli iş sözleşmesiyle çalışan işçi, sözleşme süresinin kendiliğinden sona ermesi hâlinde kıdem tazminatına hak kazanır.", ok:false, exp:"TUZAK! Belirli süreli sözleşmenin süre bitimiyle kendiliğinden sona ermesi kıdem tazminatı hakkı doğurmaz." },
+    { sub:"İş Hukuku", s:"İşe iade davası açmadan önce arabulucuya başvuru zorunludur ve fesih bildiriminden itibaren 1 ay içinde yapılmalıdır.", ok:true, exp:"DOĞRU! 7036 s.K. gereği 1 ay içinde arabulucuya başvuru dava şartıdır." },
+    { sub:"HMK", s:"Yetkisizlik kararının kesinleşmesinden itibaren 2 hafta içinde kararı veren mahkemeye başvurarak dosyanın yetkili mahkemeye gönderilmesi talep edilmelidir.", ok:true, exp:"DOĞRU! HMK m.20 gereği 2 haftalık kesin süre içinde başvurulmazsa dava açılmamış sayılır." },
+    { sub:"İdare", s:"Yetki tecavüzü (ağır ve bariz yetkisizlik) hâlinde idari işlem sadece iptal edilebilirlik yaptırımına tabidir.", ok:false, exp:"TUZAK! Ağır ve bariz yetki tecavüzü (fonksiyon gaspı / yetki gaspı) yokluk yaptırımına tabidir." },
+    { sub:"Avukatlık", s:"Avukatın çekişmeli hakları edinme (dava konusu malı satın alma) yasağı, dava sonuçlandıktan sonra da 1 yıl boyunca devam eder.", ok:true, exp:"DOĞRU! Avukatlık Kanunu m.47 uyarınca hüküm kesinleştikten sonra 1 yıl daha devam eder." },
+    { sub:"MÖHUK", s:"Yabancı mahkeme kararının Türkiye'de cebri icra kabiliyeti kazanması için sadece tanıma kararı yeterlidir.", ok:false, exp:"TUZAK! İcra kabiliyeti için tanıma yetmez, TENFİZ kararı gerekir." },
+    { sub:"Vergi", s:"Vergi Usul Kanunu'na göre tarh zamanaşımı süresi vergiyi doğuran olayın meydana geldiği yılı takip eden yılın başından itibaren 5 yıldır.", ok:true, exp:"DOĞRU! VUK m.114 uyarınca genel tarh zamanaşımı 5 yıldır." }
+  ];
+
+  function stopTrapTimer() {
+    if (ui.trapGame && ui.trapGame.timer) {
+      clearInterval(ui.trapGame.timer);
+      ui.trapGame.timer = null;
+    }
+  }
+
+  function startTrapTick() {
+    stopTrapTimer();
+    ui.trapGame.left = 15;
+    ui.trapGame.timer = setInterval(() => {
+      const tg = ui.trapGame;
+      if (!tg.active || tg.over || tg.picked !== null || ui.mainTab !== "hukuk" || ui.hukukView !== "hukukGames" || ui.hGameTab !== "trap") {
+        stopTrapTimer(); return;
+      }
+      tg.left--;
+      const bar = document.getElementById("trapTimeFill");
+      const lbl = document.getElementById("trapTimeLbl");
+      if (bar) bar.style.width = Math.max(0, (tg.left / 15) * 100) + "%";
+      if (lbl) lbl.textContent = "⏱️ " + tg.left + " sn";
+      if (tg.left <= 0) {
+        stopTrapTimer();
+        tg.picked = "timeout";
+        tg.lives--;
+        tg.streak = 0;
+        beep(220, 0.3);
+        if (tg.lives <= 0) tg.over = true;
+        renderAll();
+      }
+    }, 1000);
+  }
+
+  function startTrapGame() {
+    stopTrapTimer();
+    ui.trapGame = {
+      active:true,
+      deck:[...TRAP_STATEMENTS].sort(() => Math.random() - 0.5),
+      idx:0, left:15, timer:null, picked:null, score:0, streak:0, lives:3, over:false
+    };
+    startTrapTick();
+    renderAll();
+  }
+
+  function renderTrapGame() {
+    const tg = ui.trapGame;
+    if (!tg.active) {
+      return `
+        <div class="card" style="text-align:center;padding:1.2rem">
+          <div style="font-size:2.2rem">⚡⚠️</div>
+          <div class="bold mt-1" style="font-size:1.12rem">Doğru mu / Tuzak mı? (15 Sn Refleks)</div>
+          <div class="xs muted mt-1">Tek cümlelik HMGS ifadelerindeki ince kelime tuzaklarını 15 saniye içinde yakala! 3 canın var.</div>
+          <button class="btn btn-primary mt-3" id="btnStartTrap">🚀 Refleks Oyununu Başlat</button>
+        </div>`;
+    }
+    if (tg.over || tg.idx >= tg.deck.length) {
+      stopTrapTimer();
+      return `
+        <div class="card" style="text-align:center;padding:1.3rem">
+          <div style="font-size:2.4rem">${tg.lives>0?"🏆⚡":"💥"}</div>
+          <div class="bold mt-1" style="font-size:1.2rem">${tg.lives>0?"Tüm Tuzakları Aştın!":"Oyun Bitti!"}</div>
+          <div class="sm muted mt-1">Toplam Puan: <b>${tg.score}</b></div>
+          <button class="btn btn-primary mt-3" id="btnStartTrap">🔄 Tekrar Oyna</button>
+        </div>`;
+    }
+    const item = tg.deck[tg.idx];
+    const pct = Math.max(0, (tg.left / 15) * 100);
+    return `
+      <div class="rank-banner mb-2">
+        <div class="flex between wrap gap-1 mb-1">
+          <span class="badge b-err" id="trapTimeLbl">⏱️ ${tg.left} sn</span>
+          <div class="flex gap-1">
+            <span class="badge b-warn">${"❤️".repeat(Math.max(0, tg.lives))}</span>
+            <span class="badge b-acc">Puan: ${tg.score}</span>
+            ${tg.streak>1?`<span class="badge b-ok">🔥 x${tg.streak}</span>`:""}
+          </div>
+        </div>
+        <div class="trap-bar"><div id="trapTimeFill" style="width:${pct}%"></div></div>
+      </div>
+      <div class="card">
+        <span class="badge b-acc mb-2">${esc(item.sub)} · ${tg.idx+1}/${tg.deck.length}</span>
+        <div class="bold" style="font-size:1.05rem;line-height:1.55">${esc(item.s)}</div>
+        ${tg.picked === null ? `
+          <div class="grid-2 mt-3">
+            <button class="btn btn-ok" data-trap-ans="true" style="min-height:48px">✅ DOĞRU</button>
+            <button class="btn btn-err" data-trap-ans="false" style="min-height:48px">⚠️ TUZAK (YANLIŞ)</button>
+          </div>
+        ` : `
+          <div class="card2 mt-3 sm">
+            <div class="bold" style="color:${tg.picked===item.ok?"var(--ok)":"var(--err)"}">
+              ${tg.picked==="timeout" ? "⏱️ Süre Doldu!" : (tg.picked===item.ok ? "✅ Harika Refleks!" : "❌ Tuzağa Düştün!")}
+            </div>
+            <div class="xs muted mt-1">${esc(item.exp)}</div>
+            <div class="flex mt-2" style="justify-content:flex-end">
+              <button class="btn btn-primary" id="btnTrapNext">${tg.idx+1>=tg.deck.length?"🏁 Sonuç":"Sonraki ▶"}</button>
+            </div>
+          </div>`}
+      </div>`;
+  }
+
+  // =========================================================================
+  // PAKET 2: BÖLÜNMÜŞ EKRAN, ÇİZİM KATMANI, PODCAST MODU, AMBER & CETVEL
+  // =========================================================================
+
+  function moveReadingRuler(clientY) {
+    if (!state.settings.rulerOn) return;
+    const r = document.getElementById("readingRuler");
+    if (r) r.style.top = Math.max(0, Math.min(window.innerHeight - 44, clientY - 22)) + "px";
+  }
+  window.addEventListener("mousemove", e => moveReadingRuler(e.clientY), { passive:true });
+  window.addEventListener("touchmove", e => { if (e.touches && e.touches[0]) moveReadingRuler(e.touches[0].clientY); }, { passive:true });
+
+  const _draw = { on:false, tool:"hl", color:"#facc15", active:false, curStroke:null };
+
+  function getReaderDrawKey() {
+    if (!ui.reader.open || !ui.reader.subId) return null;
+    const d = ensureSubjectData(ui.reader.subId);
+    const list = d[ui.reader.type] || [];
+    const item = list[ui.reader.idx];
+    if (!item) return null;
+    return `${ui.reader.type}:${ui.reader.subId}:${item.id || ui.reader.idx}`;
+  }
+
+  function redrawReaderCanvas() {
+    const cv = document.getElementById("readerCanvas");
+    if (!cv) return;
+    const ctx = cv.getContext("2d");
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    const key = getReaderDrawKey();
+    if (!key || !state.drawings || !state.drawings[key]) return;
+    state.drawings[key].forEach(st => {
+      if (!st.pts || st.pts.length < 2) return;
+      ctx.save();
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      if (st.tool === "hl") {
+        ctx.globalAlpha = 0.34;
+        ctx.lineWidth = 18;
+      } else {
+        ctx.globalAlpha = 0.92;
+        ctx.lineWidth = 2.6;
+      }
+      ctx.strokeStyle = st.color || "#facc15";
+      ctx.beginPath();
+      ctx.moveTo(st.pts[0][0] * cv.width, st.pts[0][1] * cv.height);
+      for (let i = 1; i < st.pts.length; i++) {
+        ctx.lineTo(st.pts[i][0] * cv.width, st.pts[i][1] * cv.height);
+      }
+      ctx.stroke();
+      ctx.restore();
+    });
+  }
+
+  function syncReaderCanvas() {
+    const wrap = document.getElementById("readerInnerWrap");
+    const cv = document.getElementById("readerCanvas");
+    if (!wrap || !cv) return;
+    const w = Math.max(300, wrap.clientWidth);
+    const h = Math.max(260, wrap.scrollHeight);
+    if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+    redrawReaderCanvas();
+  }
+
+  function initReaderDrawing() {
+    const cv = document.getElementById("readerCanvas");
+    if (!cv || cv.dataset.bound) return;
+    cv.dataset.bound = "1";
+
+    const getRelPt = (e) => {
+      const r = cv.getBoundingClientRect();
+      return [(e.clientX - r.left) / Math.max(1, r.width), (e.clientY - r.top) / Math.max(1, r.height)];
+    };
+
+    cv.addEventListener("pointerdown", e => {
+      if (!_draw.on) return;
+      e.preventDefault();
+      cv.setPointerCapture(e.pointerId);
+      const key = getReaderDrawKey();
+      if (!key) return;
+      if (!state.drawings) state.drawings = {};
+      if (!state.drawings[key]) state.drawings[key] = [];
+      const pt = getRelPt(e);
+
+      if (_draw.tool === "eraser") {
+        const before = state.drawings[key].length;
+        state.drawings[key] = state.drawings[key].filter(st =>
+          !st.pts.some(p => Math.hypot((p[0]-pt[0])*cv.width, (p[1]-pt[1])*cv.height) < 22)
+        );
+        if (state.drawings[key].length !== before) { saveState(); redrawReaderCanvas(); }
+        return;
+      }
+      _draw.active = true;
+      _draw.curStroke = { tool:_draw.tool, color:_draw.color, pts:[pt] };
+      state.drawings[key].push(_draw.curStroke);
+    });
+
+    cv.addEventListener("pointermove", e => {
+      if (!_draw.on || !_draw.active || !_draw.curStroke) return;
+      e.preventDefault();
+      const pt = getRelPt(e);
+      const last = _draw.curStroke.pts[_draw.curStroke.pts.length - 1];
+      if (Math.hypot((pt[0]-last[0])*cv.width, (pt[1]-last[1])*cv.height) >= 3) {
+        _draw.curStroke.pts.push([Math.round(pt[0]*10000)/10000, Math.round(pt[1]*10000)/10000]);
+        redrawReaderCanvas();
+      }
+    });
+
+    const endStroke = () => {
+      if (!_draw.active) return;
+      _draw.active = false;
+      _draw.curStroke = null;
+      saveState();
+      redrawReaderCanvas();
+    };
+    cv.addEventListener("pointerup", endStroke);
+    cv.addEventListener("pointercancel", endStroke);
+
+    const bar = document.getElementById("readerDrawBar");
+    if (bar) {
+      bar.addEventListener("click", e => {
+        const b = e.target.closest("[data-dtool]");
+        if (b) {
+          _draw.tool = b.dataset.dtool;
+          bar.querySelectorAll("[data-dtool]").forEach(x => x.classList.toggle("btn-primary", x.dataset.dtool === _draw.tool));
+          return;
+        }
+        const sw = e.target.closest("[data-dcol]");
+        if (sw) {
+          _draw.color = sw.dataset.dcol;
+          if (_draw.tool === "eraser") _draw.tool = "hl";
+          bar.querySelectorAll("[data-dcol]").forEach(x => x.classList.toggle("on", x.dataset.dcol === _draw.color));
+          bar.querySelectorAll("[data-dtool]").forEach(x => x.classList.toggle("btn-primary", x.dataset.dtool === _draw.tool));
+          return;
+        }
+        if (e.target.closest("#btnDrawUndo")) {
+          const key = getReaderDrawKey();
+          if (key && state.drawings && state.drawings[key] && state.drawings[key].length) {
+            state.drawings[key].pop(); saveState(); redrawReaderCanvas();
+          }
+          return;
+        }
+        if (e.target.closest("#btnDrawClear")) {
+          const key = getReaderDrawKey();
+          if (key && state.drawings && state.drawings[key] && state.drawings[key].length && confirm("Bu sayfadaki tüm çizimler silinsin mi?")) {
+            delete state.drawings[key]; saveState(); redrawReaderCanvas();
+          }
+        }
+      });
+    }
+
+    const btnDraw = document.getElementById("btnReaderDrawTog");
+    if (btnDraw) btnDraw.onclick = () => {
+      _draw.on = !_draw.on;
+      btnDraw.classList.toggle("btn-primary", _draw.on);
+      const b = document.getElementById("readerDrawBar");
+      if (b) b.classList.toggle("open", _draw.on);
+      cv.classList.toggle("drawing", _draw.on);
+      syncReaderCanvas();
+    };
+    const btnAmb = document.getElementById("btnReaderAmber");
+    if (btnAmb) btnAmb.onclick = () => {
+      state.settings.amberOn = !state.settings.amberOn;
+      saveState(); applyTheme();
+      btnAmb.classList.toggle("btn-amber", !!state.settings.amberOn);
+      toast(state.settings.amberOn ? "Gece Amber filtresi açıldı" : "Amber filtresi kapatıldı");
+    };
+    const btnRul = document.getElementById("btnReaderRuler");
+    if (btnRul) btnRul.onclick = () => {
+      state.settings.rulerOn = !state.settings.rulerOn;
+      saveState(); applyTheme();
+      btnRul.classList.toggle("btn-ok", !!state.settings.rulerOn);
+      toast(state.settings.rulerOn ? "Okuma cetveli açıldı" : "Okuma cetveli kapatıldı");
+    };
+  }
+  setTimeout(initReaderDrawing, 120);
+
+  function renderSplitView() {
+    const sp = ui.split;
+    const s = SUBJECTS.find(x => x.id === sp.subId) || SUBJECTS[0];
+    const d = ensureSubjectData(s.id);
+    const leftListRaw = sp.leftType === "leg" ? (d.legislation || []) : (d.notes || []);
+    const qNorm = normTr(sp.leftSearch || "");
+    const leftList = qNorm ? leftListRaw.filter(it => normTr(sp.leftType==="leg" ? `${it.law||""} ${it.art||""} ${it.title||""} ${it.text||""}` : `${it.title||""} ${it.body||""}`).includes(qNorm)) : leftListRaw;
+    if (sp.leftIdx >= leftList.length) sp.leftIdx = 0;
+    const lItem = leftList[sp.leftIdx];
+
+    const header = `
+      <div class="nav-back-bar">
+        <button class="nav-back-btn" data-hview="hub">← Ana Ekran</button>
+        <div class="nav-back-title">📐 Bölünmüş Ekran (Split-View)</div>
+      </div>`;
+
+    let leftBody = "";
+    if (!lItem) {
+      leftBody = `<div class="muted sm mt-2">Bu derste ${sp.leftType==="leg"?"mevzuat":"not"} kaydı bulunamadı.</div>`;
+    } else if (sp.leftType === "leg") {
+      leftBody = `
+        <div class="flex between wrap gap-1 mb-1">
+          <span class="badge b-warn">${esc(lItem.law||"Mevzuat")} ${esc(lItem.art||"")}</span>
+          <span class="xs muted">${sp.leftIdx+1}/${leftList.length}</span>
+        </div>
+        <div class="bold mb-1">${esc(lItem.title || lItem.art || "Madde")}</div>
+        <div class="sm" style="white-space:pre-wrap;line-height:1.68">${esc(lItem.text||"")}</div>
+        ${lItem.note ? `<div class="card2 mt-2 xs"><b>📌 Not:</b> ${esc(lItem.note)}</div>` : ""}`;
+    } else {
+      leftBody = `
+        <div class="flex between wrap gap-1 mb-1">
+          <span class="badge b-acc">📝 Ders Notu</span>
+          <span class="xs muted">${sp.leftIdx+1}/${leftList.length}</span>
+        </div>
+        <div class="bold mb-1">${esc(lItem.title||"Not")}</div>
+        <div class="sm" style="white-space:pre-wrap;line-height:1.68">${esc(lItem.body||"")}</div>`;
+    }
+
+    let rightBody = "";
+    if (sp.rightType === "questions") {
+      const qs = d.questions || [];
+      if (sp.rightQIdx >= qs.length) sp.rightQIdx = 0;
+      const q = qs[sp.rightQIdx];
+      if (!q) {
+        rightBody = `<div class="muted sm mt-2">Bu derste soru bulunamadı. Sağ üstten <b>Bilgi Kartları</b>na geçebilirsin.</div>`;
+      } else {
+        rightBody = `
+          <div class="flex between mb-2">
+            <span class="badge b-acc">❓ Soru ${sp.rightQIdx+1}/${qs.length}</span>
+            <div class="flex gap-1">
+              <button class="btn btn-xs" id="btnSpQPrev" ${sp.rightQIdx===0?"disabled":""}>◀</button>
+              <button class="btn btn-xs btn-primary" id="btnSpQNext" ${sp.rightQIdx+1>=qs.length?"disabled":""}>▶</button>
+            </div>
+          </div>
+          <div class="bold sm" style="white-space:pre-wrap;line-height:1.5">${esc(q.q)}</div>
+          <div class="mt-2" style="display:flex;flex-direction:column;gap:.4rem">
+            ${(q.opts||[]).map((o, oi) => {
+              let cls = "";
+              if (sp.rightQPicked !== null) cls = oi === q.ans ? "btn-ok" : (oi === sp.rightQPicked ? "btn-err" : "");
+              return `<button class="btn btn-xs ${cls}" style="justify-content:flex-start;text-align:left;height:auto;padding:.5rem .65rem;line-height:1.38" data-sp-qopt="${oi}"><b>${String.fromCharCode(65+oi)})</b>&nbsp;${esc(o)}</button>`;
+            }).join("")}
+          </div>
+          ${sp.rightQPicked !== null && q.exp ? `<div class="card2 mt-2 xs"><b>💡 Açıklama:</b> ${esc(q.exp)}</div>` : ""}`;
+      }
+    } else {
+      const cards = d.cards || [];
+      if (sp.rightCIdx >= cards.length) sp.rightCIdx = 0;
+      const c = cards[sp.rightCIdx];
+      if (!c) {
+        rightBody = `<div class="muted sm mt-2">Bu derste bilgi kartı bulunamadı.</div>`;
+      } else {
+        rightBody = `
+          <div class="flex between mb-2">
+            <span class="badge b-ok">🃏 Kart ${sp.rightCIdx+1}/${cards.length}</span>
+            <div class="flex gap-1">
+              <button class="btn btn-xs" id="btnSpCPrev" ${sp.rightCIdx===0?"disabled":""}>◀</button>
+              <button class="btn btn-xs btn-primary" id="btnSpCNext" ${sp.rightCIdx+1>=cards.length?"disabled":""}>▶</button>
+            </div>
+          </div>
+          <div class="fc-card ${sp.rightCFlipped?"is-back":""}" id="btnSpCFlip" style="min-height:190px;padding:1.1rem">
+            <span class="badge ${sp.rightCFlipped?"b-ok":"b-acc"}">${sp.rightCFlipped?"ARKA YÜZ (CEVAP)":"ÖN YÜZ (SORU)"}</span>
+            <div class="fc-text" style="font-size:.98rem">${esc(sp.rightCFlipped ? c.b : c.f)}</div>
+            <div class="xs muted">👆 Çevirmek için dokun</div>
+          </div>`;
+      }
+    }
+
+    return `${header}
+      <div class="card mb-2">
+        <div class="flex wrap gap-1 between">
+          <select class="sel" id="spSubSel" style="flex:1;min-width:180px">
+            ${SUBJECTS.map(x => `<option value="${x.id}" ${x.id===sp.subId?"selected":""}>${x.icon} ${esc(x.name)}</option>`).join("")}
+          </select>
+          <div class="flex gap-1">
+            <button class="btn btn-xs ${sp.leftType==="leg"?"btn-primary":""}" data-sp-left="leg">⚖️ Mevzuat</button>
+            <button class="btn btn-xs ${sp.leftType==="notes"?"btn-primary":""}" data-sp-left="notes">📝 Notlar</button>
+          </div>
+          <div class="flex gap-1">
+            <button class="btn btn-xs ${sp.rightType==="questions"?"btn-amber":""}" data-sp-right="questions">❓ Sorular</button>
+            <button class="btn btn-xs ${sp.rightType==="cards"?"btn-amber":""}" data-sp-right="cards">🃏 Kartlar</button>
+          </div>
+        </div>
+      </div>
+      <div class="split-grid">
+        <div class="split-pane">
+          <div class="flex gap-1 mb-2">
+            <input class="inp" id="spLeftSearch" value="${esc(sp.leftSearch)}" placeholder="🔍 Sol panelde ara..." style="padding:.38rem .6rem;font-size:.82rem" />
+            <button class="btn btn-xs" id="btnSpLPrev" ${sp.leftIdx<=0?"disabled":""}>◀</button>
+            <button class="btn btn-xs btn-primary" id="btnSpLNext" ${sp.leftIdx+1>=leftList.length?"disabled":""}>▶</button>
+          </div>
+          ${leftBody}
+        </div>
+        <div class="split-pane">
+          ${rightBody}
+        </div>
+      </div>`;
+  }
+
+  function getPodcastPlaylist() {
+    const pc = ui.podcast;
+    const list = [];
+    SUBJECTS.forEach(s => {
+      if (pc.subId !== "Tümü" && s.id !== pc.subId) return;
+      const d = ensureSubjectData(s.id);
+      if (pc.source === "notes") {
+        (d.notes || []).forEach(n => {
+          if ((n.body || "").trim()) list.push({ sub:s.name, icon:s.icon, title:n.title||s.name, text:`${n.title||""}. ${n.body||""}` });
+        });
+      } else if (pc.source === "leg") {
+        (d.legislation || []).forEach(l => {
+          if ((l.text || "").trim()) list.push({ sub:s.name, icon:s.icon, title:`${l.law||""} ${l.art||""} ${l.title||""}`.trim(), text:`${l.law||""} ${l.art||""} ${l.title||""}. ${l.text||""}. ${l.note||""}` });
+        });
+      } else {
+        (d.cards || []).forEach(c => {
+          if ((c.f || "").trim()) list.push({ sub:s.name, icon:s.icon, title:c.f.slice(0, 60), text:`Soru: ${c.f}. Cevap: ${c.b}` });
+        });
+      }
+    });
+    return list;
+  }
+
+  function stopPodcast() {
+    try { if ("speechSynthesis" in window) window.speechSynthesis.cancel(); } catch {}
+    if (ui.podcast.sleepTimer) { clearInterval(ui.podcast.sleepTimer); ui.podcast.sleepTimer = null; }
+    ui.podcast.playing = false;
+    ui.podcast.paused = false;
+    ui.podcast.sleepEnd = 0;
+  }
+
+  function playPodcastTrack(idx) {
+    if (!("speechSynthesis" in window)) { toast("Tarayıcın sesli okuma özelliğini desteklemiyor."); return; }
+    const list = getPodcastPlaylist();
+    if (!list.length) { toast("Oynatılacak içerik bulunamadı."); return; }
+    const pc = ui.podcast;
+    pc.idx = Math.max(0, Math.min(idx, list.length - 1));
+    try { window.speechSynthesis.cancel(); } catch {}
+    const track = list[pc.idx];
+    const utt = new SpeechSynthesisUtterance(track.text);
+    utt.lang = "tr-TR";
+    utt.rate = pc.rate || 1;
+    utt.onend = () => {
+      if (!ui.podcast.playing) return;
+      if (ui.podcast.idx + 1 < getPodcastPlaylist().length) {
+        playPodcastTrack(ui.podcast.idx + 1);
+      } else {
+        stopPodcast();
+        toast("Podcast listesi tamamlandı!");
+        renderAll();
+      }
+    };
+    utt.onerror = () => { ui.podcast.playing = false; ui.podcast.paused = false; renderAll(); };
+    pc.playing = true;
+    pc.paused = false;
+    if (pc.sleepMin > 0 && !pc.sleepEnd) {
+      pc.sleepEnd = Date.now() + pc.sleepMin * 60000;
+      if (pc.sleepTimer) clearInterval(pc.sleepTimer);
+      pc.sleepTimer = setInterval(() => {
+        if (!ui.podcast.playing || !ui.podcast.sleepEnd) { clearInterval(ui.podcast.sleepTimer); ui.podcast.sleepTimer = null; return; }
+        const rem = Math.max(0, Math.ceil((ui.podcast.sleepEnd - Date.now()) / 1000));
+        const el = document.getElementById("podSleepRem");
+        if (el) el.textContent = "🌙 " + fmtMmSs(rem);
+        if (rem <= 0) { stopPodcast(); toast("Uyku zamanlayıcısı doldu, sesli tekrar durduruldu."); renderAll(); }
+      }, 1000);
+    }
+    window.speechSynthesis.speak(utt);
+    logStudy();
+    renderAll();
+  }
+
+  function renderPodcastView() {
+    const pc = ui.podcast;
+    const list = getPodcastPlaylist();
+    if (pc.idx >= list.length) pc.idx = 0;
+    const cur = list[pc.idx];
+    const remSec = pc.sleepEnd ? Math.max(0, Math.ceil((pc.sleepEnd - Date.now()) / 1000)) : 0;
+
+    const header = `
+      <div class="nav-back-bar">
+        <button class="nav-back-btn" id="btnPodBack">← Ana Ekran</button>
+        <div class="nav-back-title">🎧 Podcast / Sesli Tekrar</div>
+      </div>`;
+
+    return `${header}
+      <div class="card mb-2">
+        <div class="grid-2 gap-1">
+          <select class="sel" id="podSubSel">
+            <option value="Tümü">Tüm Dersler</option>
+            ${SUBJECTS.map(s => `<option value="${s.id}" ${pc.subId===s.id?"selected":""}>${s.icon} ${esc(s.name)}</option>`).join("")}
+          </select>
+          <select class="sel" id="podSrcSel">
+            <option value="notes" ${pc.source==="notes"?"selected":""}>📝 Ders Notları</option>
+            <option value="leg" ${pc.source==="leg"?"selected":""}>⚖️ Mevzuat Maddeleri</option>
+            <option value="cards" ${pc.source==="cards"?"selected":""}>🃏 Bilgi Kartları (Soru-Cevap)</option>
+          </select>
+        </div>
+        <div class="grid-2 gap-1 mt-2">
+          <select class="sel" id="podRateSel">
+            ${[0.85, 1, 1.25, 1.5, 1.75].map(r => `<option value="${r}" ${Number(pc.rate)===r?"selected":""}>⚡ Hız: ${r}x</option>`).join("")}
+          </select>
+          <select class="sel" id="podSleepSel">
+            <option value="0" ${pc.sleepMin===0?"selected":""}>🌙 Uyku Zamanlayıcı: Kapalı</option>
+            <option value="10" ${pc.sleepMin===10?"selected":""}>🌙 Uyku: 10 dk</option>
+            <option value="20" ${pc.sleepMin===20?"selected":""}>🌙 Uyku: 20 dk</option>
+            <option value="30" ${pc.sleepMin===30?"selected":""}>🌙 Uyku: 30 dk</option>
+          </select>
+        </div>
+      </div>
+
+      ${cur ? `
+        <div class="rank-banner mb-2">
+          <div class="flex between wrap gap-1 mb-2">
+            <span class="badge b-acc">${cur.icon} ${esc(cur.sub)} · ${pc.idx+1}/${list.length}</span>
+            ${remSec > 0 ? `<span class="badge b-warn" id="podSleepRem">🌙 ${fmtMmSs(remSec)}</span>` : ""}
+          </div>
+          <div class="bold" style="font-size:1.05rem">${esc(cur.title)}</div>
+          <div class="xs muted mt-1" style="max-height:110px;overflow-y:auto;white-space:pre-wrap;line-height:1.5">${esc(cur.text.slice(0, 500))}${cur.text.length>500?"...":""}</div>
+          <div class="flex gap-2 mt-3" style="justify-content:center">
+            <button class="btn" id="btnPodPrev" ${pc.idx===0?"disabled":""}>⏮️</button>
+            <button class="btn btn-primary" id="btnPodPlay" style="min-width:130px">${pc.playing ? (pc.paused ? "▶️ Devam Et" : "⏸️ Duraklat") : "▶️ Dinle"}</button>
+            ${pc.playing ? `<button class="btn btn-err" id="btnPodStop">⏹️</button>` : ""}
+            <button class="btn" id="btnPodNext" ${pc.idx+1>=list.length?"disabled":""}>⏭️</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="bold sm mb-2">📋 Oynatma Listesi (${list.length} kayıt)</div>
+          <div style="max-height:280px;overflow-y:auto">
+            ${list.slice(0, 60).map((it, i) => `
+              <div class="flex between gap-1" style="padding:.42rem .5rem;border-radius:8px;cursor:pointer;background:${i===pc.idx?"rgba(56,189,248,.16)":"transparent"}" data-pod-jump="${i}">
+                <div class="xs" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${i===pc.idx && pc.playing ? "🔊 " : ""}${it.icon} <b>${esc(it.title)}</b></div>
+                <span class="xs muted">#${i+1}</span>
+              </div>`).join("")}
+          </div>
+        </div>
+      ` : `<div class="card muted sm">Seçilen ders ve kaynakta sesli okunacak içerik bulunamadı.</div>`}`;
+  }
+
+  // =========================================================================
+  // PAKET 1: HMGS DENEME SİMÜLATÖRÜ, ZAYIF HALKA RADARI, TUZAK AVCISI, CLOZE
+  // =========================================================================
+  const ERROR_TAGS = [
+    { id:"sure", icon:"⏱️", label:"Süre karıştırdım" },
+    { id:"istisna", icon:"⚠️", label:"İstisnayı unuttum" },
+    { id:"dikkat", icon:"👀", label:"Dikkat hatası" },
+    { id:"konu", icon:"📖", label:"Konu eksiği" }
+  ];
+
+  const HMGS_WEIGHTS = {
+    anayasa:6, idare:6, iyuk:4, medeni:15, borclar:12, ticaret:12, hmk:12,
+    icra:6, ceza:9, cmk:6, is:6, vergi:4, vuk:2, avukatlik:4, felsefe:4,
+    milletlerarasi:4, mohuk:4, aym:2, tht:1, gkh:1
+  };
+
+  function stopHmgsTimer() {
+    if (ui.hmgsSim && ui.hmgsSim.timer) {
+      clearInterval(ui.hmgsSim.timer);
+      ui.hmgsSim.timer = null;
+    }
+  }
+  function fmtHhMmSs(sec) {
+    const s = Math.max(0, sec | 0);
+    const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), r = s % 60;
+    return (h > 0 ? String(h).padStart(2, "0") + ":" : "") + String(m).padStart(2, "0") + ":" + String(r).padStart(2, "0");
+  }
+
+  function buildHmgsExamPool(targetCount, padWithDeadlines) {
+    const bySub = {};
+    SUBJECTS.forEach(s => {
+      const d = ensureSubjectData(s.id);
+      const list = [];
+      const seen = new Set();
+      (d.questions || []).forEach(q => {
+        if (q.q && Array.isArray(q.opts) && q.opts.length >= 2 && typeof q.ans === "number") {
+          const k = q.q.slice(0, 50);
+          if (!seen.has(k)) {
+            seen.add(k);
+            list.push({ subId:s.id, subName:s.name, subIcon:s.icon, q:q.q, opts:q.opts, ans:q.ans, exp:q.exp || "" });
+          }
+        }
+      });
+      (d.wrongs || []).forEach(w => {
+        if (w.q && Array.isArray(w.opts) && w.opts.length >= 2 && typeof w.ans === "number") {
+          const k = w.q.slice(0, 50);
+          if (!seen.has(k)) {
+            seen.add(k);
+            list.push({ subId:s.id, subName:s.name, subIcon:s.icon, q:w.q, opts:w.opts, ans:w.ans, exp:w.exp || w.a || "" });
+          }
+        }
+      });
+      bySub[s.id] = list.sort(() => Math.random() - 0.5);
+    });
+
+    const scale = targetCount / 120;
+    const picked = [];
+    const leftovers = [];
+    SUBJECTS.forEach(s => {
+      const w = Math.max(1, Math.round((HMGS_WEIGHTS[s.id] || 2) * scale));
+      const pool = bySub[s.id] || [];
+      picked.push(...pool.slice(0, w));
+      leftovers.push(...pool.slice(w));
+    });
+
+    if (picked.length < targetCount && leftovers.length) {
+      leftovers.sort(() => Math.random() - 0.5);
+      picked.push(...leftovers.slice(0, targetCount - picked.length));
+    }
+
+    if (padWithDeadlines && picked.length < targetCount && (state.deadlines || []).length >= 4) {
+      const allDurs = [...new Set(state.deadlines.map(x => x.duration).filter(Boolean))];
+      const dls = [...state.deadlines].sort(() => Math.random() - 0.5);
+      for (const dl of dls) {
+        if (picked.length >= targetCount) break;
+        const dist = allDurs.filter(x => x !== dl.duration).sort(() => Math.random() - 0.5).slice(0, 4);
+        if (dist.length < 3) continue;
+        const opts = [dl.duration, ...dist].sort(() => Math.random() - 0.5);
+        picked.push({
+          subId:"deadlines", subName:dl.branch || "Süreler", subIcon:"⏱️",
+          q:`[Kanuni Süre] ${dl.branch}: "${dl.title}" için öngörülen süre aşağıdakilerden hangisidir?`,
+          opts, ans:opts.indexOf(dl.duration), exp:dl.note || `Doğru süre: ${dl.duration}`
+        });
+      }
+    }
+
+    return picked.slice(0, targetCount).sort(() => Math.random() - 0.5);
+  }
+
+  function startHmgsSim() {
+    stopHmgsTimer();
+    const sim = ui.hmgsSim;
+    const target = sim.mode === "120" ? 120 : (sim.mode === "60" ? 60 : 30);
+    const totalSec = sim.mode === "120" ? 150 * 60 : (sim.mode === "60" ? 75 * 60 : 38 * 60);
+    const qs = buildHmgsExamPool(target, sim.padDl);
+    if (!qs.length) { toast("Soru bankasında çözülecek çoktan seçmeli soru yok."); return; }
+    sim.active = true;
+    sim.qs = qs;
+    sim.ans = {};
+    sim.flags = {};
+    sim.idx = 0;
+    sim.totalSec = totalSec;
+    sim.left = totalSec;
+    sim.over = false;
+    sim.savedExam = false;
+    sim.savedWrongs = false;
+    sim.showOptic = false;
+    sim.timer = setInterval(() => {
+      if (!ui.hmgsSim.active || ui.hmgsSim.over || ui.mainTab !== "hukuk" || ui.hukukView !== "hmgsSim") {
+        stopHmgsTimer(); return;
+      }
+      ui.hmgsSim.left--;
+      const el = document.getElementById("hmgsTimerBadge");
+      if (el) el.textContent = "⏱️ " + fmtHhMmSs(ui.hmgsSim.left);
+      if (ui.hmgsSim.left <= 0) {
+        stopHmgsTimer();
+        ui.hmgsSim.over = true;
+        beep(660, 0.35);
+        renderAll();
+      }
+    }, 1000);
+    renderAll();
+  }
+
+  function calcHmgsReport() {
+    const sim = ui.hmgsSim;
+    let correct = 0, wrong = 0, blank = 0;
+    const bySub = {};
+    sim.qs.forEach((q, i) => {
+      const k = q.subId;
+      if (!bySub[k]) bySub[k] = { name:q.subName, icon:q.subIcon, c:0, w:0, b:0, tot:0 };
+      bySub[k].tot++;
+      if (sim.ans[i] == null) { blank++; bySub[k].b++; }
+      else if (sim.ans[i] === q.ans) { correct++; bySub[k].c++; }
+      else { wrong++; bySub[k].w++; }
+    });
+    const total = sim.qs.length || 1;
+    const score = Math.round((correct / total) * 1000) / 10; // HMGS'de yanlış doğruyu götürmez, 70 puan barajı!
+    return { correct, wrong, blank, total, score, passed: score >= (state.settings.targetScore || 70), bySub };
+  }
+
+  function renderHmgsSim() {
+    const sim = ui.hmgsSim;
+    const header = `
+      <div class="nav-back-bar">
+        <button class="nav-back-btn" id="btnHmgsBack">← Ana Ekran</button>
+        <div class="nav-back-title">📝 HMGS Deneme Simülatörü</div>
+      </div>`;
+
+    if (!sim.active) {
+      const totBank = SUBJECTS.reduce((a, s) => a + (ensureSubjectData(s.id).questions || []).length, 0);
+      return `${header}
+        <div class="card">
+          <div class="bold" style="font-size:1.12rem">Gerçekçi HMGS Deneme Sınavı</div>
+          <div class="xs muted mt-1">
+            Mevcut soru bankandan (<b>${totBank} soru</b>) ÖSYM ders ağırlıklarına göre karma deneme oluşturur. HMGS kuralına göre <b>yanlış doğruyu götürmez</b> ve <b>70 puan</b> barajıdır.
+          </div>
+          <div class="grid-3 mt-3">
+            <button class="btn ${sim.mode==="120"?"btn-primary":""}" data-sim-mode="120">📝 Tam HMGS<br><span class="xs">120 Soru · 150 Dk</span></button>
+            <button class="btn ${sim.mode==="60"?"btn-primary":""}" data-sim-mode="60">⚡ Yarım Deneme<br><span class="xs">60 Soru · 75 Dk</span></button>
+            <button class="btn ${sim.mode==="30"?"btn-primary":""}" data-sim-mode="30">🏃 Hızlı Tarama<br><span class="xs">30 Soru · 38 Dk</span></button>
+          </div>
+          <label class="flex gap-2 mt-2 sm" style="cursor:pointer">
+            <input type="checkbox" id="chkSimPadDl" ${sim.padDl?"checked":""} />
+            <span>Soru sayısı eksik kalırsa <b>Karıştırılan Süreler</b> sorularıyla tamamla</span>
+          </label>
+          <div class="mt-3">
+            <button class="btn btn-primary" id="btnStartHmgs" style="width:100%">🚀 Denemeyi Başlat</button>
+          </div>
+        </div>`;
+    }
+
+    if (sim.over) {
+      const rep = calcHmgsReport();
+      const elapsed = sim.totalSec - sim.left;
+      const rows = Object.values(rep.bySub).sort((a, b) => (a.c / a.tot) - (b.c / b.tot));
+      return `${header}
+        <div class="card" style="text-align:center">
+          <div style="font-size:2.4rem">${rep.passed ? "🎓🏆" : "📉💪"}</div>
+          <div class="bold mt-1" style="font-size:1.25rem;color:${rep.passed ? "var(--ok)" : "var(--err)"}">
+            ${rep.score} Puan — ${rep.passed ? "70 BARAJI GEÇİLDİ!" : "70 BARAJININ ALTINDA"}
+          </div>
+          <div class="xs muted mt-1">Geçen süre: ${fmtHhMmSs(elapsed)} • ${rep.total} soru</div>
+          <div class="grid-3 mt-3">
+            <div class="card2"><div class="xs muted">Doğru</div><div class="bold" style="color:var(--ok);font-size:1.15rem">${rep.correct}</div></div>
+            <div class="card2"><div class="xs muted">Yanlış</div><div class="bold" style="color:var(--err);font-size:1.15rem">${rep.wrong}</div></div>
+            <div class="card2"><div class="xs muted">Boş</div><div class="bold" style="color:var(--accent2);font-size:1.15rem">${rep.blank}</div></div>
+          </div>
+          <div class="flex gap-2 wrap mt-3" style="justify-content:center">
+            <button class="btn ${sim.savedExam?"btn-ok":"btn-primary"}" id="btnSaveHmgsExam" ${sim.savedExam?"disabled":""}>${sim.savedExam?"✅ Deneme Takibine Kaydedildi":"📊 Deneme Takibine Kaydet"}</button>
+            ${rep.wrong > 0 ? `<button class="btn ${sim.savedWrongs?"btn-ok":"btn-amber"}" id="btnSaveHmgsWrongs" ${sim.savedWrongs?"disabled":""}>${sim.savedWrongs?"✅ Yanlışlar Aktarıldı":"❌ "+rep.wrong+" Yanlışı Deftere Aktar"}</button>` : ""}
+            <button class="btn" id="btnResetHmgs">🔄 Yeni Deneme</button>
+          </div>
+        </div>
+        <div class="card mt-2">
+          <div class="bold mb-2">📚 Ders Bazlı Performans Karnesi (En Zayıftan En Güçlüye)</div>
+          ${rows.map(r => {
+            const p = Math.round((r.c / r.tot) * 100);
+            return `<div class="mb-2">
+              <div class="flex between xs mb-1"><span>${r.icon} <b>${esc(r.name)}</b></span><span>✅ ${r.c} · ❌ ${r.w} · ⬜ ${r.b} (%${p})</span></div>
+              <div class="prog"><div style="width:${p}%;background:${p>=70?"var(--ok)":p>=50?"var(--accent2)":"var(--err)"}"></div></div>
+            </div>`;
+          }).join("")}
+        </div>
+        ${rep.wrong > 0 ? `
+        <div class="card mt-2">
+          <div class="bold mb-2">🔍 Yanlış Yapılan Sorular (${rep.wrong})</div>
+          ${sim.qs.map((q, i) => {
+            if (sim.ans[i] == null || sim.ans[i] === q.ans) return "";
+            return `<div class="card2 mb-1 sm">
+              <div class="xs muted">${q.subIcon} ${esc(q.subName)} · Soru #${i+1}</div>
+              <div class="bold mt-1" style="white-space:pre-wrap">${esc(q.q)}</div>
+              <div class="xs mt-1" style="color:var(--err)">Senin cevabın: ${String.fromCharCode(65+sim.ans[i])}) ${esc(q.opts[sim.ans[i]]||"")}</div>
+              <div class="xs" style="color:var(--ok)">Doğru cevap: ${String.fromCharCode(65+q.ans)}) ${esc(q.opts[q.ans]||"")}</div>
+              ${q.exp ? `<div class="xs muted mt-1">💡 ${esc(q.exp)}</div>` : ""}
+            </div>`;
+          }).join("")}
+        </div>` : ""}`;
+    }
+
+    const q = sim.qs[sim.idx];
+    const answeredCnt = Object.keys(sim.ans).length;
+    const flaggedCnt = Object.keys(sim.flags).filter(k => sim.flags[k]).length;
+    const isFlagged = !!sim.flags[sim.idx];
+
+    return `${header}
+      <div class="rank-banner mb-2">
+        <div class="flex between wrap gap-1 mb-1">
+          <span class="badge b-err" id="hmgsTimerBadge" style="font-size:.86rem">⏱️ ${fmtHhMmSs(sim.left)}</span>
+          <div class="flex gap-1 wrap">
+            <span class="badge b-acc">Soru ${sim.idx + 1}/${sim.qs.length}</span>
+            <span class="badge b-ok">İşaretli: ${answeredCnt}</span>
+            ${flaggedCnt ? `<span class="badge b-warn">🚩 ${flaggedCnt}</span>` : ""}
+          </div>
+        </div>
+        <div class="flex gap-1 wrap mt-1">
+          <button class="btn btn-xs" id="btnToggleOptic">${sim.showOptic ? "Optik Haritayı Gizle" : "📋 Optik Form ("+answeredCnt+"/"+sim.qs.length+")"}</button>
+          <button class="btn btn-xs ${isFlagged?"btn-amber":""}" id="btnToggleFlag">${isFlagged ? "🚩 İşaretli" : "🚩 Emin Değilim"}</button>
+          <button class="btn btn-xs btn-err" id="btnFinishHmgs" style="margin-left:auto">🏁 Sınavı Bitir</button>
+        </div>
+      </div>
+
+      ${sim.showOptic ? `
+        <div class="card mb-2">
+          <div class="xs muted mb-1">Soru numarasına dokunarak zıplayabilirsin (Mavi: Çözüldü · 🚩: Emin Değilim)</div>
+          <div class="optic-grid">
+            ${sim.qs.map((_, i) => `<button class="optic-cell ${sim.ans[i]!=null?"ans":""} ${i===sim.idx?"cur":""} ${sim.flags[i]?"flag":""}" data-sim-jump="${i}">${i+1}</button>`).join("")}
+          </div>
+        </div>` : ""}
+
+      <div class="card">
+        <div class="flex between wrap gap-1 mb-2">
+          <span class="badge b-acc">${q.subIcon} ${esc(q.subName)}</span>
+          ${sim.ans[sim.idx]!=null ? `<button class="btn btn-xs" id="btnClearSimAns">Boş Bırak</button>` : ""}
+        </div>
+        <div class="bold" style="white-space:pre-wrap;line-height:1.55">${sim.idx + 1}) ${esc(q.q)}</div>
+        <div class="mt-2" style="display:flex;flex-direction:column;gap:.45rem">
+          ${q.opts.map((o, oi) => {
+            const sel = sim.ans[sim.idx] === oi;
+            return `<button class="btn ${sel?"btn-primary":""}" style="justify-content:flex-start;text-align:left;height:auto;padding:.6rem .75rem;line-height:1.4" data-sim-opt="${oi}"><b>${String.fromCharCode(65+oi)})</b>&nbsp;${esc(o)}</button>`;
+          }).join("")}
+        </div>
+        <div class="flex between mt-3">
+          <button class="btn" id="btnSimPrev" ${sim.idx===0?"disabled":""}>◀ Önceki</button>
+          ${sim.idx + 1 < sim.qs.length
+            ? `<button class="btn btn-primary" id="btnSimNext">Sonraki ▶</button>`
+            : `<button class="btn btn-ok" id="btnFinishHmgs">🏁 Sınavı Bitir &amp; Karneyi Gör</button>`}
+        </div>
+      </div>`;
+  }
+
+  // --- ZAYIF HALKA RADARI & HATA TÜRÜ ANALİZİ ---
+  function getRadarAnalysis() {
+    const tagCounts = { sure:0, istisna:0, dikkat:0, konu:0, untagged:0 };
+    const subRows = SUBJECTS.map(s => {
+      const d = ensureSubjectData(s.id);
+      const st = (state.subStats && state.subStats[s.id]) || { ok:0, bad:0 };
+      const tot = (st.ok || 0) + (st.bad || 0);
+      const acc = tot ? Math.round((st.ok / tot) * 100) : null;
+      const wCount = (d.wrongs || []).length;
+      (d.wrongs || []).forEach(w => {
+        if (w.reason && tagCounts[w.reason] != null) tagCounts[w.reason]++;
+        else tagCounts.untagged++;
+      });
+      // Weakness score: higher = weaker
+      const weakScore = (wCount * 12) + (st.bad || 0) * 6 + (acc !== null ? (100 - acc) * 0.5 : 0);
+      return { id:s.id, name:s.name, icon:s.icon, ok:st.ok||0, bad:st.bad||0, tot, acc, wCount, qCount:(d.questions||[]).length, weakScore };
+    });
+    const weakest = [...subRows].filter(r => r.weakScore > 0 || r.qCount > 0).sort((a, b) => b.weakScore - a.weakScore);
+    return { tagCounts, subRows, weakest3: weakest.slice(0, 3) };
+  }
+
+  function startRescueQuiz() {
+    const { weakest3 } = getRadarAnalysis();
+    const targetIds = new Set(weakest3.map(x => x.id));
+    const pool = [];
+    const seen = new Set();
+    SUBJECTS.forEach(s => {
+      if (!targetIds.has(s.id)) return;
+      const d = ensureSubjectData(s.id);
+      (d.wrongs || []).forEach(w => {
+        if (w.q && Array.isArray(w.opts) && w.opts.length >= 2 && typeof w.ans === "number") {
+          const k = w.q.slice(0, 45);
+          if (!seen.has(k)) { seen.add(k); pool.push({ subId:s.id, subName:s.name, subIcon:s.icon, q:w.q, opts:w.opts, ans:w.ans, exp:w.exp||w.a||"", fromWrong:true }); }
+        }
+      });
+      (d.questions || []).forEach(q => {
+        if (q.q && Array.isArray(q.opts) && q.opts.length >= 2 && typeof q.ans === "number") {
+          const k = q.q.slice(0, 45);
+          if (!seen.has(k)) { seen.add(k); pool.push({ subId:s.id, subName:s.name, subIcon:s.icon, q:q.q, opts:q.opts, ans:q.ans, exp:q.exp||"", fromWrong:false }); }
+        }
+      });
+    });
+    if (!pool.length) { toast("En zayıf 3 derste çözülecek çoktan seçmeli soru bulunamadı."); return; }
+    ui.radar = {
+      rescueActive:true,
+      rescueQs: pool.sort(() => Math.random() - 0.5).slice(0, 15),
+      rescueIdx:0, rescuePicked:null, rescueCorrect:0, rescueOver:false
+    };
+    renderAll();
+  }
+
+  function renderWeakRadar() {
+    const header = `
+      <div class="nav-back-bar">
+        <button class="nav-back-btn" data-hview="hub">← Ana Ekran</button>
+        <div class="nav-back-title">🎯 Zayıf Halka Radarı</div>
+      </div>`;
+
+    const rd = ui.radar;
+    if (rd.rescueActive) {
+      if (rd.rescueOver) {
+        const pct = Math.round((rd.rescueCorrect / (rd.rescueQs.length || 1)) * 100);
+        return `${header}
+          <div class="card" style="text-align:center;padding:1.3rem">
+            <div style="font-size:2.4rem">${pct>=70?"🚑✅":"💪"}</div>
+            <div class="bold mt-1" style="font-size:1.2rem">Kurtarma Testi Bitti: %${pct} (${rd.rescueCorrect}/${rd.rescueQs.length})</div>
+            <div class="flex gap-2 mt-3" style="justify-content:center">
+              <button class="btn btn-primary" id="btnStartRescue">🔄 Yeni Kurtarma Testi</button>
+              <button class="btn" id="btnCloseRescue">📊 Radara Dön</button>
+            </div>
+          </div>`;
+      }
+      const q = rd.rescueQs[rd.rescueIdx];
+      return `${header}
+        <div class="rank-banner mb-2 flex between wrap gap-1">
+          <span class="badge b-err">🚑 Kurtarma Testi · ${rd.rescueIdx+1}/${rd.rescueQs.length}</span>
+          <div class="flex gap-1">
+            <span class="badge b-ok">✅ ${rd.rescueCorrect}</span>
+            <button class="btn btn-xs" id="btnCloseRescue">✕ Çık</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="badge b-acc mb-2">${q.subIcon} ${esc(q.subName)} ${q.fromWrong?"· ❌ Yanlışlarından":""}</div>
+          <div class="bold" style="white-space:pre-wrap;line-height:1.5">${esc(q.q)}</div>
+          <div class="mt-2" style="display:flex;flex-direction:column;gap:.45rem">
+            ${q.opts.map((o, oi) => {
+              let cls = "";
+              if (rd.rescuePicked !== null) cls = oi === q.ans ? "btn-ok" : (oi === rd.rescuePicked ? "btn-err" : "");
+              return `<button class="btn ${cls}" style="justify-content:flex-start;text-align:left;height:auto;padding:.58rem .75rem" data-rescue-opt="${oi}"><b>${String.fromCharCode(65+oi)})</b>&nbsp;${esc(o)}</button>`;
+            }).join("")}
+          </div>
+          ${rd.rescuePicked !== null ? `
+            <div class="card2 mt-2 sm">
+              <div class="bold">${rd.rescuePicked===q.ans?"✅ Harika!":"❌ Yanlış · Doğru şık: "+String.fromCharCode(65+q.ans)}</div>
+              ${q.exp ? `<div class="xs muted mt-1">${esc(q.exp)}</div>` : ""}
+              <div class="flex mt-2" style="justify-content:flex-end"><button class="btn btn-primary" id="btnRescueNext">${rd.rescueIdx+1>=rd.rescueQs.length?"📊 Sonuç":"Sonraki ▶"}</button></div>
+            </div>` : ""}
+        </div>`;
+    }
+
+    const { tagCounts, subRows, weakest3 } = getRadarAnalysis();
+    const totTagged = tagCounts.sure + tagCounts.istisna + tagCounts.dikkat + tagCounts.konu;
+    const totWrongs = totTagged + tagCounts.untagged;
+
+    return `${header}
+      <div class="rank-banner mb-2">
+        <div class="bold mb-1">🚨 En Zayıf 3 Ders (Öncelikli Kurtarma)</div>
+        ${weakest3.length ? `
+          <div class="grid-3 mt-1">
+            ${weakest3.map(w => `<div class="card2" style="cursor:pointer" data-open-sub="${w.id}">
+              <div class="bold sm">${w.icon} ${esc(w.name)}</div>
+              <div class="xs muted mt-1">❌ ${w.wCount} yanlış · ${w.acc!==null?"%"+w.acc+" isabet":"Henüz test yok"}</div>
+            </div>`).join("")}
+          </div>
+          <button class="btn btn-primary mt-2" id="btnStartRescue" style="width:100%">🚑 En Zayıf 3 Dersten Kurtarma Testi Başlat (15 Soru)</button>
+        ` : `<div class="xs muted">Henüz yeterli soru veya yanlış verisi yok.</div>`}
+      </div>
+
+      <div class="card mb-2">
+        <div class="bold mb-1">🏷️ Hata Türü Dağılımı (${totWrongs} yanlış kaydı)</div>
+        <div class="xs muted mb-2">Her dersin <b>Yanlışlar</b> sekmesinde soruların altına tek tıkla hata nedeni ekleyebilirsin.</div>
+        ${ERROR_TAGS.map(et => {
+          const c = tagCounts[et.id] || 0;
+          const p = totTagged ? Math.round((c / totTagged) * 100) : 0;
+          return `<div class="mb-2">
+            <div class="flex between xs mb-1"><span>${et.icon} <b>${et.label}</b></span><span>${c} adet (${p}%)</span></div>
+            <div class="prog"><div style="width:${p}%;background:var(--accent2)"></div></div>
+          </div>`;
+        }).join("")}
+        ${tagCounts.untagged ? `<div class="xs muted">Etiketlenmemiş yanlış: <b>${tagCounts.untagged}</b></div>` : ""}
+      </div>
+
+      <div class="card">
+        <div class="bold mb-2">📊 Tüm Derslerin İsabet &amp; Yanlış Tablosu</div>
+        ${subRows.sort((a,b) => b.weakScore - a.weakScore).map(r => `
+          <div class="flex between wrap gap-1" style="padding:.42rem 0;border-bottom:1px solid var(--border);cursor:pointer" data-open-sub="${r.id}">
+            <div class="sm bold">${r.icon} ${esc(r.name)}</div>
+            <div class="flex gap-1 xs">
+              <span class="badge ${r.wCount?"b-err":""}">❌ ${r.wCount}</span>
+              <span class="badge ${r.acc!==null?(r.acc>=70?"b-ok":"b-warn"):""}">${r.acc!==null?`%${r.acc} (${r.ok}/${r.tot})`:"—"}</span>
+            </div>
+          </div>`).join("")}
+      </div>`;
+  }
+
+  // --- TUZAK & İSTİSNA AVCISI ---
+  const TRAP_KEYWORDS = [
+    { cat:"İstisna", words:["ancak","meğerki","hariç","istisna","istisnası","aksine","aksi kararlaştırılmadıkça","kanunda aksi"] },
+    { cat:"Kesinlik & Yasak", words:["münhasıran","yalnızca","sadece","yasaktır","zorunludur","şarttır","mutlaka"] },
+    { cat:"Süre & Usul", words:["kesin süre","hak düşürücü","zamanaşımı","re'sen","resen","en geç","en fazla","en az"] },
+    { cat:"Yaptırım", words:["mutlak butlan","nispi butlan","butlan","yokluk","kesin hükümsüz","geçersizdir"] }
+  ];
+
+  function scanTrapSentences() {
+    const tf = ui.traps;
+    const qNorm = normTr(tf.search || "");
+    const activeGroups = tf.kwFilter === "Tümü" ? TRAP_KEYWORDS : TRAP_KEYWORDS.filter(g => g.cat === tf.kwFilter);
+    const words = activeGroups.flatMap(g => g.words);
+    const regex = new RegExp("(" + words.map(w => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|") + ")", "gi");
+    const hits = [];
+
+    SUBJECTS.forEach(s => {
+      if (tf.subFilter !== "Tümü" && s.id !== tf.subFilter) return;
+      const d = ensureSubjectData(s.id);
+      const scanSource = (arr, type) => {
+        (arr || []).forEach((item, idx) => {
+          const text = type === "notes" ? (item.body || "") : (item.text || "");
+          const title = type === "notes" ? (item.title || s.name) : (`${item.law||""} ${item.art||""} ${item.title||""}`.trim() || s.name);
+          const sentences = text.split(/(?<=[.!?\n])\s+/);
+          sentences.forEach(sent => {
+            const clean = sent.trim();
+            if (clean.length < 18 || clean.length > 420) return;
+            regex.lastIndex = 0;
+            if (!regex.test(clean)) return;
+            if (qNorm && !normTr(clean + " " + title + " " + s.name).includes(qNorm)) return;
+            regex.lastIndex = 0;
+            const matched = [...new Set((clean.match(regex) || []).map(x => x.toLowerCase()))];
+            hits.push({ subId:s.id, subName:s.name, subIcon:s.icon, type, idx, title, text:clean, matched });
+          });
+        });
+      };
+      scanSource(d.notes, "notes");
+      scanSource(d.legislation, "legislation");
+    });
+    return { hits, regex };
+  }
+
+  function renderTrapHunter() {
+    const tf = ui.traps;
+    const { hits, regex } = scanTrapSentences();
+    const header = `
+      <div class="nav-back-bar">
+        <button class="nav-back-btn" data-hview="hub">← Ana Ekran</button>
+        <div class="nav-back-title">⚠️ Tuzak &amp; İstisna Avcısı</div>
+      </div>`;
+
+    return `${header}
+      <div class="card mb-2">
+        <div class="xs muted mb-2">Notların ve mevzuat metinlerinin içindeki <b>istisna, kesin süre, resen, butlan ve yasak</b> cümlelerini otomatik süzer.</div>
+        <div class="grid-2 gap-1">
+          <select class="sel" id="trapSubSel">
+            <option value="Tümü">Tüm Dersler</option>
+            ${SUBJECTS.map(s => `<option value="${s.id}" ${tf.subFilter===s.id?"selected":""}>${s.icon} ${esc(s.name)}</option>`).join("")}
+          </select>
+          <select class="sel" id="trapKwSel">
+            <option value="Tümü">Tüm Tuzak Türleri</option>
+            ${TRAP_KEYWORDS.map(g => `<option value="${g.cat}" ${tf.kwFilter===g.cat?"selected":""}>${g.cat}</option>`).join("")}
+          </select>
+        </div>
+        <input class="inp mt-1" id="trapSearchInp" value="${esc(tf.search)}" placeholder="Tuzak cümlelerinde ara..." />
+        <div class="xs muted mt-1">Bulunan kritik cümle: <b>${hits.length}</b> ${hits.length>80?"(ilk 80 gösteriliyor)":""}</div>
+      </div>
+      ${hits.length ? hits.slice(0, 80).map((h, i) => {
+        const hl = esc(h.text).replace(regex, m => `<span class="trap-hl">${m}</span>`);
+        return `<div class="card mb-1">
+          <div class="flex between wrap gap-1 mb-1">
+            <span class="badge b-acc">${h.subIcon} ${esc(h.subName)} · ${h.type==="notes"?"📝 Not":"⚖️ Mevzuat"}</span>
+            <span class="xs muted">${esc(h.title.slice(0, 42))}</span>
+          </div>
+          <div class="sm" style="line-height:1.55">${hl}</div>
+          <div class="flex gap-1 wrap mt-2">
+            <button class="btn btn-xs btn-primary" data-trap-card="${i}">🃏 Bilgi Kartı Yap</button>
+            <button class="btn btn-xs" data-open-reader="${h.type}:${h.subId}:${h.idx}">📖 Tam Metni Oku</button>
+          </div>
+        </div>`;
+      }).join("") : `<div class="card muted sm">Seçilen filtrede tuzak/istisna cümlesi bulunamadı. Derslere not veya mevzuat ekledikçe otomatik taranır.</div>`}`;
+  }
+
+  // --- MEVZUAT BOŞLUK DOLDURMA (CLOZE TEST) ---
+  const CLOZE_REGEX = /(\b\d+[.,]?\d*\s*(?:gün|hafta|ay|yıl|saat|kat|kişi|üye|milletvekili)|%\s*\d+|\b(?:Asliye Hukuk|Sulh Hukuk|Asliye Ticaret|İdare Mahkemesi|Vergi Mahkemesi|Danıştay|Yargıtay|Anayasa Mahkemesi|Sayıştay|mutlak butlan|nispi butlan|hak düşürücü|zamanaşımı|kesin süre|re'sen|resen|kamu düzeni|salt çoğunluk|nitelikli çoğunluk|beşte üç|üçte iki|dörtte üç|oybirliği|oyçokluğu|yürütmenin durdurulması|yazılı şekil|resmi şekil|kıyas yasağı|kanunilik ilkesi|kusursuz sorumluluk|müteselsil sorumluluk)\b)/gi;
+
+  function getClozeItems() {
+    const cl = ui.cloze;
+    const d = ensureSubjectData(cl.subId);
+    const src = cl.source === "leg" ? (d.legislation || []) : (d.notes || []);
+    const items = [];
+    src.forEach(it => {
+      const raw = cl.source === "leg" ? (it.text || "") : (it.body || "");
+      const title = cl.source === "leg" ? `${it.law||""} ${it.art||""} ${it.title||""}`.trim() : (it.title || "Not");
+      if (!raw || raw.length < 25) return;
+      const blanks = [];
+      let idx = 0;
+      const tokenized = raw.replace(CLOZE_REGEX, m => {
+        blanks.push(m);
+        return `@@BLANK_${idx++}@@`;
+      });
+      if (blanks.length > 0) items.push({ title, raw, tokenized, blanks });
+    });
+    return items;
+  }
+
+  function renderClozeView() {
+    const cl = ui.cloze;
+    const items = getClozeItems();
+    if (cl.idx >= items.length) cl.idx = 0;
+    const cur = items[cl.idx];
+    const header = `
+      <div class="nav-back-bar">
+        <button class="nav-back-btn" data-hview="hub">← Ana Ekran</button>
+        <div class="nav-back-title">🧩 Mevzuat Boşluk Doldurma</div>
+      </div>`;
+
+    let bodyHtml = "";
+    if (!cur) {
+      bodyHtml = `<div class="card muted sm">Bu dersin ${cl.source==="leg"?"Mevzuat":"Notlar"} bölümünde süre veya kilit hukuk kavramı içeren kayıt bulunamadı. Başka bir ders veya kaynak (Notlar / Mevzuat) seçebilirsin.</div>`;
+    } else if (cl.mode === "reveal") {
+      const rendered = esc(cur.tokenized).replace(/@@BLANK_(\d+)@@/g, (_, bi) => {
+        const i = Number(bi);
+        const rev = !!cl.revealed[i];
+        return `<span class="cloze-blank ${rev?"rev":""}" data-cloze-rev="${i}">${esc(cur.blanks[i])}</span>`;
+      });
+      bodyHtml = `
+        <div class="card">
+          <div class="flex between wrap gap-1 mb-2">
+            <span class="badge b-acc">${cl.idx+1}/${items.length} · ${cur.blanks.length} gizli kavram</span>
+            <div class="flex gap-1">
+              <button class="btn btn-xs" id="btnClozeRevAll">👁️ Tümünü Göster</button>
+              <button class="btn btn-xs" id="btnClozeHideAll">🙈 Gizle</button>
+            </div>
+          </div>
+          <div class="bold mb-2">${esc(cur.title)}</div>
+          <div class="sm" style="white-space:pre-wrap;line-height:1.85">${rendered}</div>
+          <div class="xs muted mt-2">👆 Gizli kutulara tek tek dokunarak kendini test et.</div>
+          <div class="flex between mt-3">
+            <button class="btn" id="btnClozePrev" ${cl.idx===0?"disabled":""}>◀ Önceki</button>
+            <button class="btn btn-primary" id="btnClozeNext" ${cl.idx+1>=items.length?"disabled":""}>Sonraki ▶</button>
+          </div>
+        </div>`;
+    } else {
+      // 4-choice Cloze Quiz for blank 0 (or cycling blank)
+      const targetIdx = cl.quizBlankIdx != null && cl.quizBlankIdx < cur.blanks.length ? cl.quizBlankIdx : 0;
+      const answer = cur.blanks[targetIdx];
+      const allBlanks = [...new Set(items.flatMap(x => x.blanks).concat(["15 gün","30 gün","2 hafta","1 ay","60 gün","Asliye Hukuk","Danıştay","Yargıtay","mutlak butlan","hak düşürücü","zamanaşımı","re'sen","kesin süre","salt çoğunluk"]))];
+      const seedKey = cl.subId + "_" + cl.idx + "_" + targetIdx;
+      if (cl.quizSeed !== seedKey) {
+        const dist = allBlanks.filter(x => x.toLowerCase() !== answer.toLowerCase()).sort(() => Math.random() - 0.5).slice(0, 3);
+        cl.quizOpts = [answer, ...dist].sort(() => Math.random() - 0.5);
+        cl.quizAns = cl.quizOpts.indexOf(answer);
+        cl.quizSeed = seedKey;
+        cl.quizPicked = null;
+      }
+      const rendered = esc(cur.tokenized).replace(/@@BLANK_(\d+)@@/g, (_, bi) => {
+        const i = Number(bi);
+        if (i === targetIdx) {
+          return `<span class="cloze-blank target">${cl.quizPicked !== null ? esc(answer) : "[  ???  ]"}</span>`;
+        }
+        return `<b>${esc(cur.blanks[i])}</b>`;
+      });
+      bodyHtml = `
+        <div class="card">
+          <div class="flex between wrap gap-1 mb-2">
+            <span class="badge b-acc">Madde ${cl.idx+1}/${items.length}</span>
+            <span class="badge b-ok">Skor: ${cl.quizScore}/${cl.quizTotal}</span>
+          </div>
+          <div class="bold mb-2">${esc(cur.title)}</div>
+          <div class="sm" style="white-space:pre-wrap;line-height:1.75">${rendered}</div>
+          <div class="grid-2 mt-3">
+            ${(cl.quizOpts||[]).map((o, oi) => {
+              let cls = "";
+              if (cl.quizPicked !== null) cls = oi === cl.quizAns ? "btn-ok" : (oi === cl.quizPicked ? "btn-err" : "");
+              return `<button class="btn ${cls}" data-cloze-opt="${oi}">${String.fromCharCode(65+oi)}) ${esc(o)}</button>`;
+            }).join("")}
+          </div>
+          ${cl.quizPicked !== null ? `<div class="flex mt-2" style="justify-content:flex-end"><button class="btn btn-primary" id="btnClozeQuizNext">Sonraki Boşluk ▶</button></div>` : ""}
+        </div>`;
+    }
+
+    return `${header}
+      <div class="card mb-2">
+        <div class="grid-2 gap-1">
+          <select class="sel" id="clozeSubSel">
+            ${SUBJECTS.map(s => `<option value="${s.id}" ${cl.subId===s.id?"selected":""}>${s.icon} ${esc(s.name)}</option>`).join("")}
+          </select>
+          <select class="sel" id="clozeSrcSel">
+            <option value="leg" ${cl.source==="leg"?"selected":""}>⚖️ Mevzuat Maddeleri</option>
+            <option value="notes" ${cl.source==="notes"?"selected":""}>📝 Ders Notları</option>
+          </select>
+        </div>
+        <div class="grid-2 gap-1 mt-2">
+          <button class="btn btn-xs ${cl.mode==="reveal"?"btn-primary":""}" data-cloze-mode="reveal">👆 Dokun-Aç Ezber</button>
+          <button class="btn btn-xs ${cl.mode==="quiz"?"btn-primary":""}" data-cloze-mode="quiz">🎯 4 Şıklı Boşluk Testi</button>
+        </div>
+      </div>
+      ${bodyHtml}`;
+  }
 
   // --- 5 DAKİKALIK CEP TEKRARI MODU ---
   function stopPocketTimer() {
@@ -2536,7 +4617,7 @@ const globe={fs:false};
       correct:0, done:0, left:300, totalSec:300, timer:null, over:false
     };
     ui.pocket.timer = setInterval(() => {
-      if (!ui.pocket.active || ui.pocket.over || ui.hukukView !== "pocket") { stopPocketTimer(); return; }
+      if (!ui.pocket.active || ui.pocket.over || ui.mainTab !== "hukuk" || ui.hukukView !== "pocket") { stopPocketTimer(); return; }
       ui.pocket.left--;
       const el = document.getElementById("pocketTimerBadge");
       if (el) el.textContent = "⏱️ " + fmtMmSs(ui.pocket.left);
@@ -2555,6 +4636,7 @@ const globe={fs:false};
     if (pk.idx + 1 >= pk.items.length) {
       stopPocketTimer();
       pk.over = true;
+      if (typeof recordMicro === "function") recordMicro("p", 1);
       beep(1046, 0.25);
     } else {
       pk.idx++;
@@ -2601,7 +4683,7 @@ const globe={fs:false};
           </div>
           <div class="flex gap-2 mt-3" style="justify-content:center">
             <button class="btn btn-primary" id="btnStartPocket">🔄 Yeni 5 Dk Tur</button>
-            <button class="btn" id="btnPocketBack">🏠 Ana Ekran</button>
+            <button class="btn" id="btnPocketHome">🏠 Ana Ekran</button>
           </div>
         </div>`;
     }
@@ -2793,13 +4875,43 @@ const globe={fs:false};
           <textarea class="ta mt-1" id="wA" placeholder="Doğru bilgi / çözüm notu..."></textarea>
           <button class="btn btn-primary mt-1" id="btnAddWrong">+ Yanlış Ekle</button>
         </div>
-<div class="mt-2">${action('wrong:'+ui.subId,'Bu dersin yanlışlarını çöz')}</div>        <div class="mt-2">${d.wrongs.length ? d.wrongs.map(w => `
-          <div class="card mt-1"><div class="flex between"><div class="bold sm" style="white-space:pre-wrap;overflow-wrap:anywhere">❌ ${esc(w.q)}</div>
-          <div class="flex gap-1" style="flex-shrink:0"><button class="btn btn-xs" data-edit-item="wrongs:${w.id}">✏️</button><button class="btn btn-xs btn-err" data-del-item="wrongs:${w.id}">Sil</button></div></div>
-${w.photo?action('showpic:'+w.photo,'Fotoğraf','btn-xs'):''}${optList(w)}          <div class="sm mt-1" style="color:var(--ok)">✅ ${esc(w.a)}</div></div>`).join("") : `<div class="muted sm mt-2">Yanlış kaydı yok.</div>`}</div>`;
+${(() => {
+          const gradTarget = Number(state.settings.gradTarget) || 2;
+          const activeW = d.wrongs.filter(w => !w.graduated);
+          const gradW = d.wrongs.filter(w => !!w.graduated);
+          const listW = ui.wrongShowGrad ? gradW : activeW;
+          const today = dayKey();
+          return `
+            <div class="flex between wrap gap-1 mt-2">
+              <div class="flex gap-1 wrap">
+                ${action('wrong:'+ui.subId,'Bu dersin yanlışlarını çöz')}
+                <button class="btn btn-xs ${!ui.wrongShowGrad?"btn-primary":""}" id="btnWrongActiveTab">❌ Aktif (${activeW.length})</button>
+                <button class="btn btn-xs ${ui.wrongShowGrad?"btn-ok":""}" id="btnWrongGradTab">🎓 Öğrenildi Arşivi (${gradW.length})</button>
+              </div>
+              <span class="xs muted">Farklı günlerde ${gradTarget}x doğru = 🎓 Mezun</span>
+            </div>
+            <div class="mt-2">${listW.length ? listW.map(w => {
+              const gs = w.gradStreak || 0;
+              const doneToday = w.lastGradDay === today;
+              return `<div class="card mt-1">
+                <div class="flex between gap-1">
+                  <div class="bold sm" style="white-space:pre-wrap;overflow-wrap:anywhere">${w.graduated ? "🎓" : "❌"} ${esc(w.q)}</div>
+                  <div class="flex gap-1" style="flex-shrink:0"><button class="btn btn-xs" data-edit-item="wrongs:${w.id}">✏️</button><button class="btn btn-xs btn-err" data-del-item="wrongs:${w.id}">Sil</button></div>
+                </div>
+                ${w.photo?action('showpic:'+w.photo,'Fotoğraf','btn-xs'):''}${optList(w)}
+                <div class="sm mt-1" style="color:var(--ok)">✅ ${esc(w.a)}</div>
+                <div class="flex between wrap gap-1 mt-2">
+                  <div class="flex gap-1 wrap">${ERROR_TAGS.map(et => `<button class="etag-btn ${w.reason===et.id?"on":""}" data-wtag="${ui.subId}:${w.id}:${et.id}">${et.icon} ${et.label}</button>`).join("")}</div>
+                  ${w.graduated
+                    ? `<button class="btn btn-xs" data-wgrad-undo="${ui.subId}:${w.id}">↩️ Aktife Geri Al</button>`
+                    : `<button class="btn btn-xs ${doneToday?"":"btn-ok"}" data-wgrad-ok="${ui.subId}:${w.id}" ${doneToday?"disabled":""}>${doneToday ? `✓ Bugün Çözüldü (${gs}/${gradTarget})` : `🎓 Bugün Doğru Çözdüm (${gs}/${gradTarget})`}</button>`}
+                </div>
+              </div>`;
+            }).join("") : `<div class="muted sm mt-2">${ui.wrongShowGrad ? "Henüz mezun edilen yanlış yok. Yanlışlarını farklı günlerde doğru çözdükçe burada birikir." : "Aktif yanlış kaydı yok 🎉"}</div>`}</div>`;
+        })()}`;
     } else if (ui.subTab === "questions") {
       body = `
-        ${action('pic','📷 Fotoğraftan soru','mb-2')}<details class="card2 mb-2">
+        <div class="flex gap-1 wrap mb-2">${action('pic','📷 Fotoğraftan soru','')}<button class="btn btn-xs btn-amber" id="btnOpenSmartImportSub">🧠 Metinden Toplu Soru Aktar</button></div><details class="card2 mb-2">
           <summary class="bold sm" style="cursor:pointer;list-style:none">➕ Yeni Soru Ekle (5 Şık)</summary>
           <textarea class="ta mt-2" id="qText" style="min-height:68px" placeholder="Soru metni..."></textarea>
           <div class="mt-1" style="display:flex;flex-direction:column;gap:.4rem">
@@ -3102,6 +5214,10 @@ ${picked!=null&&picked!==Number(q.ans)?action('send:'+qi,'Tüm şıklarıyla yan
     let body = "";
     if (ui.hGameTab === "career") {
       body = renderCareerGame();
+    } else if (ui.hGameTab === "match") {
+      body = renderMatchGame();
+    } else if (ui.hGameTab === "trap") {
+      body = renderTrapGame();
     } else if (ui.hGameTab === "cards") {
       body = renderFlashcardDeck(null);
     } else if (ui.hGameTab === "quiz") {
@@ -3165,6 +5281,8 @@ ${picked!=null&&picked!==Number(q.ans)?action('send:'+qi,'Tüm şıklarıyla yan
         <button class="pill ${ui.hGameTab==="cards"?"active":""}" data-hgtab="cards">🃏 Bilgi Kartları</button>
         <button class="pill ${ui.hGameTab==="quiz"?"active":""}" data-hgtab="quiz">❓ Soru Testi</button>
         <button class="pill ${ui.hGameTab==="dl"?"active":""}" data-hgtab="dl">⏱️ Süre Testi</button>
+        <button class="pill ${ui.hGameTab==="match"?"active":""}" data-hgtab="match">🔗 Eşleştirme</button>
+        <button class="pill ${ui.hGameTab==="trap"?"active":""}" data-hgtab="trap">⚡ Doğru / Tuzak</button>
       </div>${body}`;
   }
 
@@ -3301,6 +5419,24 @@ ${testPanel()}${renderProgressCharts()}<h3>Elle girilen denemeler</h3>      <div
           <div><div class="bold sm">🖤 Gri Tonlama (E-Okuyucu Modu)</div><div class="xs muted">Uzun okumalarda göz yorgunluğunu azaltır</div></div>
           <button class="btn btn-xs ${st.grayscale?"btn-ok":""}" id="btnTogGray">${st.grayscale?"Açık":"Kapalı"}</button>
         </div>
+        <div class="setting-row">
+          <div><div class="bold sm">🟠 Gece Çalışma Amber Filtresi</div><div class="xs muted">Karanlık odada mavi ışığı yumuşatır (${Math.round((st.amberLevel||0.22)*100)}%)</div></div>
+          <div class="flex gap-1">
+            <input type="range" id="rngAmberLvl" min="10" max="45" value="${Math.round((st.amberLevel||0.22)*100)}" style="width:76px" />
+            <button class="btn btn-xs ${st.amberOn?"btn-amber":""}" id="btnTogAmber">${st.amberOn?"Açık":"Kapalı"}</button>
+          </div>
+        </div>
+        <div class="setting-row">
+          <div><div class="bold sm">📏 Odaklanma Okuma Cetveli</div><div class="xs muted">Uzun mevzuat metinlerinde parmak/fareyle kayan satır şeridi</div></div>
+          <button class="btn btn-xs ${st.rulerOn?"btn-ok":""}" id="btnTogRuler">${st.rulerOn?"Açık":"Kapalı"}</button>
+        </div>
+        <div class="setting-row">
+          <div><div class="bold sm">🎓 Yanlış Mezuniyet Kuralı</div><div class="xs muted">Bir yanlışı farklı günlerde kaç kez doğru çözünce arşivlensin?</div></div>
+          <div class="flex gap-1">
+            <button class="btn btn-xs ${(st.gradTarget||2)===2?"btn-primary":""}" data-set-grad="2">2 Gün</button>
+            <button class="btn btn-xs ${(st.gradTarget||2)===3?"btn-primary":""}" data-set-grad="3">3 Gün</button>
+          </div>
+        </div>
         <div class="bold sm mt-2 mb-1">👁️ Genel Yazı Boyutu</div>
         <div class="grid-2">
           ${[["sm","Küçük"],["md","Normal"],["lg","Büyük"],["xl","Çok Büyük"]].map(([k,l]) =>
@@ -3359,6 +5495,18 @@ ${testPanel()}${renderProgressCharts()}<h3>Elle girilen denemeler</h3>      <div
           </div>
         </div>
         <div class="mt-2"><button class="btn btn-xs" id="btnRstDate">Tarihi kaldır</button></div>
+      </div>
+
+      <div class="card mb-2">
+        <div class="bold sm mb-2">📡 Çevrimdışı Önbellek &amp; Güncelleme</div>
+        <div class="flex between wrap gap-1 mb-2">
+          <span class="badge ${navigator.onLine?"b-ok":"b-warn"}">${navigator.onLine?"🟢 Çevrimiçi":"🟠 Çevrimdışı Mod"}</span>
+          <span class="xs muted" id="swStatusLbl">${("serviceWorker" in navigator) ? "Service Worker destekleniyor" : "SW desteklenmiyor"}</span>
+        </div>
+        <div class="flex gap-2 wrap">
+          <button class="btn btn-xs btn-primary" id="btnSwCheck">🔄 Güncelleme Kontrol Et</button>
+          <button class="btn btn-xs btn-err" id="btnSwClearCache">🧹 Önbelleği Temizle</button>
+        </div>
       </div>
 
       <div class="card">
@@ -3580,7 +5728,7 @@ ${testPanel()}${renderProgressCharts()}<h3>Elle girilen denemeler</h3>      <div
     }
   });
 
-  function renderTarih() {if(ui.tarihSub==="states")return statesView();if(ui.tarihSub==="arcade")return gameView(); if(ui.tarihSub==="library")return historyLibrary();if(ui.tarihSub==="learn")return learnView();
+  function renderTarih() {if(ui.tarihSub==="storyTour")return renderStoryTourView();if(ui.tarihSub==="states")return statesView();if(ui.tarihSub==="arcade")return gameView(); if(ui.tarihSub==="library")return historyLibrary();if(ui.tarihSub==="learn")return learnView();
     if (ui.tarihSub === "timeAtlas") return '<iframe id="zamanAtlas" title="Zaman Atlası"  style="position:fixed;inset:0;z-index:10000;width:100%;height:100%;border:0;background:#0d1e30"></iframe>';
     if (ui.tarihSub === "hub") {
       return `
@@ -3590,6 +5738,7 @@ ${testPanel()}${renderProgressCharts()}<h3>Elle girilen denemeler</h3>      <div
 
           <div class="card hub-card" data-tsub="games"><div class="hub-ico">🎮</div><div class="bold">Tarih Oyunları</div><div class="xs muted">Zaman sırası · Devleti bul · İpuçları</div></div>
           <div class="card hub-card" data-tsub="books"><div class="hub-ico">📚</div><div class="bold">Okuma Rotası</div><div class="xs muted">Kitap takibi &amp; Kronolojiye gönder</div></div>
+          <div class="card hub-card" data-tsub="storyTour"><div class="hub-ico">🌍</div><div class="bold">3D Atlas Hikâye Turu</div><div class="xs muted">Tarihi rotalarda 3D küre uçuşu &amp; sesli anlatım</div></div>
         </div>`;
     }
 
@@ -4460,6 +6609,7 @@ ${bookInfo(b)}            <div class="mt-2"><button class="btn btn-xs btn-amber"
       updateDock();root.innerHTML = ui.mainTab === "hukuk" ? renderHukuk() : renderTarih();
       const atlasFrame=document.getElementById("zamanAtlas");
       if(atlasFrame){atlasFrame.dest=route;atlasFrame.events=state.timeline.filter(e=>Number.isFinite(e.lat)&&Number.isFinite(e.lon)).slice().sort((a,b)=>a.year-b.year);atlasFrame.src="atlas.html";}
+      if(ui.mainTab==="tarih" && ui.tarihSub==="storyTour" && typeof initStoryGlobe==="function") { setTimeout(initStoryGlobe, 30); }
 
       if(ui.mainTab==="tarih"&&ui.tarihSub==="states"&&selectedEmpire>=0)requestAnimationFrame(()=>$id("hist"+selectedEmpire)?.scrollIntoView({block:"center"}));if (ui.mainTab === "hukuk") {
         hydrateCovers();
@@ -4678,8 +6828,281 @@ item.card.level=item.card.known?Math.min((item.card.level||0)+1,6):0;item.card.d
       saveState();
       renderAll(); return;
     }
+    // --- PAKET 4 CLICK HANDLERS ---
+    if (id === "btnOpenSmartImportSub") { ui.smartImport.subId = ui.subId || "anayasa"; ui.hukukView = "smartImport"; renderAll(); window.scrollTo({ top:0 }); return; }
+    if (id === "btnSiSample") { ui.smartImport.raw = SMART_IMPORT_SAMPLE; const r = parseRawQuestions(ui.smartImport.raw); ui.smartImport.parsed = r.parsed; ui.smartImport.warnings = r.warnings; renderAll(); return; }
+    if (id === "btnSiClear") { ui.smartImport.raw = ""; ui.smartImport.parsed = []; ui.smartImport.warnings = []; renderAll(); return; }
+    if (id === "btnSiParse") { const r = parseRawQuestions(ui.smartImport.raw); ui.smartImport.parsed = r.parsed; ui.smartImport.warnings = r.warnings; toast(r.parsed.length ? `${r.parsed.length} soru ayrıştırıldı!` : "Soru ayrıştırılamadı."); renderAll(); return; }
+    if (id === "btnSiCommit" || id === "btnSiCommit2") {
+      if (!ui.smartImport.parsed.length) return;
+      const d = ensureSubjectData(ui.smartImport.subId);
+      const cnt = ui.smartImport.parsed.length;
+      ui.smartImport.parsed.forEach(q => {
+        d.questions.push({ id: uid(), q: q.q, opts: q.opts, ans: q.ans, exp: q.exp || "" });
+      });
+      saveState();
+      ui.smartImport.raw = ""; ui.smartImport.parsed = []; ui.smartImport.warnings = [];
+      const sObj = SUBJECTS.find(x => x.id === ui.smartImport.subId);
+      toast(`✅ ${cnt} soru "${sObj ? sObj.name : ui.smartImport.subId}" dersine eklendi!`);
+      renderAll(); return;
+    }
+    if (t.dataset.siDel != null) { ui.smartImport.parsed.splice(Number(t.dataset.siDel), 1); renderAll(); return; }
+    if (id === "btnTourBack") { stopStoryAuto(); try { if ("speechSynthesis" in window) window.speechSynthesis.cancel(); } catch {} ui.tarihSub = "hub"; renderAll(); return; }
+    if (id === "btnTourPrev" && ui.storyTour.idx > 0) { flyToTourStop(ui.storyTour.idx - 1); renderAll(); return; }
+    if (id === "btnTourNext") { flyToTourStop(ui.storyTour.idx + 1); renderAll(); return; }
+    if (t.dataset.tourJump != null) { flyToTourStop(Number(t.dataset.tourJump)); renderAll(); return; }
+    if (id === "btnTourZoomIn") { _sg.zoom = Math.min(2.2, _sg.zoom + 0.25); return; }
+    if (id === "btnTourZoomOut") { _sg.zoom = Math.max(0.75, _sg.zoom - 0.25); return; }
+    if (id === "btnTourAuto") {
+      if (ui.storyTour.playing) { stopStoryAuto(); renderAll(); return; }
+      ui.storyTour.playing = true;
+      ui.storyTour.timer = setInterval(() => {
+        if (!ui.storyTour.playing || ui.mainTab !== "tarih" || ui.tarihSub !== "storyTour") { stopStoryAuto(); return; }
+        const stops = getTourStops(ui.storyTour.routeId);
+        if (ui.storyTour.idx + 1 < stops.length) { flyToTourStop(ui.storyTour.idx + 1); renderAll(); }
+        else { stopStoryAuto(); toast("🌍 Hikâye turu tamamlandı!"); renderAll(); }
+      }, 6000);
+      renderAll(); return;
+    }
+    if (id === "btnTourSpeak") {
+      if (!("speechSynthesis" in window)) { toast("Sesli okuma desteklenmiyor."); return; }
+      const stops = getTourStops(ui.storyTour.routeId);
+      const cur = stops[ui.storyTour.idx];
+      if (!cur) return;
+      try { window.speechSynthesis.cancel(); } catch {}
+      const u = new SpeechSynthesisUtterance(`${cur.year}. ${cur.title}. ${cur.text}`);
+      u.lang = "tr-TR"; u.rate = 1.02;
+      window.speechSynthesis.speak(u);
+      return;
+    }
+    if (id === "btnSwCheck") {
+      if (!("serviceWorker" in navigator)) { toast("Tarayıcı Service Worker desteklemiyor."); return; }
+      navigator.serviceWorker.getRegistration().then(reg => {
+        if (!reg) { toast("Service Worker kayıtlı değil (yerel dosya veya HTTP olabilir)."); return; }
+        reg.update().then(() => toast("Güncelleme kontrol edildi!")).catch(() => toast("Çevrimdışısın, kontrol edilemedi."));
+      });
+      return;
+    }
+    if (id === "btnSwClearCache") {
+      if (!("caches" in window)) { toast("Önbellek API bulunamadı."); return; }
+      caches.keys().then(ks => Promise.all(ks.map(k => caches.delete(k)))).then(() => {
+        toast("🧹 Önbellek temizlendi! Sayfa yenileniyor...");
+        setTimeout(() => location.reload(), 900);
+      });
+      return;
+    }
+    // --- PAKET 3 CLICK HANDLERS ---
+    if (id === "btnFreezeStreak") { freezeStreakToday(); return; }
+    if (t.dataset.setGrad) { state.settings.gradTarget = Number(t.dataset.setGrad) || 2; saveState(); toast("Mezuniyet kuralı: " + state.settings.gradTarget + " gün"); renderAll(); return; }
+    if (id === "btnWrongActiveTab") { ui.wrongShowGrad = false; renderAll(); return; }
+    if (id === "btnWrongGradTab") { ui.wrongShowGrad = true; renderAll(); return; }
+    if (t.dataset.wgradOk) {
+      const [sid, wid] = t.dataset.wgradOk.split(":");
+      const d = ensureSubjectData(sid);
+      const w = (d.wrongs || []).find(x => String(x.id) === String(wid));
+      const today = dayKey();
+      const target = Number(state.settings.gradTarget) || 2;
+      if (w && w.lastGradDay !== today) {
+        w.gradStreak = (w.gradStreak || 0) + 1;
+        w.lastGradDay = today;
+        logStudy();
+        recordMicro("q", 1);
+        if (w.gradStreak >= target) {
+          w.graduated = true;
+          beep(1046, 0.25);
+          toast("🎓 Tebrikler! Bu yanlış Öğrenildi Arşivine mezun oldu!");
+        } else {
+          beep(880, 0.14);
+          toast(`✅ Harika! (${w.gradStreak}/${target}) Yarın tekrar doğru çözersen mezun olacak.`);
+        }
+        saveState(); renderAll();
+      }
+      return;
+    }
+    if (t.dataset.wgradUndo) {
+      const [sid, wid] = t.dataset.wgradUndo.split(":");
+      const d = ensureSubjectData(sid);
+      const w = (d.wrongs || []).find(x => String(x.id) === String(wid));
+      if (w) { w.graduated = false; w.gradStreak = 0; w.lastGradDay = ""; saveState(); toast("Aktif yanlışlara geri alındı."); renderAll(); }
+      return;
+    }
+    if (t.dataset.matchMode) { startMatchGame(t.dataset.matchMode); return; }
+    if (id === "btnStartMatch") { startMatchGame(ui.matchGame.mode); return; }
+    if (t.dataset.matchLeft != null) {
+      const lid = Number(t.dataset.matchLeft);
+      ui.matchGame.selLeft = (ui.matchGame.selLeft === lid) ? null : lid;
+      renderAll(); return;
+    }
+    if (t.dataset.matchRight != null && ui.matchGame.selLeft !== null) {
+      tryMatchPair(ui.matchGame.selLeft, Number(t.dataset.matchRight));
+      return;
+    }
+    if (id === "btnStartTrap") { startTrapGame(); return; }
+    if (t.dataset.trapAns && ui.trapGame.active && ui.trapGame.picked === null) {
+      stopTrapTimer();
+      const ansBool = t.dataset.trapAns === "true";
+      const item = ui.trapGame.deck[ui.trapGame.idx];
+      ui.trapGame.picked = ansBool;
+      logStudy();
+      recordMicro("q", 1);
+      if (ansBool === item.ok) {
+        ui.trapGame.streak++;
+        ui.trapGame.score += 10 + Math.min(10, ui.trapGame.left) + (ui.trapGame.streak > 1 ? 5 : 0);
+        beep(880, 0.14);
+      } else {
+        ui.trapGame.lives--;
+        ui.trapGame.streak = 0;
+        beep(260, 0.22);
+        if (ui.trapGame.lives <= 0) ui.trapGame.over = true;
+      }
+      saveState(); renderAll(); return;
+    }
+    if (id === "btnTrapNext") {
+      ui.trapGame.idx++;
+      ui.trapGame.picked = null;
+      if (ui.trapGame.idx < ui.trapGame.deck.length && !ui.trapGame.over) startTrapTick();
+      renderAll(); return;
+    }
+    // --- PAKET 2 CLICK HANDLERS ---
+    if (id === "btnTogAmber") { state.settings.amberOn = !state.settings.amberOn; saveState(); applyTheme(); renderAll(); return; }
+    if (id === "btnTogRuler") { state.settings.rulerOn = !state.settings.rulerOn; saveState(); applyTheme(); renderAll(); return; }
+    if (t.dataset.spLeft) { ui.split.leftType = t.dataset.spLeft; ui.split.leftIdx = 0; renderAll(); return; }
+    if (t.dataset.spRight) { ui.split.rightType = t.dataset.spRight; ui.split.rightQPicked = null; renderAll(); return; }
+    if (id === "btnSpLPrev" && ui.split.leftIdx > 0) { ui.split.leftIdx--; renderAll(); return; }
+    if (id === "btnSpLNext") { ui.split.leftIdx++; renderAll(); return; }
+    if (id === "btnSpQPrev" && ui.split.rightQIdx > 0) { ui.split.rightQIdx--; ui.split.rightQPicked = null; renderAll(); return; }
+    if (id === "btnSpQNext") { ui.split.rightQIdx++; ui.split.rightQPicked = null; renderAll(); return; }
+    if (t.dataset.spQopt != null && ui.split.rightQPicked === null) {
+      const oi = Number(t.dataset.spQopt);
+      const q = (ensureSubjectData(ui.split.subId).questions || [])[ui.split.rightQIdx];
+      if (q) {
+        ui.split.rightQPicked = oi;
+        logStudy();
+        recordSubStat(ui.split.subId, oi === q.ans);
+        if (oi === q.ans) beep(880, 0.14); else beep(300, 0.2);
+        saveState(); renderAll();
+      }
+      return;
+    }
+    if (id === "btnSpCFlip") { ui.split.rightCFlipped = !ui.split.rightCFlipped; renderAll(); return; }
+    if (id === "btnSpCPrev" && ui.split.rightCIdx > 0) { ui.split.rightCIdx--; ui.split.rightCFlipped = false; renderAll(); return; }
+    if (id === "btnSpCNext") { ui.split.rightCIdx++; ui.split.rightCFlipped = false; renderAll(); return; }
+    if (id === "btnPodBack") { stopPodcast(); ui.hukukView = "hub"; renderAll(); window.scrollTo({ top:0 }); return; }
+    if (id === "btnPodPlay") {
+      if (!ui.podcast.playing) { playPodcastTrack(ui.podcast.idx); return; }
+      if (ui.podcast.paused) { window.speechSynthesis.resume(); ui.podcast.paused = false; renderAll(); return; }
+      window.speechSynthesis.pause(); ui.podcast.paused = true; renderAll(); return;
+    }
+    if (id === "btnPodStop") { stopPodcast(); renderAll(); return; }
+    if (id === "btnPodPrev" && ui.podcast.idx > 0) { playPodcastTrack(ui.podcast.idx - 1); return; }
+    if (id === "btnPodNext") { playPodcastTrack(ui.podcast.idx + 1); return; }
+    if (t.dataset.podJump != null) { playPodcastTrack(Number(t.dataset.podJump)); return; }
+    // --- PAKET 1 CLICK HANDLERS ---
+    if (t.dataset.simMode) { ui.hmgsSim.mode = t.dataset.simMode; renderAll(); return; }
+    if (id === "btnStartHmgs") { startHmgsSim(); return; }
+    if (id === "btnHmgsBack") { stopHmgsTimer(); ui.hmgsSim.active = false; ui.hukukView = "hub"; renderAll(); window.scrollTo({ top:0 }); return; }
+    if (id === "btnResetHmgs") { stopHmgsTimer(); ui.hmgsSim.active = false; renderAll(); return; }
+    if (id === "btnToggleOptic") { ui.hmgsSim.showOptic = !ui.hmgsSim.showOptic; renderAll(); return; }
+    if (id === "btnToggleFlag") { ui.hmgsSim.flags[ui.hmgsSim.idx] = !ui.hmgsSim.flags[ui.hmgsSim.idx]; renderAll(); return; }
+    if (id === "btnClearSimAns") { delete ui.hmgsSim.ans[ui.hmgsSim.idx]; renderAll(); return; }
+    if (t.dataset.simJump != null) { ui.hmgsSim.idx = Number(t.dataset.simJump); ui.hmgsSim.showOptic = false; renderAll(); return; }
+    if (t.dataset.simOpt != null) { ui.hmgsSim.ans[ui.hmgsSim.idx] = Number(t.dataset.simOpt); renderAll(); return; }
+    if (id === "btnSimPrev" && ui.hmgsSim.idx > 0) { ui.hmgsSim.idx--; renderAll(); return; }
+    if (id === "btnSimNext" && ui.hmgsSim.idx + 1 < ui.hmgsSim.qs.length) { ui.hmgsSim.idx++; renderAll(); return; }
+    if (id === "btnFinishHmgs") {
+      if (!confirm("HMGS deneme sınavını bitirip karneyi görmek istiyor musun?")) return;
+      stopHmgsTimer();
+      ui.hmgsSim.over = true;
+      logStudy();
+      ui.hmgsSim.qs.forEach((q, i) => {
+        if (ui.hmgsSim.ans[i] != null && q.subId && q.subId !== "deadlines") recordSubStat(q.subId, ui.hmgsSim.ans[i] === q.ans);
+      });
+      saveState();
+      beep(880, 0.25);
+      renderAll(); window.scrollTo({ top:0 }); return;
+    }
+    if (id === "btnSaveHmgsExam" && !ui.hmgsSim.savedExam) {
+      const rep = calcHmgsReport();
+      state.exams.unshift({
+        id: uid(), date: dayKey(),
+        name: `HMGS Simülasyon (${rep.total} Soru)`,
+        correct: rep.correct, wrong: rep.wrong, blank: rep.blank, score: rep.score
+      });
+      ui.hmgsSim.savedExam = true;
+      saveState(); toast("Deneme Takibine kaydedildi!"); renderAll(); return;
+    }
+    if (id === "btnSaveHmgsWrongs" && !ui.hmgsSim.savedWrongs) {
+      let added = 0;
+      ui.hmgsSim.qs.forEach((q, i) => {
+        if (ui.hmgsSim.ans[i] != null && ui.hmgsSim.ans[i] !== q.ans && q.subId && q.subId !== "deadlines") {
+          const d = ensureSubjectData(q.subId);
+          if (!d.wrongs.some(x => x.q === q.q)) {
+            d.wrongs.unshift({ id:uid(), q:q.q, opts:q.opts, ans:q.ans, a:`${String.fromCharCode(65+q.ans)}) ${q.opts[q.ans]||""}${q.exp?" — "+q.exp:""}`, exp:q.exp||"", reason:"" });
+            added++;
+          }
+        }
+      });
+      ui.hmgsSim.savedWrongs = true;
+      saveState(); toast(added + " yanlış soru ders defterlerine aktarıldı!"); renderAll(); return;
+    }
+    if (t.dataset.wtag) {
+      const [sid, wid, rid] = t.dataset.wtag.split(":");
+      const d = ensureSubjectData(sid);
+      const w = (d.wrongs || []).find(x => String(x.id) === String(wid));
+      if (w) { w.reason = w.reason === rid ? "" : rid; saveState(); renderAll(); }
+      return;
+    }
+    if (t.dataset.openSub) { ui.subId = t.dataset.openSub; ui.hukukView = "subject"; ui.subTab = "wrongs"; renderAll(); window.scrollTo({ top:0 }); return; }
+    if (id === "btnStartRescue") { startRescueQuiz(); return; }
+    if (id === "btnCloseRescue") { ui.radar.rescueActive = false; renderAll(); return; }
+    if (t.dataset.rescueOpt != null && ui.radar.rescueActive && ui.radar.rescuePicked === null) {
+      const oi = Number(t.dataset.rescueOpt);
+      const q = ui.radar.rescueQs[ui.radar.rescueIdx];
+      ui.radar.rescuePicked = oi;
+      logStudy();
+      recordSubStat(q.subId, oi === q.ans);
+      if (oi === q.ans) { ui.radar.rescueCorrect++; beep(880, 0.14); } else beep(300, 0.2);
+      saveState(); renderAll(); return;
+    }
+    if (id === "btnRescueNext") {
+      if (ui.radar.rescueIdx + 1 >= ui.radar.rescueQs.length) ui.radar.rescueOver = true;
+      else { ui.radar.rescueIdx++; ui.radar.rescuePicked = null; }
+      renderAll(); return;
+    }
+    if (t.dataset.trapCard != null) {
+      const { hits } = scanTrapSentences();
+      const h = hits[Number(t.dataset.trapCard)];
+      if (h) {
+        const d = ensureSubjectData(h.subId);
+        d.cards.unshift({ id:uid(), f:`[${h.title}] Tuzak / İstisna:`, b:h.text, box:1, next:0 });
+        saveState(); toast("Bilgi kartlarına eklendi!");
+      }
+      return;
+    }
+    if (t.dataset.clozeMode) { ui.cloze.mode = t.dataset.clozeMode; ui.cloze.revealed = {}; ui.cloze.quizSeed = ""; renderAll(); return; }
+    if (t.dataset.clozeRev != null) { const bi = Number(t.dataset.clozeRev); ui.cloze.revealed[bi] = !ui.cloze.revealed[bi]; renderAll(); return; }
+    if (id === "btnClozeRevAll") { const items = getClozeItems(); const cur = items[ui.cloze.idx]; if (cur) cur.blanks.forEach((_, i) => ui.cloze.revealed[i] = true); renderAll(); return; }
+    if (id === "btnClozeHideAll") { ui.cloze.revealed = {}; renderAll(); return; }
+    if (id === "btnClozePrev" && ui.cloze.idx > 0) { ui.cloze.idx--; ui.cloze.revealed = {}; ui.cloze.quizSeed = ""; renderAll(); return; }
+    if (id === "btnClozeNext") { ui.cloze.idx++; ui.cloze.revealed = {}; ui.cloze.quizSeed = ""; renderAll(); return; }
+    if (t.dataset.clozeOpt != null && ui.cloze.quizPicked === null) {
+      const oi = Number(t.dataset.clozeOpt);
+      ui.cloze.quizPicked = oi;
+      ui.cloze.quizTotal++;
+      logStudy();
+      if (oi === ui.cloze.quizAns) { ui.cloze.quizScore++; beep(880, 0.14); } else beep(300, 0.2);
+      saveState(); renderAll(); return;
+    }
+    if (id === "btnClozeQuizNext") {
+      const items = getClozeItems();
+      const cur = items[ui.cloze.idx];
+      const nextB = (ui.cloze.quizBlankIdx || 0) + 1;
+      if (cur && nextB < cur.blanks.length) ui.cloze.quizBlankIdx = nextB;
+      else { ui.cloze.idx = (ui.cloze.idx + 1) % Math.max(1, items.length); ui.cloze.quizBlankIdx = 0; }
+      ui.cloze.quizSeed = ""; ui.cloze.quizPicked = null; renderAll(); return;
+    }
     if (id === "btnStartPocket") { startPocketMode(); return; }
-    if (id === "btnPocketBack") { stopPocketTimer(); ui.pocket.active = false; ui.hukukView = "hub"; renderAll(); window.scrollTo({ top:0 }); return; }
+    if (id === "btnPocketBack" || id === "btnPocketHome") { stopPocketTimer(); ui.pocket.active = false; ui.hukukView = "hub"; renderAll(); window.scrollTo({ top:0 }); return; }
     if (id === "btnPocketFlip" && ui.pocket.active && !ui.pocket.over) { ui.pocket.flipped = !ui.pocket.flipped; renderAll(); return; }
     if ((id === "btnPocketCardOk" || id === "btnPocketCardNo") && ui.pocket.active && !ui.pocket.over) {
       const pk = ui.pocket;
@@ -4927,8 +7350,12 @@ inp.onchange=async ev=>{let f=ev.target.files[0];inp.value="";if(f)try{await res
   // Input / Change Delegations
   document.getElementById("appRoot").addEventListener("input", e => {
     const id = e.target.id;
-    if (id === "uniSearch" || id === "chronoSearchInp" || id === "noteSearchInp" || id === "legSearchInp" || id === "dlSearchInp") {
+    if (id === "siRawInp") { ui.smartImport.raw = e.target.value; return; }
+    if (id === "rngAmberLvl") { state.settings.amberLevel = Number(e.target.value) / 100; state.settings.amberOn = true; applyTheme(); saveState(); return; }
+    if (id === "uniSearch" || id === "chronoSearchInp" || id === "noteSearchInp" || id === "legSearchInp" || id === "dlSearchInp" || id === "trapSearchInp" || id === "spLeftSearch") {
       if (id === "dlSearchInp") ui.dlSearch = e.target.value;
+      if (id === "trapSearchInp") ui.traps.search = e.target.value;
+      if (id === "spLeftSearch") { ui.split.leftSearch = e.target.value; ui.split.leftIdx = 0; }
       if (id === "uniSearch") ui.search = e.target.value;
       else if (id === "chronoSearchInp") ui.chronoSearch = e.target.value;
       else if (id === "noteSearchInp") ui.noteSearch = e.target.value;
@@ -4948,6 +7375,23 @@ inp.onchange=async ev=>{let f=ev.target.files[0];inp.value="";if(f)try{await res
     }
     if (cid === "pfSubSel") { ui.pf.subId = e.target.value; ui.pf.seed = 0; renderAll(); return; }
     if (cid === "pfAnsSel") { ui.pf.ansMode = e.target.value; renderAll(); return; }
+    if (cid === "siSubSel") { ui.smartImport.subId = e.target.value; return; }
+    if (e.target.dataset && e.target.dataset.siAns != null) {
+      const idx = Number(e.target.dataset.siAns);
+      if (ui.smartImport.parsed[idx]) ui.smartImport.parsed[idx].ans = Number(e.target.value);
+      renderAll(); return;
+    }
+    if (cid === "tourRouteSel") { stopStoryAuto(); ui.storyTour.routeId = e.target.value; ui.storyTour.idx = 0; flyToTourStop(0); renderAll(); return; }
+    if (cid === "spSubSel") { ui.split.subId = e.target.value; ui.split.leftIdx = 0; ui.split.rightQIdx = 0; ui.split.rightQPicked = null; ui.split.rightCIdx = 0; ui.split.rightCFlipped = false; renderAll(); return; }
+    if (cid === "podSubSel") { stopPodcast(); ui.podcast.subId = e.target.value; ui.podcast.idx = 0; renderAll(); return; }
+    if (cid === "podSrcSel") { stopPodcast(); ui.podcast.source = e.target.value; ui.podcast.idx = 0; renderAll(); return; }
+    if (cid === "podRateSel") { ui.podcast.rate = Number(e.target.value) || 1; if (ui.podcast.playing) playPodcastTrack(ui.podcast.idx); else renderAll(); return; }
+    if (cid === "podSleepSel") { ui.podcast.sleepMin = Number(e.target.value) || 0; ui.podcast.sleepEnd = ui.podcast.sleepMin ? Date.now() + ui.podcast.sleepMin*60000 : 0; renderAll(); return; }
+    if (cid === "chkSimPadDl") { ui.hmgsSim.padDl = e.target.checked; return; }
+    if (cid === "trapSubSel") { ui.traps.subFilter = e.target.value; renderAll(); return; }
+    if (cid === "trapKwSel") { ui.traps.kwFilter = e.target.value; renderAll(); return; }
+    if (cid === "clozeSubSel") { ui.cloze.subId = e.target.value; ui.cloze.idx = 0; ui.cloze.revealed = {}; ui.cloze.quizSeed = ""; renderAll(); return; }
+    if (cid === "clozeSrcSel") { ui.cloze.source = e.target.value; ui.cloze.idx = 0; ui.cloze.revealed = {}; ui.cloze.quizSeed = ""; renderAll(); return; }
     if (cid === "pfLimitSel") { ui.pf.limit = e.target.value; renderAll(); return; }
 
     if (e.target.dataset.togTopic) {
@@ -5247,7 +7691,7 @@ function toggleStar(q){
  else { state.starred[k]={subId:q.subId,id:q.id||null,q:q.q,added:Date.now()}; toast('⭐ Soru yıldızlılara eklendi.'); }
  saveState();
 }
-function recordSubStat(subId, isOk){
+function recordSubStat(subId, isOk){ if (typeof recordMicro === "function") recordMicro("q", 1);
  if(!subId) return;
  if(!state.subStats || typeof state.subStats!=='object') state.subStats={};
  const s=state.subStats[subId]??={ok:0,no:0};
@@ -5973,6 +8417,48 @@ function rushView(){
   try { initHistoryGuard(); startClock(); renderAll(); hydrateStateFromIDB(); } catch (e) { showDiag(e.message || "Başlatma hatası"); }
 })();
 </script>
-<script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js'));}</script>
+<script>
+(() => {
+  const bar = document.getElementById("swUpdateBar");
+  const btnApply = document.getElementById("btnSwApply");
+  const btnDismiss = document.getElementById("btnSwDismiss");
+  let waitingWorker = null;
+
+  const showUpdate = (w) => {
+    waitingWorker = w;
+    if (bar) bar.classList.add("show");
+  };
+  if (btnApply) btnApply.onclick = () => {
+    if (waitingWorker) { waitingWorker.postMessage({ type: "SKIP_WAITING" }); }
+    else location.reload();
+  };
+  if (btnDismiss) btnDismiss.onclick = () => { if (bar) bar.classList.remove("show"); };
+
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js").then(reg => {
+        if (reg.waiting) showUpdate(reg.waiting);
+        reg.addEventListener("updatefound", () => {
+          const nw = reg.installing;
+          if (!nw) return;
+          nw.addEventListener("statechange", () => {
+            if (nw.state === "installed" && navigator.serviceWorker.controller) {
+              showUpdate(nw);
+            }
+          });
+        });
+      }).catch(() => {});
+      let refreshing = false;
+      navigator.serviceWorker.addEventListener("controllerchange", () => {
+        if (refreshing) return;
+        refreshing = true;
+        location.reload();
+      });
+    });
+  }
+  window.addEventListener("online", () => { try { const t = document.getElementById("toast"); if (t) { t.textContent = "🟢 Çevrimiçi moda geçildi"; t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 2200); } } catch {} });
+  window.addEventListener("offline", () => { try { const t = document.getElementById("toast"); if (t) { t.textContent = "🟠 Çevrimdışı mod — önbellekten çalışıyor"; t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 2500); } } catch {} });
+})();
+</script>
 </body>
 </html>
